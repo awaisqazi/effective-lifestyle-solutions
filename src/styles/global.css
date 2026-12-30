@@ -78,7 +78,7 @@ html:has(.sheet[open]) { overflow: hidden; }
 .sheet .bar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; } .sheet .bar img { width: 66px; }
 .sheet .burger { display: inline-flex; background: rgb(255 255 255 / .12); color: #fff; } .shut i { height: 18px; } .shut i::before, .shut i::after { top: 8px; bottom: auto; right: 0; rotate: 45deg; } .shut i::after { rotate: -45deg; }
 .sheet nav { margin: auto 0; padding: 10px 0; } .sheet ul { list-style: none; margin: 0; padding: 0; }
-.sheet nav a { display: inline-flex; align-items: center; gap: 14px; min-height: 54px; color: #f3f5ec; text-decoration: none; font: 500 clamp(1.75rem, 4.6dvh, 2.2rem)/1.1 var(--serif); }
+.sheet nav a { display: inline-flex; align-items: center; gap: 14px; min-height: clamp(45px, 6.6dvh, 54px); color: #f3f5ec; text-decoration: none; font: 500 clamp(1.75rem, 4.6dvh, 2.2rem)/1.1 var(--serif); }
 .sheet nav a[aria-current]::after { content: ''; width: 13px; height: 13px; background: var(--gold); border-radius: 0 70% 0 70%; } .sheet nav a:hover { color: #f0cf7a; }
 .sheet .kids { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 10px; } .sheet .kids a { font: 550 1.02rem/1 var(--sans); min-height: 44px; padding: 0 16px; border-radius: 22px; background: rgb(255 255 255 / .1); } .sheet .kids a[aria-current] { background: var(--gold); color: #1d190a; } .sheet .kids a[aria-current]::after { display: none; }
 .sheet .more { display: flex; flex-wrap: wrap; gap: 0 26px; border-top: 1px solid #3b6350; padding: 8px 0; } .sheet .more a { color: #dfe8dc; min-height: 48px; display: inline-flex; align-items: center; }

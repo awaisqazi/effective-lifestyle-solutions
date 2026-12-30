@@ -1,26 +1,15 @@
 ---
-import Base from '../layouts/Base.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import PageHead from '../components/PageHead.astro';
-import { practice as p } from '../data/practice'; import { u } from '../lib/url';
+import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import PageHead from '../components/PageHead.astro';
+import { faq } from '../data/faq'; import { u } from '../lib/url';
+const data = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.flatMap((c) => c.qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<\/p><p>/g, ' ').replace(/<[^>]+>/g, '') } }))) };
 ---
-<Base title="Common questions" description="Answers about starting therapy or testing with Dr. LaTashia Raymond in Chicago: telehealth, privacy, fit, cost and what to expect.">
-  <PageHead title="Common questions"><p class="lede">It's natural to have a lot of them. If yours isn't here, call <a href={`tel:${p.tel}`}>{p.phone}</a> or <Book kind="message" class="">send me a message</Book>.</p></PageHead>
-  <section class="band"><div class="wrap split w top"><h2>Getting started</h2><div>
-    <Faq q="How do I know if you are the right psychologist for me?"><p>The free consultation is a good way to find out. Ask how I'd approach what you're facing, and notice how you feel talking with me. If someone else would be a better fit, I'll help you think about where to look.</p></Faq>
-    <Faq q="Should I start with therapy or testing?"><p>If you want support with something you're living through, therapy is often the place to start. If you keep wondering why something is so hard, or treatment hasn't helped, testing may come first. We can decide together.</p></Faq>
-    <Faq q="How soon can I be seen?"><p>I'm accepting new clients. You can request a time in the booking window, including some evenings, and I'll confirm it.</p></Faq>
-    <Faq q="Do I need a referral?"><p>Not if you pay privately. VA Community Care needs VA's approval first, and some insurance plans have their own rules.</p></Faq>
-  </div></div></section>
-  <section class="band white"><div class="wrap split w top"><h2>Appointments</h2><div>
-    <Faq q="Can we meet by video?"><p><Confirm id="telehealth">Yes, if you are in Illinois at the time of the appointment.</Confirm> You need a private spot and a steady connection. Some testing has to happen in person.</p></Faq>
-    <Faq q="What is the client portal?"><p>It is a secure SimplePractice page where you sign forms, pay, message me and join video visits. You get an invitation once we book.</p></Faq>
-    <Faq q="Do you see children?"><p><Confirm id="ages">I offer ADHD evaluations for children. Please ask me about ages and other testing.</Confirm> My therapy practice is for adults 18 and over.</p></Faq>
-    <Faq q="What if I need changes to the room, the lighting or the format?"><p>Tell me before we meet. Less light, more breaks, written questions, a support person: most things are easy to arrange.</p></Faq>
-  </div></div></section>
-  <section class="band"><div class="wrap split w top"><h2>Privacy and safety</h2><div>
-    <Faq q="Who can see my records?"><p><Confirm id="privacy">Your records are confidential under federal and Illinois law, and I usually need your written permission to share them. The law requires or allows some exceptions, such as safety emergencies, suspected abuse, certain court orders and billing.</Confirm> The full notice is linked at the bottom of this page.</p></Faq>
-    <Faq q="Does this website track me?"><p>This website has no advertising or analytics trackers of its own. When you click a booking, message or portal link, SimplePractice opens. It's a separate service with its own cookies, analytics and privacy policy.</p></Faq>
-    <Faq q="Can I reach you in a crisis?"><p>I can't respond to emergencies, and I don't want you to wait for me. If you're in danger, call 911. Call or text 988 at any hour. Veterans can call 988 and press 1, or text 838255. For sexual assault support, call RAINN at 800.656.4673.</p></Faq>
-    <Faq q="How much does it cost?"><p>Therapy is $200 for 50 minutes. Most evaluations are $1,500 to $3,500, and adding cognitive testing costs $750 to $1,250 more. Reduced fees are sometimes available. <a href={u('/fees/')}>See fees and insurance</a>.</p></Faq>
-  </div></div></section>
-  <Cta title="If your question isn't here, ask me" />
+<Base data={data} title="Frequently asked questions about therapy and testing" description="Answers about therapy, psychological, ADHD and autism evaluations, insurance, evening appointments, reports, telehealth and PSYPACT with Dr. Raymond in Chicago.">
+  <PageHead title="Frequently Asked Questions"><p class="lede">Choose a topic, or scroll through them all.</p><ul class="jump">{faq.map((c) => <li><a href={`#${c.id}`}>{c.title}</a></li>)}</ul></PageHead>
+  {faq.map((c, i) => <section class:list={['band faqs', { white: i % 2 }]} id={c.id}><div class="wrap split w top"><h2>{c.title}</h2><div>{c.qs.map(([q, a]) => <Faq q={q}><Fragment set:html={`<p>${a}</p>`} /></Faq>)}</div></div></section>)}
+  <Cta title="Still have questions?">Feel free to contact Effective Lifestyle Solutions, PLLC or schedule a free consultation.</Cta>
 </Base>
+<style>
+  .faqs { padding-block: clamp(36px, 4.5vw, 64px); }
+  .jump { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .jump a { display: inline-block; padding: 9px 16px; border: 1px solid #ffffff80; border-radius: 22px; text-decoration: none; } .jump a:hover { background: #ffffff1f; }
+</style>

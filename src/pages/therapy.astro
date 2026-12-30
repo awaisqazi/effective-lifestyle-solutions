@@ -1,11 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Crisis from '../components/Crisis.astro';
-import img from '../assets/therapy.jpg'; import leaf from '../assets/leaf.jpg'; import { practice as p } from '../data/practice'; import { u, money } from '../lib/url';
+import { practice as p } from '../data/practice'; import { u, money } from '../lib/url';
 ---
-<Base exit title="Trauma therapy for adults" description="Warm, culturally responsive trauma therapy in Chicago and by video for PTSD, complex trauma, sexual assault, racial trauma, anxiety and sleep.">
-  <PageHead title="Therapy for trauma, at a pace that feels safe to you" img={img} alt="Morning light through trees" pos="50% 60%" from="Licensed clinical psychologist">
-    <p class="lede">For adults living with the effects of something that happened, whether it was last month or many years ago.</p>
+<Base exit title="Trauma and PTSD therapy for adults in Chicago" description="Trauma-informed therapy in Chicago and by video for adults: PTSD, complex and childhood trauma, racial trauma, military sexual trauma, anxiety, depression and sleep.">
+  <PageHead title="Therapy for trauma, at a pace that feels safe to you" from="Licensed Clinical Psychologist">
+    <p class="lede">For adults ages 18 and older living with the effects of something that happened, whether it was last month or many years ago.</p>
     <div class="actions"><Book /></div>
   </PageHead>
   <section class="band"><div class="wrap split top">
@@ -17,9 +16,10 @@ import img from '../assets/therapy.jpg'; import leaf from '../assets/leaf.jpg'; 
     <div class="rows">
       <div><h3>PTSD and complex trauma</h3><p>From one event or from years of them, including things that happened in childhood.</p></div>
       <div><h3>Sexual assault and military sexual trauma</h3><p>You decide what you share and when, and I won't push you for details. Some treatments involve describing the memory and some don't, so I'll explain the difference before you choose.</p></div>
-      <div><h3>Racial trauma and discrimination</h3><p>Harm from racism and discrimination is real, and you will not have to prove it here. Your culture and identity are part of our work whenever you want them to be.</p></div>
-      <div><h3>Military and deployment stress</h3><p>Combat, loss, moral injury and coming home. <a href={u('/veterans/')}>More for veterans and first responders</a></p></div>
-      <div><h3>Anxiety, stress and sleep</h3><p>On their own, or tangled up with trauma. Poor sleep and nightmares deserve attention too.</p></div>
+      <div><h3>Racial trauma and identity-based harm</h3><p>Harm from racism and discrimination is real, and you will not have to prove it here. Your culture and identity are part of our work whenever you want them to be.</p></div>
+      <div><h3>Community violence</h3><p>Living with what you saw, what you lost, or never quite feeling safe where you live.</p></div>
+      <div><h3>Military and first responder stress</h3><p>Combat, loss, moral injury, critical incidents and coming home. <a href={u('/veterans/')}>More for veterans and first responders</a></p></div>
+      <div><h3>Anxiety, depression, burnout and sleep</h3><p>On their own, or tangled up with trauma. Poor sleep and nightmares deserve attention too.</p></div>
       <div><h3>Life changes</h3><p>Leaving the service, divorce, a new role, a loss. Times when what used to help has stopped helping.</p></div>
     </div>
   </div></section>
@@ -32,10 +32,9 @@ import img from '../assets/therapy.jpg'; import leaf from '../assets/leaf.jpg'; 
     </div>
     <p class="small" style="margin-top:28px">From the National Center for PTSD: <a href="https://www.ptsd.va.gov/professional/treat/txessentials/cpt_for_ptsd_pro.asp">about CPT</a> and <a href="https://www.ptsd.va.gov/professional/treat/txessentials/prolonged_exposure_pro.asp">about PE</a>. Your care may be shorter or longer.</p>
   </div></section>
-  <section class="band"><div class="wrap split">
-    <div><h2>Your care is shaped around you</h2><p>Some people want steadier ground before trauma work. Some aren't here about trauma at all. I also draw on:</p>
-      <ul class="ticks"><li><b>Cognitive Behavioral Therapy (CBT)</b>, for patterns in thoughts and habits that keep you stuck</li><li><b>Dialectical Behavior Therapy (DBT)</b>, for strong emotions and relationships</li><li><b>Solution-focused therapy</b>, for one problem you want to work on now</li><li><b>Narrative therapy</b>, for telling your story in your own way</li><li><b>Executive function coaching</b>, for planning and following through</li></ul></div>
-    <Image class="photo" src={leaf} alt="A red maple leaf in sunlight" widths={[480, 800, 1200]} quality={58} sizes="(min-width: 860px) 45vw, 90vw" />
+  <section class="band"><div class="wrap split w top">
+    <div><h2>Your care is shaped around you</h2><p>Some people want steadier ground before trauma work. Some aren't here about trauma at all. I also draw on:</p></div>
+      <ul class="ticks"><li><b>Cognitive Behavioral Therapy (CBT)</b>, for patterns in thoughts and habits that keep you stuck</li><li><b>Dialectical Behavior Therapy (DBT)</b>, for strong emotions and relationships</li><li><b>Solution-focused therapy</b>, for one problem you want to work on now</li><li><b>Narrative therapy</b>, for telling your story in your own way</li><li><b>Executive function coaching</b>, for planning and following through</li></ul>
   </div></section>
   <section class="band sage"><div class="wrap"><h2>What the first weeks can look like</h2>
     <ol class="steps three"><li><h3>We get to know each other</h3><p>We talk about how things are now and what you'd like to be different. Share only what you want to.</p></li><li><h3>We find some steadiness</h3><p>We make a plan together. I can teach you skills for sleep, stress and hard moments, so you have something to lean on.</p></li><li><h3>We do the deeper work</h3><p>When you're ready. We check often on how it's going for you, and change course if it isn't helping.</p></li></ol>
@@ -44,7 +43,7 @@ import img from '../assets/therapy.jpg'; import leaf from '../assets/leaf.jpg'; 
     <Faq open q="Will I have to talk about what happened?"><p>Not right away, and never before you are ready. Some treatments involve going back to the memory and some do not. I explain each one first, and you choose.</p></Faq>
     <Faq q="What if it feels worse at first?"><p>Facing hard things can stir them up for a while. We plan for that and go step by step. You can slow down or stop at any point, and I won't be disappointed in you.</p></Faq>
     <Faq q="Is what I say private?"><p><Confirm id="privacy">Yes, with some exceptions in the law, such as a serious danger to someone's life or the abuse of a child. If you are an adult who was assaulted, telling me does not mean I report it to the police. You can talk with me about thoughts of suicide or self-harm, too. I'll go through the exceptions with you before you share anything.</Confirm></p></Faq>
-    <Faq q="What does therapy cost?"><p>Therapy is {money(p.session)} for 50 minutes, or {money(p.shortSession)} for 30. The first consultation is free. If that's more than you can manage, please ask me about a reduced fee. <a href={u('/fees/')}>See fees and insurance</a>.</p></Faq>
+    <Faq q="What does therapy cost?"><p>Therapy is {money(p.session)} for 50 minutes. Active-duty Service Members, Veterans, and First Responders receive {money(p.discount)} off each session. The first consultation is free. If that's more than you can manage, please ask me about a reduced fee. <a href={u('/fees/')}>See fees and insurance</a>.</p></Faq>
     <Faq q="How does the Leave site button work?"><p>It quickly replaces this page with a weather website. It does not erase your browsing history. If the booking window is open, close it first. If someone checks your phone or computer, consider using one they can't reach.</p></Faq>
   </div></div></section>
   <Crisis />

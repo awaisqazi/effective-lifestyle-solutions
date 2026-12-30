@@ -20,7 +20,7 @@ const f = ev[0];
     <h3>What that covers</h3>
     <ul class="ticks" data-o="inc">{f.includes.map((x) => <li>{x}</li>)}</ul>
     <p><Confirm id="intake">Your first evaluation visit is a one-hour intake, listed at {money(p.intake)}. I'll tell you how it fits into your total before you book.</Confirm></p>
-    <p><Confirm id="reduced">If this is more than you can manage, please ask me about a reduced fee.</Confirm></p>
+    <p>If this is more than you can manage, please ask me about a <a href="#reduced">reduced fee</a>.</p>
   </div>
 </div>
 <script>

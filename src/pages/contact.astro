@@ -1,15 +1,19 @@
 ---
 import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import Book from '../components/Book.astro'; import PageHead from '../components/PageHead.astro'; import Crisis from '../components/Crisis.astro';
-import img from '../assets/contact.jpg'; import { practice as p, simplePractice as sp } from '../data/practice';
+import { practice as p, simplePractice as sp, map } from '../data/practice';
 ---
-<Base exit title="Contact and booking" description="Book a free consultation with Dr. LaTashia Raymond, send a secure message, or call 630.866.3836. 101 W Grand Ave, Chicago, and by video.">
-  <PageHead title="Reach out in the way that feels easiest" img={img} alt="A bridge over the Chicago River downtown" pos="45% 70%" from="Licensed clinical psychologist">
-    <p class="lede">You can book a time, write to me or call. <Confirm id="reply">I reply within 1 to 2 business days.</Confirm></p>
-    <div class="actions"><Book /><Book kind="message" class="btn ghost" /><p>Or call the office at <Confirm id="phone"><a href={`tel:${p.tel}`}>{p.phone}</a></Confirm></p></div>
+<Base exit title="Contact and booking" description="Book online, send a secure message, or call (630) 866-3836. Dr. LaTashia Raymond, 101 W. Grand Ave., Chicago. Evening hours Monday through Thursday and telehealth.">
+  <PageHead title="Let's Start the Conversation" from="Licensed Clinical Psychologist">
+    <p class="lede">Reaching out is often the hardest part. Whether you are looking for support through therapy, seeking answers through psychological testing, or simply have questions about services, I welcome your questions. My goal is to help you understand your options and determine whether Effective Lifestyle Solutions, PLLC is the right fit for your needs.</p>
+    <div class="actions"><Book /><Confirm id="form"><Book kind="message" class="btn ghost" /></Confirm><p>Or call <a href={`tel:${p.tel}`}>{p.phone}</a></p></div>
   </PageHead>
   <section class="band"><div class="wrap split top">
-    <div><h2>What to say</h2><p>One sentence is enough. You could write, "I'd like to talk about therapy," or "I have a question about testing." You don't need to explain what happened.</p><p><Confirm id="safe">If it matters, tell me the safest way to reach you, and whether I may leave a voicemail.</Confirm></p><p>A free consultation takes about <Confirm id="consult">{p.consult}</Confirm>. We'll talk about what you're looking for, and there's no pressure to continue.</p><h3>Already a client?</h3><p><a href={sp.portal}>Sign in to your client portal</a> for forms, payments, messages and video visits.</p></div>
-    <div class="answer"><h2>The office</h2><dl><dt>Address</dt><dd>{p.street}, <Confirm id="suite">{p.suite}</Confirm><br />{p.cityline}</dd><dt>Hours</dt><dd><Confirm id="hours">{p.hours}</Confirm></dd><dt>Video</dt><dd><Confirm id="telehealth">Available if you are in Illinois</Confirm></dd><dt>Transit</dt><dd><Confirm id="transit">A short walk from the Grand Red Line station. Paid parking is available nearby.</Confirm></dd></dl><a class="btn line" href={p.maps}>Get directions</a></div>
+    <div><h2>What to say</h2><p>One sentence is enough. You could write, "I'd like to talk about therapy," or "I have a question about testing." Please leave out details about your history until we talk.</p><p><Confirm id="safe">If it matters, tell me the safest way to reach you, and whether I may leave a voicemail.</Confirm> <Confirm id="reply">I reply within 1 to 2 business days.</Confirm></p><p>A free consultation takes about <Confirm id="consult">{p.consult}</Confirm>, with no pressure to continue.</p><h3>Already a client?</h3><p><a href={sp.portal}>Sign in to your client portal</a> for forms, payments, messages and video visits.</p></div>
+    <div class="answer"><h2>Effective Lifestyle Solutions, PLLC</h2><dl class="spec"><dt>Phone</dt><dd><a href={`tel:${p.tel}`}>{p.phone}</a></dd><dt>Email</dt><dd><a href={`mailto:${p.email}`}>{p.email}</a><br /><small>Email is not a secure way to send health information.</small></dd><dt>Hours</dt><dd>{p.hours}<br /><small>Evening times work well for busy adults and working professionals.</small></dd><dt>Address</dt><dd>{p.street}, {p.suite}<br /><Confirm id="zip">{p.cityline}</Confirm></dd><dt>Transit</dt><dd><Confirm id="transit">A short walk from the Grand Red Line station. Paid parking is available nearby.</Confirm></dd></dl><a class="btn line" href={p.maps}>Get directions</a></div>
+  </div></section>
+  <section class="band" style="padding-top:0" id="psypact"><div class="wrap split w top">
+    <h2>Telehealth Across State Lines (PSYPACT)</h2>
+    <div><p class="lede"><Confirm id="telehealth">Providing telepsychology services to clients located in participating PSYPACT states across much of the United States.</Confirm></p><p>PSYPACT allows qualified psychologists to provide telehealth services across participating states, increasing access to care for clients who live, work, travel, or relocate within PSYPACT jurisdictions.</p><p>If you are located outside Illinois and are interested in telehealth services, please contact the practice to discuss eligibility and location requirements.</p><div class="actions"><a class="btn line" href={map}>View PSYPACT Map</a></div></div>
   </div></section>
   <Crisis />
 </Base>

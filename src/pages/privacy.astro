@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro"; import PageHead from "../components/PageHead.astro"; import Confirm from "../components/Confirm.astro";
+import { practice as p, simplePractice as sp } from "../data/practice"; import { u } from "../lib/url";
+---
+<Base title="Privacy Policy" description="What this website collects, how booking and messages work, and how to reach Effective Lifestyle Solutions, PLLC with a privacy question.">
+  <PageHead title="Privacy Policy"><p class="lede">This policy covers this website. How the practice handles health records is explained separately in the <a href={sp.privacy}>Notice of Privacy Practices</a>.</p></PageHead>
+  <section class="band"><div class="wrap"><div class="policy">
+    <p><Confirm id="policies">Draft for review before launch.</Confirm></p>
+    <h2>Information collected</h2><p>You can read this website without giving your name or contact details. The company that hosts it may keep standard technical records, such as an internet address and the time of a visit, to keep the service running and secure.</p>
+    <h2>Booking and messages</h2><p>Book Online, secure messages and the client portal open in SimplePractice. What you enter there goes to the practice through SimplePractice and does not pass through this website. If you call or email, the practice receives what you choose to share. Email is not a secure way to send health information.</p>
+    <h2>Website analytics</h2><p>This website does not use analytics or advertising trackers. If that changes, this policy will be updated first.</p>
+    <h2>Cookies</h2><p>This website does not set cookies of its own. SimplePractice may set cookies after you open a booking, message or portal window.</p>
+    <h2>Third-party services</h2><p>SimplePractice runs booking, messages and the client portal under its own privacy policy. Links to other websites, such as VA and PSYPACT, lead to services the practice does not control.</p>
+    <h2>How information is used</h2><p>Contact details are used to reply to you, schedule appointments and provide services. They are not sold.</p>
+    <h2>Data security</h2><p>This website uses an encrypted connection. No website or email can be guaranteed to be completely secure, so please keep clinical details for your appointment or the client portal.</p>
+    <h2>Contact information</h2><p>{p.name}<br />{p.street}, {p.suite}, {p.cityline}<br /><a href={`tel:${p.tel}`}>{p.phone}</a><br /><a href={`mailto:${p.email}`}>{p.email}</a></p>
+  </div></div></section>
+</Base>

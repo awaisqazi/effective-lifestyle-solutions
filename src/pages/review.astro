@@ -13,9 +13,9 @@ const choices = [['yes', 'Looks right'], ['change', 'Change it'], ['later', 'Com
     <div class="wrap">
       <div class="start">
         <h1>Let’s walk through it together</h1>
-        <p class="lede">We’ll take one topic at a time, look at what the site says, and note what to change. Nothing here is final.</p>
+        <p class="lede">Take one topic at a time, look at what the site says, and note what to change. You can stop and come back whenever you like. Nothing here is final.</p>
         <div class="actions"><button class="btn" type="button" data-go="all">Start the full walkthrough</button><button class="btn line" type="button" data-go="key">Just the key questions</button></div>
-        <p class="small">The full version has {steps.length} topics. The short one covers {steps.filter((s) => s.key).length + 1} and leaves the rest for later. Notes save in this browser as you go, then send to a private Google Form at the end. Please leave out anything about clients.</p>
+        <p class="small">The full version has {all.length} short topics. The key questions cover {steps.filter((s) => s.key).length + 1} and leaves the rest for later. Notes save in this browser as you go, then send to a private Google Form at the end. Please leave out anything about clients.</p>
         <details><summary>See every detail in one list</summary><ul>{Object.values(confirm).map((i) => <li><b>{i.says}.</b> {i.why} <a href={u(i.page)}>{page(i.page)}</a></li>)}</ul></details>
       </div>
       <noscript><p>The walkthrough needs JavaScript. You can still read every detail in the list above.</p></noscript>
@@ -35,8 +35,8 @@ const choices = [['yes', 'Looks right'], ['change', 'Change it'], ['later', 'Com
                     <label class="fix" hidden><b>What should it say instead?</b><textarea rows="2"></textarea></label>
                   </fieldset>
                 ))}
-                <label class="note"><b>{s.items ? 'Other notes on this topic' : 'Notes'}</b><textarea rows={s.items ? 3 : 7} ></textarea></label>
-                {s.prompts && <label class="skip-topic"><input type="checkbox" /> Come back to this topic</label>}
+                <label class="note"><b>{s.items ? 'Other notes on this topic' : 'Notes'}</b><textarea rows={s.prompts ? 6 : 3}></textarea></label>
+                {s.prompts && !s.items && <label class="skip-topic"><input type="checkbox" /> Come back to this topic</label>}
               </section>
             ))}
             <section class="end" hidden>
@@ -64,16 +64,16 @@ const choices = [['yes', 'Looks right'], ['change', 'Change it'], ['later', 'Com
   .count { margin: 0; font-weight: 600; } h2 { margin: .1em 0 .3em; } h2:focus, h2:focus-visible { outline: none; box-shadow: none; } .ask { font-size: 1.2rem; }
   .prompts li { padding: 6px 0; }
   fieldset { border: 0; border-top: 1px solid #b9c4b2; margin: 0; padding: 18px 0; min-width: 0; } legend { float: left; width: 100%; padding: 0; font: 650 1.2rem/1.3 var(--serif); } legend + p { clear: both; margin: 0 0 12px; padding-top: 4px; }
-  fieldset.on { box-shadow: -14px 0 0 #fff0, inset 5px 0 0 var(--leaf); padding-left: 18px; }
+  fieldset.on { box-shadow: -14px 0 0 #fff0, inset 5px 0 0 var(--gold); padding-left: 18px; }
   .picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .picks label { position: relative; cursor: pointer; }
   .picks input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
   .picks span:not(.vh) { display: inline-flex; align-items: center; min-height: 46px; padding: 6px 16px; border: 2px solid var(--forest); border-radius: 23px; font-weight: 600; }
-  .picks label:hover span { background: var(--sage); } .picks input:checked + span { background: var(--forest); color: #fff; } .picks input:focus-visible + span { outline: 3px solid var(--maple); outline-offset: 3px; }
+  .picks label:hover span { background: var(--sage); } .picks input:checked + span { background: var(--forest); color: #fff; } .picks input:focus-visible + span { outline: 3px solid var(--walnut); outline-offset: 3px; }
   .see { margin-left: 6px; padding: 10px 0; }
   .note, .fix { display: block; margin-top: 12px; } :is(.note, .fix) b { display: block; margin-bottom: 6px; } textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--forest); border-radius: 10px; font: inherit; background: #fff; color: inherit; resize: vertical; }
   .skip-topic { display: inline-flex; gap: 10px; align-items: center; min-height: 48px; cursor: pointer; } .skip-topic input { width: 22px; height: 22px; accent-color: var(--forest); }
   .nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; } .saved { margin: 0; }
-  pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: #fff; border-radius: 10px; padding: 20px; } .open button { background: none; border: 0; padding: 8px 0; font: inherit; color: var(--maple-d); text-decoration: underline; cursor: pointer; text-align: left; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: #fff; border-radius: 10px; padding: 20px; } .open button { background: none; border: 0; padding: 8px 0; font: inherit; color: var(--walnut-d); text-decoration: underline; cursor: pointer; text-align: left; }
   .end .actions { margin: 24px 0 32px; }
   @media (min-width: 62em) {
     .cols.with { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } .with aside { display: block; position: sticky; top: 100px; align-self: start; } .with .see { display: none; }

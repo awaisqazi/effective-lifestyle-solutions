@@ -1,16 +1,19 @@
 ---
 import '../styles/global.css';
+import { Image } from 'astro:assets';
 import Book from '../components/Book.astro';
-import { practice as p, simplePractice as sp, nav } from '../data/practice';
+import logo from '../assets/logo.png';
+import { practice as p, simplePractice as sp, nav, underServices } from '../data/practice';
 import { u, concept } from '../lib/url';
-interface Props { title: string; description: string; exit?: boolean }
-const { title, description, exit = false } = Astro.props;
+interface Props { title: string; description: string; exit?: boolean; data?: object }
+const { title, description, exit = false, data } = Astro.props;
 const away = 'https://www.weather.gov/';
 const full = `${title} | ${p.short}`;
 const here = Astro.url.pathname;
+const current = (h: string) => (here === u(h) ? 'page' : h === '/services/' && underServices.some((x) => here === u(x)) ? 'true' : undefined);
 const canonical = new URL(here, Astro.site).href;
 const og = new URL(u('/og.jpg'), Astro.site).href;
-const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'LocalBusiness'], name: p.name, telephone: p.tel, url: new URL(u('/'), Astro.site).href, image: og, description: 'Trauma therapy and psychological testing in Chicago.', address: { '@type': 'PostalAddress', streetAddress: p.street, addressLocality: 'Chicago', addressRegion: 'IL', postalCode: '60654', addressCountry: 'US' }, founder: { '@type': 'Person', name: 'LaTashia Raymond, Psy.D.', jobTitle: 'Licensed Clinical Psychologist' } };
+const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'LocalBusiness'], name: p.name, telephone: p.tel, email: p.email, url: new URL(u('/'), Astro.site).href, image: og, logo: new URL(u('/favicon.png'), Astro.site).href, description: 'Trauma therapy for adults and psychological evaluations for children, adolescents and adults in Chicago, with telehealth in Illinois and participating PSYPACT states.', address: { '@type': 'PostalAddress', streetAddress: `${p.street}, ${p.suite}`, addressLocality: 'Chicago', addressRegion: 'IL', postalCode: '60654', addressCountry: 'US' }, openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '10:00', closes: '20:00' }, founder: { '@type': 'Person', name: 'LaTashia Raymond, Psy.D.', jobTitle: 'Licensed Clinical Psychologist' } };
 ---
 <!doctype html>
 <html lang="en">
@@ -21,39 +24,40 @@ const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'Loc
     <meta name="description" content={description} />
     {concept ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:image" content={og} /><meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#17352a" />
-    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <meta name="theme-color" content="#06432a" />
+    <link rel="icon" type="image/png" href={u('/favicon.png')} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+    {data && <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     {concept && <div class="cbar"><span><b>Design concept.</b> Not the practice's live website. <a href={u('/review/')}>Walk through it together</a></span><label><input type="checkbox" id="marks" /> Mark details to confirm</label></div>}
     <div class="util"><div class="wrap"><a href={`tel:${p.tel}`}>Call {p.phone}</a><a href={sp.portal}>Client portal</a></div></div>
     <header class="head"><div class="wrap">
-      <a class="brand" href={u('/')}><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 1C33 10 39 23 31 35 28 39 24 41 20 41 16 41 12 39 9 35 1 23 7 10 20 1Z" fill="#ae3329"/><path d="M20 10V47M20 22l7-6M20 22l-7-6M20 31l8-7M20 31l-8-7" fill="none" stroke="#fffefa" stroke-width="2.4" stroke-linecap="round"/><path d="M20 41v6" stroke="#ae3329" stroke-width="2.6" stroke-linecap="round"/></svg>{p.short}</a>
+      <a class="brand" href={u('/')}><Image src={logo} alt="" width={148} loading="eager" />{p.short}</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav class="menu" id="menu" aria-label="Main"><ul>
-        {nav.map(([h, l]) => <li><a href={u(h)} aria-current={here === u(h) ? 'page' : undefined}>{l}</a></li>)}
-        <li><a href={u('/contact/')} aria-current={here === u('/contact/') ? 'page' : undefined}>Contact</a></li>
+        {nav.map(([h, l]) => <li><a href={u(h)} aria-current={current(h)}>{l}</a></li>)}
         <li class="only"><a href={sp.portal}>Client portal</a></li>
       </ul></nav>
-      <Book>Book a free consultation</Book>
+      <Book />
       {exit && <a class="btn exit" href={away} rel="nofollow noreferrer">Leave site</a>}
     </div></header>
     <main id="main"><slot /></main>
     <footer class="foot"><div class="wrap">
       <div class="cols">
-        <div><h2>{p.name}</h2><p>{p.clinician}, Psy.D.<br />Licensed clinical psychologist</p></div>
-        <div><h2>Visit or call</h2><p>{p.street}<br />{p.cityline}<br /><a href={`tel:${p.tel}`}>{p.phone}</a></p></div>
+        <div><Image class="logo" src={logo} alt="ELS, the Effective Lifestyle Solutions logo" width={300} /><h2>{p.name}</h2><p>{p.clinician}, Psy.D.<br />Licensed clinical psychologist</p></div>
+        <div><h2>Visit or call</h2><p>{p.street}, {p.suite}<br />{p.cityline}<br /><a href={`tel:${p.tel}`}>{p.phone}</a><br /><a href={`mailto:${p.email}`}>{p.email}</a></p><p>{p.hours}</p></div>
         <div><h2>Pages</h2><ul>{nav.map(([h, l]) => <li><a href={u(h)}>{l}</a></li>)}</ul></div>
         <div><h2>Clients</h2><ul><li><a href={sp.portal}>Client portal</a></li><li><Book kind="message" class="">Send a secure message</Book></li><li><a href={sp.privacy}>Notice of privacy practices</a></li><li><a href="https://www.cms.gov/nosurprises">Your right to a cost estimate</a></li></ul></div>
       </div>
+      <p class="legal"><a href={u('/privacy/')}>Privacy Policy</a><a href={u('/terms/')}>Terms &amp; Conditions</a><a href={u('/accessibility/')}>Accessibility Statement</a><a href={u('/contact/')}>Contact</a></p>
       <hr />
       <h2>If you need someone now</h2>
       <p><b>If you're in danger, call 911.</b> To talk with someone at any hour, call or text <a href="tel:988">988</a>. Veterans can call 988 and press 1, or text <a href="sms:838255">838255</a>. For sexual assault support, call RAINN at <a href="tel:8006564673">800.656.4673</a>. I can't watch the client portal or messages for emergencies.</p>
       <p>This website has no trackers of its own and doesn't collect health information. Booking and messages open in SimplePractice, a separate secure service with its own privacy policy.</p>
     </div></footer>
-    <div class:list={["dock", { three: exit }]}><a class="btn line" href={`tel:${p.tel}`}>Call</a><Book>Free consultation</Book>{exit && <a class="btn exit" href={away} rel="nofollow noreferrer">Leave site</a>}</div>
+    <div class:list={["dock", { three: exit }]}><a class="btn line" href={`tel:${p.tel}`}>Call</a><Book />{exit && <a class="btn exit" href={away} rel="nofollow noreferrer">Leave site</a>}</div>
     <noscript><style>.burger, .calm { display: none !important; } .menu { display: block !important; position: static !important; }</style></noscript>
     <script>
       import '../scripts/booking';

@@ -1,21 +1,20 @@
 ---
 import Book from './Book.astro';
-import Confirm from './Confirm.astro';
 import { practice as p } from '../data/practice';
 interface Props { title?: string }
 const { title } = Astro.props;
 ---
-<section class="band maple cta">
+<section class="band walnut cta">
   <div class="wrap split">
     <div>
-      <h2>{title ?? 'You are not alone, and your story matters'}</h2>
-      <p class="lede">{!title && "If you're ready to feel supported and understood, I'd be glad to talk with you. "}A free consultation takes about <Confirm id="consult">{p.consult}</Confirm>. Share as much or as little as you like, and ask me anything.</p>
+      <h2>{title ?? 'Gain clarity and move forward with confidence.'}</h2>
+      <p class="lede"><slot>Whether you are seeking therapy, answers through testing, or a clearer understanding of your concerns, Effective Lifestyle Solutions, PLLC is here to help.</slot></p>
     </div>
     <div class="actions">
-      <Book class="btn light" />
+      <Book />
       <Book kind="message" class="btn ghost" />
       <p class="note">Booking opens a secure window. Choose Free Initial Consultation, then a time.</p>
-      <p>Or call the office at <a href={`tel:${p.tel}`}>{p.phone}</a></p>
+      <p>Or call <a href={`tel:${p.tel}`}>{p.phone}</a></p>
     </div>
   </div>
 </section>

@@ -3,15 +3,16 @@ export const practice = {
   name: 'Effective Lifestyle Solutions, PLLC',
   short: 'Effective Lifestyle Solutions',
   clinician: 'Dr. LaTashia Raymond',
-  phone: '630.866.3836',
+  phone: '(630) 866-3836',
+  email: 'Info@EffectiveLifestyleSolutions.com',
   tel: '+16308663836',
   street: '101 W Grand Ave',
-  suite: 'Suite 217',
+  suite: 'Suite\u00a0217',
   cityline: 'Chicago, IL 60654',
-  hours: 'Monday to Thursday, 10 am to 8 pm',
+  hours: 'Monday through Thursday, 10:00 AM to 8:00 PM',
   consult: '20 minutes',
   session: 200,
-  shortSession: 100,
+  discount: 25,
   intake: 250,
   maps: 'https://www.google.com/maps/dir/?api=1&destination=101+W+Grand+Ave+Chicago+IL+60654',
 };
@@ -28,28 +29,33 @@ export const simplePractice = {
 };
 
 export const nav = [
-  ['/therapy/', 'Therapy'],
-  ['/testing/', 'Testing'],
-  ['/veterans/', 'Veterans'],
+  ['/', 'Home'],
   ['/about/', 'About'],
-  ['/fees/', 'Fees'],
-  ['/faq/', 'Questions'],
+  ['/services/', 'Services'],
+  ['/fees/', 'Fees & Insurance'],
+  ['/faq/', 'FAQ'],
+  ['/contact/', 'Contact'],
 ] as const;
+// Detail pages that belong to Services, so the menu can show where you are.
+export const underServices = ['/services/', '/therapy/', '/testing/', '/veterans/'];
+export const map = 'https://psypact.gov/page/psypactmap';
 
-export type Evaluation = { id: string; name: string; who: string; asks: string; hours: [number, number]; plus?: boolean; price: [number, number]; includes: string[] };
+export const areas = ['Trauma and PTSD', 'Complex trauma (C-PTSD)', 'Childhood trauma', 'Racial trauma', 'Community violence', 'Military sexual trauma (MST)', 'Moral injury', 'Military and Veteran concerns', 'First responder concerns', 'Anxiety', 'Depression', 'Stress and burnout', 'Sleep problems and insomnia', 'Life transitions and adjustment', 'Identity-based harm', 'Recovery following sexual assault'];
 
-// Hours, prices and contents come from her current SimplePractice page.
+export type Evaluation = { id: string; name: string; asks: string; hours: [number, number]; plus?: boolean; price: [number, number]; includes: string[] };
+
+// Names and prices match her fee schedule. Hours and contents come from her SimplePractice page.
 export const evaluations: Evaluation[] = [
-  { id: 'adhd', name: 'ADHD evaluation', who: 'Children and adults', asks: 'Is it ADHD, or something that looks like it?', hours: [6, 10], price: [1500, 2500],
-    includes: ['Rating scales from you and people who know you', 'Attention and executive function testing', 'Written report', 'Feedback session'] },
-  { id: 'autism', name: 'Autism and learning differences', who: 'Children and adults', asks: 'Why have some things always taken so much more effort?', hours: [12, 16], plus: true, price: [2800, 3500],
-    includes: ['Cognitive and academic testing', 'Adaptive measures of daily life', 'Standardized questionnaires', 'Written report', 'Feedback session'] },
-  { id: 'ptsd', name: 'Trauma and PTSD evaluation', who: 'Adults', asks: 'Do my symptoms meet the criteria for PTSD?', hours: [8, 10], price: [2000, 2500],
-    includes: ['CAPS-5, a structured PTSD interview', 'Trauma measures and symptom inventories', 'Written report', 'Feedback session'] },
-  { id: 'comprehensive', name: 'Comprehensive trauma evaluation, civilian or military', who: 'Adults', asks: 'How do PTSD, moral injury and everything around them fit together?', hours: [10, 14], plus: true, price: [2500, 3500],
-    includes: ['PTSD and moral injury measures', 'Questions about coping, relationships and safety', 'Review of your records', 'Written report', 'Feedback session'] },
-  { id: 'diagnostic', name: 'Diagnostic and personality evaluation', who: 'Adults', asks: 'What is going on, and what should treatment focus on?', hours: [6, 8], price: [1500, 1800],
+  { id: 'diagnostic', name: 'Diagnostic, clinical or personality assessment', asks: 'What is going on, and what should treatment focus on?', hours: [6, 8], price: [1500, 1800],
     includes: ['Clinical interview', 'Standardized testing', 'Written report', 'Feedback session'] },
+  { id: 'adhd', name: 'ADHD assessment', asks: 'Is it ADHD, or something that looks like it?', hours: [6, 10], price: [1500, 2500],
+    includes: ['Rating scales from you and people who know you', 'Attention and executive function testing', 'Written report', 'Feedback session'] },
+  { id: 'ptsd', name: 'Trauma or PTSD assessment', asks: 'Do my symptoms meet the criteria for PTSD?', hours: [8, 10], price: [2000, 2500],
+    includes: ['CAPS-5, a structured PTSD interview', 'Trauma measures and symptom inventories', 'Written report', 'Feedback session'] },
+  { id: 'autism', name: 'Comprehensive learning disorder, autism or complex clinical evaluation', asks: 'Why have some things always taken so much more effort?', hours: [12, 16], plus: true, price: [2800, 3500],
+    includes: ['Cognitive and academic testing', 'Adaptive measures of daily life', 'Standardized questionnaires', 'Written report', 'Feedback session'] },
+  { id: 'comprehensive', name: 'Comprehensive trauma evaluation', asks: 'How do PTSD, moral injury and everything around them fit together?', hours: [10, 14], plus: true, price: [2500, 3500],
+    includes: ['PTSD and moral injury measures', 'Questions about coping, relationships and safety', 'Review of your records', 'Written report', 'Feedback session'] },
 ];
 export const cognitiveAddOn = { hours: [3, 5] as [number, number], price: [750, 1250] as [number, number] };
 export const reducedFee: [number, number] = [700, 1750];

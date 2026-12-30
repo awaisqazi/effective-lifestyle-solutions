@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro"; import PageHead from "../components/PageHead.astro";
+import { practice as p } from "../data/practice";
+---
+<Base title="Accessibility Statement" description="How this website is built to be accessible, and how to ask Effective Lifestyle Solutions, PLLC for help.">
+  <PageHead title="Accessibility Statement"><p class="lede">Everyone should be able to find information about care and ask for help.</p></PageHead>
+  <section class="band"><div class="wrap"><div class="policy">
+    <p>Draft for review before launch.</p>
+    <h2>Accessibility commitment</h2><p>Effective Lifestyle Solutions, PLLC wants this website to work for as many people as possible, including people who use a screen reader, a keyboard, larger text or reduced motion.</p>
+    <h2>Accessibility features</h2><ul class="ticks"><li>Headings and labels that screen readers can follow</li><li>Menus, questions and buttons that work with a keyboard</li><li>Text and buttons with strong color contrast</li><li>Pages that adjust to phones and larger text</li><li>Less motion for people whose device asks for it</li><li>Sound and movement that start only when you choose them</li></ul>
+    <h2>Ongoing improvements</h2><p>Accessibility is checked when the website changes. Booking and messages run on SimplePractice, so some parts of those windows are outside the practice's control. You can always call instead.</p>
+    <h2>Contact information</h2><p>If something is hard to use, or you need information another way, call <a href={`tel:${p.tel}`}>{p.phone}</a> or email <a href={`mailto:${p.email}`}>{p.email}</a>.</p>
+  </div></div></section>
+</Base>

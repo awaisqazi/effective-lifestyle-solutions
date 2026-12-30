@@ -1,22 +1,22 @@
 ---
 import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro';
-import img from '../assets/testing.jpg'; import { evaluations as ev } from '../data/practice'; import { u, money, range } from '../lib/url';
+import { evaluations as ev } from '../data/practice'; import { u, money, range } from '../lib/url';
 ---
-<Base title="Psychological testing and evaluations" description="ADHD, autism, learning and PTSD evaluations in Chicago. See what is included, how many hours each takes and what it costs before you book.">
-  <PageHead title="Psychological testing built around your question" img={img} alt="Hands drawing a line with a ruler in a sketchbook" pos="70% 50%" from="Licensed clinical psychologist">
+<Base title="ADHD, autism and psychological testing in Chicago" description="ADHD, autism, learning disability, personality and PTSD evaluations in Chicago for children, adolescents and adults. See what is included, how long it takes and what it costs.">
+  <PageHead title="Psychological testing built around your question" from="Licensed Clinical Psychologist">
     <p class="lede">Maybe you've wondered about this for years. We'll start with what you want to understand, and I'll be with you at each step.</p>
     <div class="actions"><Book /><a href={u('/fees/')}>Estimate the cost</a></div>
   </PageHead>
   <section class="band"><div class="wrap">
     <h2>Which evaluation fits?</h2>
-    <p><Confirm id="ages">Some evaluations are available for children as well as adults.</Confirm> You don't need to know which one is right. We'll work that out together in a free consultation.</p>
+    <p><Confirm id="ages">Evaluations are available for children, adolescents, and adults.</Confirm> You don't need to know which one is right. We'll work that out together in a free consultation.</p>
     <div class="rows price">
-      {ev.map((e) => <div id={e.id}><div><h3>{e.name}</h3><p><i>{e.asks}</i></p><p class="small">{e.who}</p></div><ul style="padding-left:1.1em">{e.includes.map((i) => <li>{i}</li>)}</ul><p><span class="amt">{range(e.price, money)}</span><br />{range(e.hours)}{e.plus && ' or more'} hours</p></div>)}
+      {ev.map((e) => <div id={e.id}><div><h3>{e.name}</h3><p><i>{e.asks}</i></p></div><ul style="padding-left:1.1em">{e.includes.map((i) => <li>{i}</li>)}</ul><p><span class="amt">{range(e.price, money)}</span><br />{range(e.hours)}{e.plus && ' or more'} hours</p></div>)}
     </div>
     <p style="margin-top:26px"><Confirm id="autism">Autism evaluations are shaped to each person's history and needs.</Confirm> <Confirm id="reduced">If the cost is more than you can manage, please ask me about a reduced fee.</Confirm></p>
   </div></section>
   <section class="band dark"><div class="wrap">
-    <h2>What happens, step by step</h2>
+    <h2 id="steps">What happens, step by step</h2>
     <ol class="steps three">
       <li><h3>Free consultation</h3><p>Tell me what you've been wondering. We'll talk about which evaluation fits, what it costs, and whether you need one.</p></li>
       <li><h3>Interview</h3><p>We talk about your life so far: school, work, health, relationships and what you've already tried.</p></li>
@@ -35,9 +35,9 @@ import img from '../assets/testing.jpg'; import { evaluations as ev } from '../d
     <Faq q="How should I prepare?"><p>There's nothing to study. Sleep and eat as you usually would, and bring glasses or hearing aids if you use them. Old report cards or past evaluations can help if you have them. Please keep taking any medication as prescribed, unless your prescriber tells you otherwise.</p></Faq>
     <Faq q="Can we split it over several days?"><p>Yes. Longer evaluations usually take more than one visit. Tell me what helps you: shorter blocks, a quiet room, written instructions or more breaks.</p></Faq>
     <Faq q="Is it too late to be tested as an adult?"><p>No. Many adults come after years of getting by, or after their child is diagnosed.</p></Faq>
-    <Faq open id="child" q="What if I'm asking for my child?"><p><Confirm id="ages">ADHD evaluations are available for children. Please ask me about ages, and about autism and learning evaluations.</Confirm> I'll explain how to prepare your child, where you'll be during testing, and how the results can help at school. For ages 12 to 17, we'll agree at the start on how results are shared.</p></Faq>
+    <Faq open id="child" q="What if I'm asking for my child?"><p><Confirm id="ages">I evaluate children and adolescents as well as adults. Tell me your child's age and what you're noticing, and we'll talk about which evaluation fits.</Confirm> I'll explain how to prepare your child, where you'll be during testing, and how the results can help at school. For ages 12 to 17, we'll agree at the start on how results are shared.</p></Faq>
     <Faq q="Is anything reported to the state?"><p><Confirm id="state">Usually not. Illinois requires a notice in some cases, including some significant developmental disabilities at age 14 and older, as the law defines them. I'll explain this before we start, so you can decide.</Confirm></p></Faq>
-    <Faq q="Will insurance pay for it?"><p>It depends on your plan and the reason for testing. See <a href={u('/fees/')}>fees and insurance</a>.</p></Faq>
+    <Faq q="Will insurance pay for it?"><p>It depends on your plan and the reason for testing. See <a href={u('/fees/')}>Fees &amp; Insurance</a>.</p></Faq>
   </div></div></section>
-  <Cta title="Start with the question you have" />
+  <Cta />
 </Base>

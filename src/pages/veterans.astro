@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Crisis from '../components/Crisis.astro';
-import img from '../assets/veterans.jpg'; import { u } from '../lib/url';
+import { u } from '../lib/url'; import { discount } from '../data/faq';
 ---
-<Base title="Care for veterans, service members and first responders" description="Trauma therapy and PTSD evaluations in Chicago with a psychologist who is a military veteran. VA Community Care provider. First responders welcome.">
-  <PageHead title="For veterans, service members and first responders" img={img} alt="A person in boots walking a wooden path through woods" pos="72% 60%" from="Psychologist and military veteran">
-    <p class="lede">I'm a veteran and a psychologist. I know something of military life from the inside, and I want to hear what it was like for you.</p>
+<Base title="Veteran and first responder mental health care in Chicago" description="Trauma therapy and PTSD evaluations in Chicago with a psychologist who is an Army Veteran. Optum VA Community Care participant. First responders welcome.">
+  <PageHead title="For veterans, service members and first responders" from="Licensed Clinical Psychologist and Army Veteran">
+    <p class="lede">I'm a psychologist and an Army Veteran with more than 26 years of service. I know something of military life from the inside, and I want to hear what it was like for you.</p>
     <div class="actions"><Book /></div>
   </PageHead>
   <section class="band"><div class="wrap split w top"><h2>What people often ask first</h2><div>
@@ -31,7 +31,8 @@ import img from '../assets/veterans.jpg'; import { u } from '../lib/url';
     <div><h2>Therapy</h2><p>Cognitive Processing Therapy and Prolonged Exposure are two of the treatments that VA and the Department of Defense recommend for PTSD. I offer both, and we'd choose together.</p><p><a href={u('/therapy/')}>How therapy works</a></p></div>
     <div><h2>Evaluations</h2><p>A comprehensive trauma evaluation looks at PTSD, moral injury, how you cope and relate to others, and whether you're safe. I also review records you agree to share. Before we begin, I'll explain why I ask each thing and who could see the report.</p><p><a href={u('/testing/#comprehensive')}>What evaluations include and cost</a></p></div>
   </div></section>
-  <section class="band" style="padding-top:0"><div class="wrap"><h2>For units, departments and workplaces</h2><p><Confirm id="seminars">I offer seminars on mental health and resilience.</Confirm> Send me a message about your group and what you hope people take away.</p><Book kind="message" class="btn line">Ask about a seminar</Book></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><h2>For units, departments and workplaces</h2><p>I offer seminars on mental health and resilience. Send me a message about your group and what you hope people take away.</p><Book kind="message" class="btn line">Ask about a seminar</Book></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><h2>A small thank you</h2><p>{discount}</p></div></section>
   <Crisis title="If you need to talk to someone tonight" />
   <Cta />
 </Base>

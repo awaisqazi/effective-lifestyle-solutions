@@ -1,17 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import dr from '../assets/dr-raymond.jpg';
+import logo from '../assets/logo.png';
 import { practice as p } from '../data/practice';
-// img: photograph beside the words. portrait: her photo there instead. Neither: a short text header.
-// from: a small photo of her with a line, so a page never loses the person behind it.
-interface Props { title: string; img?: ImageMetadata; alt?: string; pos?: string; portrait?: boolean; from?: string }
-const { title, img, alt = '', pos = 'center', portrait = false, from } = Astro.props;
+// from: a small photo of Dr. Raymond with a line, so a page never loses the person behind it.
+interface Props { title: string; from?: string }
+const { title, from } = Astro.props;
 ---
-<section class:list={['hero sub', { plain: !img && !portrait }]}>
+<section class="hero sub plain">
   <div class="txt"><h1>{title}</h1><slot />
     {from && <div class="who from"><Image src={dr} alt="" width={168} loading="eager" /><p><b>{p.clinician}</b>{from}</p></div>}
   </div>
-  {img && <div class="pic"><Image src={img} alt={alt} widths={[480, 800, 1200, 1600]} quality={58} sizes="(min-width: 860px) 45vw, 100vw" loading="eager" style={`object-position:${pos}`} /></div>}
-  {portrait && <div class="pic portrait"><Image src={dr} alt="Dr. LaTashia Raymond, smiling" width={350} loading="eager" /></div>}
+  <Image class="seal" src={logo} alt="" width={500} loading="eager" />
 </section>

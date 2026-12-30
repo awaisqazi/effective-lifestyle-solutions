@@ -7,37 +7,60 @@ import Breathe from '../components/Breathe.astro';
 import Cta from '../components/Cta.astro';
 import home from '../assets/home.jpg';
 import face from '../assets/dr-raymond.jpg';
-import pencil from '../assets/pencil.jpg';
-import birch from '../assets/about.jpg';
-import { practice as p } from '../data/practice';
-import { u } from '../lib/url';
+import { practice as p, areas } from '../data/practice';
+import { u, concept } from '../lib/url';
 const reduced = "If the cost is a worry, please ask me about a reduced fee.";
 const paths = [
   { k: 'Something happened, and it still affects me', h: 'Trauma therapy', t: "I'm glad you're here. You don't have to tell me the whole story. We can start with whatever is hardest right now, like sleep or feeling on edge, and go from there.", len: '50-minute sessions, often weekly', cost: '$200 a session', to: '/therapy/', l: 'How therapy works' },
   { k: 'I am hurting from racism or discrimination', h: 'Therapy that takes it seriously', t: "You won't have to convince me that it happened, or explain why it hurts. Your culture, your identity and what you've lived through are all welcome here.", len: '50-minute sessions, often weekly', cost: '$200 a session', to: '/therapy/', l: 'How therapy works' },
-  { k: 'I served, or I am a first responder', h: 'Care from someone who served', t: "I'm a veteran too, so some of this won't need explaining. I also welcome police, fire, EMS, dispatch and corrections.", len: 'Therapy, an evaluation, or both', cost: 'VA may cover care it approves', to: '/veterans/', l: 'Care for veterans and first responders' },
+  { k: 'I served, or I am a first responder', h: 'Care from someone who served', t: "I'm an Army Veteran, so some of this won't need explaining. I also welcome police, fire, EMS, dispatch and corrections.", len: 'Therapy, an evaluation, or both', cost: 'VA may cover care it approves', to: '/veterans/', l: 'Care for veterans and first responders' },
   { k: 'I think I might have ADHD', h: 'An ADHD evaluation', t: "Trouble with focus can come from ADHD, trauma, anxiety or poor sleep, and sometimes more than one. We'll look at the whole picture together, so the help you get fits you.", len: '6 to 10 hours, split over visits', cost: '$1,500 to $2,500', to: '/testing/#adhd', l: 'How testing works' },
-  { k: 'I wonder if I am autistic, or have a learning difference', h: 'An in-depth evaluation', t: "Many adults come to this question after years of working hard to fit in or keep up. We'll look at how you think, learn and get through daily life, and I'll put what I find in writing.", len: '12 to 16 hours or more, split over visits', cost: '$2,800 to $3,500', to: '/testing/#autism', l: 'How testing works' },
+  { k: 'I wonder about autism or a learning difference', h: 'An in-depth evaluation', t: "Many adults come to this question after years of working hard to fit in or keep up. We'll look at how you think, learn and get through daily life, and I'll put what I find in writing.", len: '12 to 16 hours or more, split over visits', cost: '$2,800 to $3,500', to: '/testing/#autism', l: 'How testing works' },
   { k: 'I am asking for my child', h: 'Testing for your child', t: "You know your child best, so I'll start by listening to you. We'll talk about your child's age, what you're seeing, and which evaluation would help. My therapy practice is for adults.", len: 'Depends on the evaluation', cost: 'From $1,500', to: '/testing/#child', l: 'How testing works' },
 ];
+const featured = [
+  ['Individual Therapy (Adults 18+)', 'Trauma-informed therapy for PTSD, complex trauma, anxiety, depression, stress, sleep problems and life transitions.', '/therapy/'],
+  ['Psychological Evaluations', 'Comprehensive testing used to better understand mental health concerns, strengths, challenges, diagnoses, and treatment recommendations.', '/testing/'],
+  ['ADHD Evaluations', 'For children, adolescents, and adults with concerns about attention, organization, impulsivity, or executive functioning.', '/testing/#adhd'],
+  ['Autism Evaluations', 'An evaluation of characteristics associated with autism spectrum disorder, with diagnostic clarification when appropriate.', '/testing/#autism'],
+  ['Educational Testing', 'Testing of learning, academic achievement, and cognitive functioning to answer questions about school and learning differences.', '/testing/#autism'],
+];
+const why = ['Personalized care from one experienced psychologist', 'Evidence-based treatment and assessment', 'Trauma-informed approach', 'Comprehensive evaluation services', 'Detailed reports with practical recommendations', 'Veteran-informed perspective', 'Culturally responsive care', 'Consistent care from one psychologist throughout the process'];
 ---
-<Base title="Trauma therapy and psychological testing in Chicago" description="Dr. LaTashia Raymond is a Chicago psychologist and military veteran offering trauma therapy and testing for PTSD, ADHD, autism and learning differences.">
+<Base title="Psychological testing and trauma therapy in Chicago" description="Trauma-informed therapy for adults and psychological, ADHD, autism and educational evaluations for children, adolescents and adults with Dr. LaTashia Raymond in Chicago.">
   <section class="hero">
     <div class="txt">
-      <div class="who chip"><Image src={face} alt="Dr. LaTashia Raymond" width={168} loading="eager" /><p><b>{p.clinician}</b>Psychologist and military veteran</p></div>
-      <h1>Trauma therapy and psychological testing, with a psychologist who is also a veteran</h1>
-      <p class="lede">Whatever brought you here, you don't have to work through it alone. I offer warm, collaborative therapy for adults living with trauma, and testing for people who want to understand PTSD, ADHD, autism or learning differences.</p>
-      <div class="actions"><Book /><a class="btn ghost" href="#start">Help me choose</a></div>
-      <p class="note">About <Confirm id="consult">{p.consult}</Confirm>, with no pressure to continue. Booking opens a secure window: choose Free Initial Consultation, then a time.</p>
+      <div class="who chip"><Image src={face} alt="Dr. LaTashia Raymond" width={168} loading="eager" /><p><b>{p.clinician}</b>Licensed Clinical Psychologist</p></div>
+      <h1 class="lines"><span class="l">Empathy Meets Expertise. </span><span class="l">Assessments That Inform. </span><span class="l">Therapy That Transforms.</span></h1>
+      <p class="lede">Offering trauma-informed therapy for adults and comprehensive psychological, educational, ADHD, autism, and trauma-focused evaluations for children, adolescents, and adults.</p>
+      <p>Every service is tailored to each client's unique needs, strengths, and goals.</p>
+      <div class="actions"><Book /><a class="btn ghost" href={u('/services/')}>Explore Services</a></div>
+      <p class="note">New here? Start with a free consultation, about <Confirm id="consult">{p.consult}</Confirm>. Booking opens a secure window.</p>
     </div>
     <div class="pic">
-      <Image src={home} alt="A plank path leading through a birch forest" width={1000} widths={[480, 720, 1000]} quality={34} sizes="(min-width: 860px) 45vw, 65vw" loading="eager" fetchpriority="high" style="object-position:50% 70%" />
-      <div class="card"><Image src={face} alt="Dr. LaTashia Raymond, smiling" width={350} loading="eager" /><p><b>{p.clinician}</b>Licensed clinical psychologist and military veteran</p></div>
+      <Image src={home} alt="A plank path leading through a woodland of birch and fir" width={1000} widths={[480, 720, 1000]} quality={34} sizes="(min-width: 860px) 45vw, 65vw" loading="eager" fetchpriority="high" style="object-position:50% 70%" />
+      {concept && <span class="stand"><Confirm id="trail">Sample trail photo, for your approval</Confirm></span>}
+      <div class="card"><Image src={face} alt="Dr. LaTashia Raymond, smiling" width={350} loading="eager" /><p><b>{p.clinician}</b>Licensed Clinical Psychologist and Army Veteran</p></div>
     </div>
   </section>
-  <div class="facts"><ul class="wrap"><li>Accepting new clients</li><li>In person in River North, or by video</li><li>Evening appointments</li><li>VA Community Care provider</li></ul></div>
+  <div class="facts"><ul class="wrap"><li>In person in Chicago, or by secure video</li><li>Evening appointments</li><li>Aetna and Optum VA Community Care</li><li>PSYPACT authorized</li></ul></div>
 
-  <section class="band" id="start"><div class="wrap">
+  <section class="band white"><div class="wrap split w top">
+    <h2>Thoughtful Assessment. Clear Answers. Personalized Care.</h2>
+    <div>
+      <p class="lede">Effective Lifestyle Solutions, PLLC provides evidence-based therapy and psychological services designed to help individuals better understand themselves, their challenges, and their strengths.</p>
+      <p>Clients work directly with Dr. Raymond, a licensed clinical psychologist and Army Veteran, throughout therapy and the evaluation process.</p>
+      <p>This solo practice model allows for personalized attention, continuity of care, and direct access to the psychologist providing services.</p>
+      <p><a href={u('/about/')}>Meet Dr. Raymond</a></p>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Services</h2>
+    <div class="cards three">{featured.map(([h, t, to]) => <div><h3>{h}</h3><p>{t}</p><p><a href={u(to)}>Learn more<span class="vh"> about {h}</span></a></p></div>)}</div>
+  </div></section>
+
+  <section class="band sage" id="start"><div class="wrap">
     <h2>What brings you here?</h2>
     <p class="lede">Choose one if you'd like, or keep scrolling. Nothing you choose is saved or sent.</p>
     <fieldset class="finder"><legend class="vh">What brings you here?</legend>
@@ -50,15 +73,12 @@ const paths = [
     <p class="vh" role="status" id="picked"></p>
   </div></section>
 
-  <section class="band white"><div class="wrap split">
-    <Image class="photo" src={birch} alt="Birch trees in autumn" widths={[480, 800, 1200]} quality={58} sizes="(min-width: 860px) 45vw, 90vw" />
-    <div>
-      <h2>Empathy meets expertise</h2>
-      <p>My time in the military showed me how deeply trauma and stress affect service members, veterans and their families. I bring that experience with me, along with my training as a psychologist.</p>
-      <p><Confirm id="story">I also have roots in an underserved community. That shaped my commitment to culturally responsive care, without judgment, for people from every background.</Confirm></p>
-      <p>We'll work as a team. Your care will be shaped around your needs, your values and your goals, and you'll always have a say in what we do and how fast we go.</p>
-      <p><a href={u('/about/')}>More about my background</a></p>
-    </div>
+
+  <Breathe />
+
+  <section class="band"><div class="wrap split w top">
+    <div><h2>Areas of Focus</h2><p>You don't need a diagnosis, or a name for what you're going through, to reach out.</p></div>
+    <ul class="ticks cols2">{areas.map((x) => <li>{x}</li>)}</ul>
   </div></section>
 
   <section class="band sage"><div class="wrap">
@@ -66,25 +86,14 @@ const paths = [
     <ol class="steps three">
       <li><h3>We talk</h3><p>A free consultation, about <Confirm id="consult">{p.consult}</Confirm>. Ask me anything, and take your time deciding whether I'm right for you.</p></li>
       <li><h3>You take your time with the forms</h3><p>They come through a secure client portal, so you can fill them in somewhere private. You'll also see the cost in writing first.</p></li>
-      <li><h3>We meet</h3><p>At 101 W Grand Ave or by video, whichever feels better. We'll talk about what matters most to you and plan the next step.</p></li>
+      <li><h3>We meet</h3><p>At the office or by video, whichever feels better. We'll talk about what matters most to you and plan the next step.</p></li>
     </ol>
   </div></section>
 
-  <Breathe />
 
-  <section class="band"><div class="wrap split">
-    <div>
-      <h2>Testing that helps you understand yourself</h2>
-      <p>Having a name for what you've been living with can be a relief. I also want you to leave knowing what can help. Every evaluation ends with a written report and time to go through it together.</p>
-      <ul class="ticks"><li>PTSD and trauma, civilian or military</li><li>ADHD, for children and adults</li><li>Autism and learning differences</li><li>Questions about a diagnosis</li></ul>
-      <div class="actions"><a class="btn line" href={u('/testing/')}>How testing works</a><a href={u('/fees/')}>Estimate the cost</a></div>
-    </div>
-    <Image class="photo" src={pencil} alt="A hand writing with a mechanical pencil" widths={[480, 800, 1200]} quality={58} sizes="(min-width: 860px) 45vw, 90vw" />
-  </div></section>
-
-  <section class="band dark"><div class="wrap split">
-    <h2>You should not have to translate your service</h2>
-    <div><p class="lede">I'm a veteran, and I welcome veterans, active duty, Guard and Reserve, and first responders. You can bring all of it here, at your own pace.</p><div class="actions"><a class="btn light" href={u('/veterans/')}>Care for veterans and first responders</a></div></div>
+  <section class="band dark"><div class="wrap split w top">
+    <h2>Why Choose Effective Lifestyle Solutions, PLLC?</h2>
+    <ul class="ticks cols2">{why.map((x) => <li>{x}</li>)}</ul>
   </div></section>
   <Cta />
 </Base>

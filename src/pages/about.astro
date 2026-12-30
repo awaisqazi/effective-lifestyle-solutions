@@ -1,24 +1,32 @@
 ---
-import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import PageHead from '../components/PageHead.astro'; import Cta from '../components/Cta.astro';
-import { u } from '../lib/url';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro';
+import dr from '../assets/dr-raymond.jpg'; import { u } from '../lib/url';
+const creds = ['Licensed Clinical Psychologist', 'Army Veteran with 26+ years of service', '12+ years of crisis and trauma experience', 'Comprehensive psychological assessment expertise', 'Evidence-based therapy', 'PSYPACT Authorized Provider', 'Personalized care in a solo practice'];
 ---
-<Base title="About Dr. LaTashia Raymond" description="Dr. LaTashia Raymond, Psy.D., is a licensed clinical psychologist and military veteran in Chicago specializing in trauma and psychological assessment.">
-  <PageHead portrait title="Hello, I'm Dr. LaTashia Raymond"><p class="lede">I'm a psychologist and a military veteran, and the founder and clinical director of Effective Lifestyle Solutions. I'm glad you're here.</p></PageHead>
+<Base title="Meet Dr. Raymond, Chicago psychologist" description="Dr. LaTashia Raymond is a licensed clinical psychologist in Chicago and an Army Veteran with more than 26 years of service and 12 years of crisis and trauma experience.">
+  <section class="hero meet center"><Image src={dr} alt="Dr. LaTashia Raymond, smiling" width={350} loading="eager" /><h1>Meet Dr. Raymond</h1><p class="lede">I am Dr. Raymond, a licensed clinical psychologist and founder of Effective Lifestyle Solutions, PLLC.</p></section>
   <section class="band"><div class="wrap split w top">
-    <h2>Why I do this work</h2>
+    <h2>Military and professional background</h2>
     <div>
-      <p class="lede"><Confirm id="service">I'm a 26-year veteran.</Confirm> My time in the military showed me how deeply trauma and stress affect service members, veterans and the people who love them.</p>
-      <p><Confirm id="story">My roots in an underserved community shaped my commitment to culturally responsive, nonjudgmental care for people from all backgrounds. You deserve to be understood in the context of your own life.</Confirm></p>
-      <p><Confirm id="experience">I have more than 12 years of crisis and trauma experience, including work before I was licensed as a psychologist.</Confirm> Today I offer trauma therapy for adults, and evaluations for people who want to understand themselves or their child better. In both, I listen to the person first.</p>
-      <p>My approach is collaborative, warm and tailored to you, never one-size-fits-all. Together, we'll work toward clarity, healing and meaningful change that fits your values and goals.</p>
+      <p class="lede">As an Army Veteran with more than 26 years of military service and over 12 years of crisis and trauma experience, I understand many of the unique challenges faced by Service Members, Veterans, First Responders, and their families.</p>
+      <p>My work extends beyond military populations and includes adults from many different backgrounds who are navigating trauma, PTSD, community violence, childhood trauma, racial trauma, anxiety, stress, depression, life transitions, and sleep difficulties.</p>
+      <p><Confirm id="story">My roots in an underserved community shaped my commitment to culturally responsive, nonjudgmental care.</Confirm></p>
+      <p>I provide individual therapy for adults and comprehensive psychological evaluation services for children, adolescents, and adults. <a href={u('/services/')}>See services</a></p>
     </div>
   </div></section>
-  <section class="band white"><div class="wrap"><h2>What you can count on</h2><p>In therapy or in testing, you can expect these from me.</p>
-    <div class="rows" style="margin-top:28px"><div><h3>You set the pace</h3><p>I'll explain the options and we'll decide together. You can always change your mind.</p></div><div><h3>Your whole life counts</h3><p>Culture, race, faith, family and service all shape how people hurt and heal. They belong in the room.</p></div><div><h3>Research, used with care</h3><p>I draw on approaches with research behind them, and we check whether they're working for you.</p></div><div><h3>No surprises</h3><p>I'll tell you the cost, the steps and the reasons ahead of time.</p></div></div>
+  <section class="band white"><div class="wrap split w top">
+    <h2>My approach</h2>
+    <div>
+      <p>I believe therapy and assessment should be collaborative, practical, and personalized.</p>
+      <p>Rather than relying on a one-size-fits-all approach, I work closely with clients to understand their goals, experiences, strengths, and challenges.</p>
+      <p>My goal is to provide clear information, thoughtful recommendations, and support that is relevant to each person's situation.</p>
+      <p>Seeking help takes courage. Whether you are working through trauma, managing stress, adjusting to life changes, or looking for answers through psychological testing, my goal is to provide a supportive environment where you feel heard, respected, and understood.</p>
+    </div>
   </div></section>
-  <section class="band sage"><div class="wrap"><h2>Training and credentials</h2>
-    <dl class="spec"><dt>Degree</dt><dd><Confirm id="education">Doctor of Psychology (Psy.D.), clinical psychology, William James College</Confirm></dd><dt>License</dt><dd><Confirm id="license">Licensed clinical psychologist, Illinois, 071.022456</Confirm></dd><dt>Focus</dt><dd>Trauma and PTSD, psychological and neuropsychological assessment, autism assessment</dd><dt>Treatments</dt><dd>Cognitive Processing Therapy, Prolonged Exposure, Cognitive Behavioral Therapy</dd><dt>Member</dt><dd>American Psychological Association</dd><dt>Veterans</dt><dd>VA Community Care provider</dd></dl>
-    <p><a href={u('/veterans/')}>Care for veterans and first responders</a></p>
+  <section class="band sage"><div class="wrap split top">
+    <div><h2>Credentials</h2><ul class="ticks">{creds.map((c) => <li>{c}</li>)}</ul></div>
+    <div><h2>Training and license</h2><dl class="spec"><dt>Degree</dt><dd><Confirm id="education">Doctor of Psychology (Psy.D.), clinical psychology, William James College</Confirm></dd><dt>License</dt><dd><Confirm id="license">Licensed clinical psychologist, Illinois, 071.022456</Confirm></dd><dt>Treatments</dt><dd>Cognitive Processing Therapy, Prolonged Exposure, Cognitive Behavioral Therapy</dd><dt>Member</dt><dd>American Psychological Association</dd></dl></div>
   </div></section>
   <Cta />
 </Base>

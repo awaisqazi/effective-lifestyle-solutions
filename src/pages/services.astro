@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro';
+import { areas } from '../data/practice'; import { u } from '../lib/url';
+const evals = [
+  ['Psychological Evaluation', 'Comprehensive testing used to better understand mental health concerns, strengths, challenges, diagnoses, and treatment recommendations.'],
+  ['ADHD Evaluation', 'Comprehensive assessment for children, adolescents, and adults experiencing concerns related to attention, concentration, organization, impulsivity, or executive functioning.'],
+  ['Autism Evaluation', 'Assessment designed to evaluate characteristics associated with autism spectrum disorder and provide diagnostic clarification when appropriate.'],
+  ['Educational Testing', 'Assessment of learning, academic achievement, and cognitive functioning to help answer questions related to educational performance and learning differences.'],
+];
+const more = [
+  ['Learning Disability Evaluations', 'Looks at reading, writing and math to explain why schoolwork is harder than it should be.'],
+  ['Academic Achievement Testing', 'Measures current skills in reading, writing and math.'],
+  ['Cognitive/IQ Testing', 'Measures reasoning, problem solving and how you process information.'],
+  ['Personality Assessments', 'Looks at patterns in how you think, feel and relate to other people.'],
+  ['Diagnostic Clarification', 'Helps when a diagnosis is unclear, or no longer seems to fit.'],
+  ['PTSD Evaluations', 'Uses a structured interview and trauma measures to see whether symptoms meet the criteria for PTSD.'],
+  ['Comprehensive Trauma Evaluations', 'Takes a wider look at trauma, moral injury, coping and relationships, with a review of your records.'],
+  ['Attention and Executive Functioning', 'Tests focus, planning, organization and follow-through.'],
+  ['Memory and Cognitive Functioning', 'Tests learning, recall and thinking speed.'],
+];
+---
+<Base title="Therapy and psychological testing services in Chicago" description="Individual therapy for adults 18 and older, plus psychological, ADHD, autism, educational, PTSD and trauma evaluations for children, adolescents and adults in Chicago.">
+  <PageHead title="Therapy and psychological evaluations" from="Licensed Clinical Psychologist">
+    <p class="lede">Individual therapy is for adults ages 18 and older. Psychological evaluations are for children, adolescents, and adults. You work directly with me for both.</p>
+    <div class="actions"><Book /></div>
+  </PageHead>
+  <section class="band"><div class="wrap split w top">
+    <div><h2>Individual Therapy</h2><p><b>Adults ages 18+</b></p><p>A place to work through trauma, stress and change at a pace that feels manageable, in person or by secure video.</p><p><Confirm id="pages"><a href={u('/therapy/')}>How therapy works</a></Confirm></p></div>
+    <ul class="ticks cols2">{areas.map((x) => <li>{x}</li>)}</ul>
+  </div></section>
+  <section class="band white"><div class="wrap">
+    <h2>Psychological Assessment &amp; Evaluation</h2><p class="lede">For children, adolescents, and adults. Every evaluation ends with a written report and time to go over it together.</p>
+    <div class="cards">{evals.map(([h, t]) => <div><h3>{h}</h3><p>{t}</p></div>)}</div>
+    <h3 class="big" style="margin-top:52px">Additional assessment services</h3>
+    <div class="cards small3 three">{more.map(([h, t]) => <div><h3>{h}</h3><p>{t}</p></div>)}</div>
+    <p style="margin-top:30px"><a href={u('/testing/')}>What happens in an evaluation</a></p>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>Additional services</h2><div class="rows">
+    <div><h3>Consultation Services</h3><p><Confirm id="seminars">If you have a question about trauma or psychological assessment, I can consult with you.</Confirm> <Book kind="message" class="">Send me a message</Book> about what you need.</p></div>
+    <div><h3>Mental Health and Resilience Seminars</h3><p>For units, departments and workplaces. Tell me about your group and what you hope people take away.</p></div>
+    <div><h3>Service Members, Veterans and First Responders</h3><p>How VA Community Care works, what stays private, and common questions. <a href={u('/veterans/')}>Read more</a></p></div>
+  </div></div></section>
+  <Cta />
+</Base>

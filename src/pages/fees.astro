@@ -1,21 +1,30 @@
 ---
-import Base from '../layouts/Base.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Estimate from '../components/Estimate.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro';
-import PageHead from '../components/PageHead.astro'; import { practice as p, reducedFee } from '../data/practice'; import { money, range, u } from '../lib/url';
+import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import Estimate from '../components/Estimate.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro';
+import PageHead from '../components/PageHead.astro'; import { practice as p, reducedFee, evaluations as ev, cognitiveAddOn } from '../data/practice'; import { superbill, discount, insurance, payment } from '../data/faq'; import { money, range, u } from '../lib/url';
 ---
-<Base title="Fees and insurance" description="Therapy is $200 for 50 minutes. Most evaluations are $1,500 to $3,500. See reduced fees, insurance, VA Community Care and a cost estimate.">
-  <PageHead title="Clear costs, before you decide"><p class="lede">Therapy is <b>{money(p.session)}</b> for 50 minutes, or <b>{money(p.shortSession)}</b> for 30. Your first consultation is free. If this is more than you can manage, <a href="#reduced">see how reduced fees work</a>.</p></PageHead>
-  <section class="band sage"><div class="wrap"><h2>Estimate an evaluation</h2><Estimate /></div></section>
-  <section class="band"><div class="wrap"><h2>Ways to pay</h2><div class="rows">
-    <div id="reduced"><h3>Reduced fee</h3><p><Confirm id="reduced">I keep a few openings based on income. Reduced evaluations run {range(reducedFee, money)}.</Confirm> You can simply say, "I need a reduced fee." I'll tell you what I ask for and whether I have an opening. If I don't, I'll help you think about other places to look.</p></div>
-    <div><h3>VA Community Care</h3><p>VA pays when it has approved your care first. <a href={u('/veterans/#va')}>See the steps</a>.</p></div>
-    <div><h3>Insurance</h3><p><Confirm id="insurance">I accept Aetna, and Optum for VA Community Care.</Confirm> <Book kind="message" class="">Send me the name of your plan</Book> and I'll let you know where it stands.</p></div>
-    <div><h3>Out of network</h3><p>You pay me directly and I give you a superbill, an itemized receipt you can send to your plan. Ask your plan what it pays back for out-of-network mental health care.</p></div>
-    <div><h3>Self-pay</h3><p>Major credit cards and health savings accounts, online through your client portal.</p></div>
+<Base title="Fees and insurance for therapy and testing" description="Therapy is $200 for 50 minutes. ADHD testing is $1,500 to $2,500 and other evaluations are $1,500 to $3,500. Aetna and Optum VA Community Care accepted.">
+  <PageHead title="Fees & Insurance"><p class="lede">You will know what a service costs before you decide. Evaluation costs depend on the referral questions, complexity, testing requirements, records review, and scope of assessment. A personalized estimate is provided following consultation.</p></PageHead>
+  <section class="band"><div class="wrap"><h2>Fee schedule</h2>
+    <div class="cards">
+      <div><h3>Individual therapy</h3><p><Confirm id="half">50 minutes</Confirm></p><p class="amt">{money(p.session)}</p></div>
+      {ev.map((e) => <div><h3>{e.name}</h3><p class="amt">{range(e.price, money)}</p></div>)}
+      <div><h3>Add-on cognitive testing</h3><p class="amt">{range(cognitiveAddOn.price, money)}</p></div>
+    </div>
+  </div></section>
+  <section class="band sage"><div class="wrap"><h2>Estimate an evaluation</h2><p>Choose one to see the hours and what is included.</p><Estimate /></div></section>
+  <section class="band white"><div class="wrap split top">
+    <div><h2>Military and first responder discount</h2><p>{discount}</p></div>
+    <div id="reduced"><h2>Limited reduced-fee openings</h2><p>A limited number of reduced-fee openings may be available for therapy and psychological evaluations based on current practice capacity.</p><p><b>Reduced fee range:</b> <Confirm id="reduced">{range(reducedFee, money)}</Confirm></p><p>To ask, you can simply say, "I need a reduced fee."</p></div>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>Insurance and payment</h2><div class="rows">
+    <div><h3>Insurance</h3><div>{insurance.map((x) => <p>{x}</p>)}<p>VA Community Care needs VA's approval before you start. <a href={u('/veterans/#va')}>See the steps</a>.</p></div></div>
+    <div><h3>Superbills</h3><p>{superbill}</p></div>
+    <div><h3>Payment methods</h3><p>{payment}.</p></div>
   </div></div></section>
   <section class="band white"><div class="wrap split w top"><h2>Good to know</h2><div>
     <Faq q="What should I ask my insurance company?"><ul><li>Do I have out-of-network mental health benefits?</li><li>What is my deductible, and how much have I met?</li><li>What percentage do you pay back for outpatient therapy?</li><li>Do you cover psychological testing, and does it need approval first?</li></ul></Faq>
     <Faq q="Will I get an estimate in writing?"><p>Yes. If you are uninsured or not using insurance, federal law gives you the right to a Good Faith Estimate before care. If a bill is $400 or more above the estimate, you can dispute it. See <a href="https://www.cms.gov/medical-bill-rights/know-your-rights/no-insurance">CMS on your rights</a>.</p></Faq>
     <Faq q="What if I need to cancel?"><p><Confirm id="cancel">I know plans change. Please give me at least 24 hours notice when you can. Later cancellations may be charged.</Confirm></p></Faq>
   </div></div></section>
-  <Cta title="Ask me about cost before you decide" />
+  <Cta />
 </Base>

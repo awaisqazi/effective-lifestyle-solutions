@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro"; import PageHead from "../components/PageHead.astro";
+import { practice as p } from "../data/practice"; import { u } from "../lib/url";
+---
+<Base title="Terms and Conditions" description="Plain-language terms for using the Effective Lifestyle Solutions, PLLC website.">
+  <PageHead title="Terms & Conditions"><p class="lede">These are the terms for using this website.</p></PageHead>
+  <section class="band"><div class="wrap"><div class="policy">
+    <p>Draft for review before launch.</p>
+    <h2>General information only</h2><p>This website describes the practice and its services. It is not medical or psychological advice, a diagnosis or treatment.</p>
+    <h2>No psychologist-client relationship</h2><p>Reading this website, sending a message or requesting a consultation does not make you a client. That begins only after we both agree to work together and you complete the required forms.</p>
+    <h2>Emergencies</h2><p>Do not use this website, email or messages in an emergency. Call 911 if you are in danger. Call or text 988 for crisis support at any hour.</p>
+    <h2>Fees and availability</h2><p>Fees, insurance participation and openings can change. Your written estimate and signed agreements are what apply to your care.</p>
+    <h2>Links to other websites</h2><p>Some links lead to websites the practice does not control, and it is not responsible for their content.</p>
+    <h2>Use of content</h2><p>The writing, logo and photographs belong to the practice or are used with permission. Please ask before you reuse them.</p>
+    <h2>Questions</h2><p>Call <a href={`tel:${p.tel}`}>{p.phone}</a> or email <a href={`mailto:${p.email}`}>{p.email}</a>. See also the <a href={u('/privacy/')}>Privacy Policy</a>.</p>
+  </div></div></section>
+</Base>

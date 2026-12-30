@@ -9,7 +9,8 @@ Astro site for a Chicago psychology practice. Static, no trackers or forms of it
 
 ## Where things live
 - `src/data/practice.ts`: phone, address, hours, prices, evaluations, SimplePractice IDs
-- `src/data/confirm.ts`: details the practice still needs to confirm, also listed at `/review/`
+- `src/data/confirm.ts`: details the practice still needs to confirm
+- `src/data/walkthrough.ts`: how those details are grouped for the walkthrough at `/review/`, and the Google Form its notes go to
 - `src/scripts/booking.ts`: opens the SimplePractice window
 - `RESEARCH.md`: design evidence. `CREDITS.md`: photo sources
 

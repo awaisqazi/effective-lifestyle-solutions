@@ -4,4 +4,4 @@ import { concept } from '../lib/url';
 interface Props { id: ConfirmId }
 const { id } = Astro.props;
 ---
-{concept ? <span class="cf" data-cf={confirm[id].why}><slot /></span> : <slot />}
+{concept ? <span class="cf" data-cid={id} data-cf={confirm[id].why}><slot /></span> : <slot />}

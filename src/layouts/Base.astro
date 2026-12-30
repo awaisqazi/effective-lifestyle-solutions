@@ -27,7 +27,7 @@ const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'Loc
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {concept && <div class="cbar"><span><b>Design concept.</b> Not the practice's live website. <a href={u('/review/')}>What to confirm</a></span><label><input type="checkbox" id="marks" /> Mark details to confirm</label></div>}
+    {concept && <div class="cbar"><span><b>Design concept.</b> Not the practice's live website. <a href={u('/review/')}>Walk through it together</a></span><label><input type="checkbox" id="marks" /> Mark details to confirm</label></div>}
     <div class="util"><div class="wrap"><a href={`tel:${p.tel}`}>Call {p.phone}</a><a href={sp.portal}>Client portal</a></div></div>
     <header class="head"><div class="wrap">
       <a class="brand" href={u('/')}><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 1C33 10 39 23 31 35 28 39 24 41 20 41 16 41 12 39 9 35 1 23 7 10 20 1Z" fill="#ae3329"/><path d="M20 10V47M20 22l7-6M20 22l-7-6M20 31l8-7M20 31l-8-7" fill="none" stroke="#fffefa" stroke-width="2.4" stroke-linecap="round"/><path d="M20 41v6" stroke="#ae3329" stroke-width="2.6" stroke-linecap="round"/></svg>{p.short}</a>
@@ -65,6 +65,18 @@ const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'Loc
       m.addEventListener('focusout', (e) => { const to = e.relatedTarget as Node | null; if (to && to !== b && !m.contains(to)) set(false); });
       const c = document.getElementById('marks') as HTMLInputElement | null;
       if (c) { c.checked = sessionStorage.getItem('marks') === '1'; c.addEventListener('change', () => sessionStorage.setItem('marks', c.checked ? '1' : '0')); }
+      // The walkthrough at /review/ points here with #cf-<id> to show one detail in place.
+      if (c && self !== top) document.documentElement.classList.add('framed');
+      const point = () => {
+        const id = location.hash.match(/^#cf-(\w+)$/)?.[1];
+        document.querySelectorAll('.cf.now').forEach((x) => x.classList.remove('now'));
+        const el = id && c ? document.querySelector<HTMLElement>(`[data-cid="${id}"]`) : null;
+        if (!el) return;
+        for (let d = el.closest('details'); d; d = d.parentElement!.closest('details')) d.open = true;
+        el.classList.add('now'); const r = el.getBoundingClientRect(); // not scrollIntoView, which would also scroll the page around the preview
+        scrollTo({ top: scrollY + r.top - Math.max(100, (innerHeight - r.height) / 2), behavior: 'instant' });
+      };
+      point(); addEventListener('load', point); addEventListener('hashchange', point);
       document.querySelectorAll('.exit').forEach((x) => x.addEventListener('click', (e) => { e.preventDefault(); document.body.hidden = true; location.replace((e.currentTarget as HTMLAnchorElement).href); }));
     </script>
   </body>

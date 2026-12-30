@@ -1,13 +1,195 @@
 ---
 import Base from '../layouts/Base.astro'; import { confirm } from '../data/confirm'; import { u } from '../lib/url';
-const items = Object.values(confirm);
+import { steps, other, form } from '../data/walkthrough';
+const all = [...steps, { ...other, ask: 'Is there anything we missed?' } as (typeof steps)[number]];
+const placed = steps.flatMap((s) => s.items ?? []);
+const missing = Object.keys(confirm).filter((k) => !placed.includes(k as keyof typeof confirm));
+if (missing.length) throw new Error(`Add to a step in walkthrough.ts: ${missing.join(', ')}`);
+const page = (p: string) => (p === '/' ? 'Home' : p[1].toUpperCase() + p.slice(2, -1));
+const choices = [['yes', 'Looks right'], ['change', 'Change it'], ['later', 'Come back to it']];
 ---
-<Base title="What to confirm" description="Details for Dr. Raymond to check before launch.">
-  <section class="band"><div class="wrap">
-    <h1>What to confirm</h1>
-    <p class="lede">{items.length} details to check before this goes live. To see each one in place, turn on "Mark details to confirm" at the top of any page.</p>
-    <table><thead><tr><th>The site says</th><th>Why to check</th><th>Page</th></tr></thead><tbody>{items.map((i) => <tr><td>{i.says}</td><td>{i.why}</td><td><a href={u(i.page)}>{i.page === '/' ? 'home' : i.page.replaceAll('/', '')}</a></td></tr>)}</tbody></table>
-    <h2 style="margin-top:56px">What would make it stronger</h2>
-    <ul class="ticks"><li>A larger portrait. The current one is 350 pixels wide, which limits how big it can be shown.</li><li>Two or three photos of the real office, so people know what they are walking into.</li><li>A short video introduction, about a minute.</li><li>The story behind the practice, in your own words.</li></ul>
-  </div></section>
+<Base title="Walk through it together" description="Details to go through together before launch.">
+  <section class="band walk" data-form={form}>
+    <div class="wrap">
+      <div class="start">
+        <h1>Let’s walk through it together</h1>
+        <p class="lede">We’ll take one topic at a time, look at what the site says, and note what to change. Nothing here is final.</p>
+        <div class="actions"><button class="btn" type="button" data-go="all">Start the full walkthrough</button><button class="btn line" type="button" data-go="key">Just the key questions</button></div>
+        <p class="small">The full version has {steps.length} topics. The short one covers {steps.filter((s) => s.key).length + 1} and leaves the rest for later. Notes save in this browser as you go, then send to a private Google Form at the end. Please leave out anything about clients.</p>
+        <details><summary>See every detail in one list</summary><ul>{Object.values(confirm).map((i) => <li><b>{i.says}.</b> {i.why} <a href={u(i.page)}>{page(i.page)}</a></li>)}</ul></details>
+      </div>
+      <noscript><p>The walkthrough needs JavaScript. You can still read every detail in the list above.</p></noscript>
+
+      <div class="go" hidden>
+        <nav aria-label="Topics"><ol>{all.map((s, n) => <li><button type="button" data-n={n} aria-label={s.title} title={s.title}></button></li>)}</ol></nav>
+        <div class="cols">
+          <div>
+            {all.map((s, n) => (
+              <section class="step" data-n={n} data-key={s.key || n === 0 || n === all.length - 1 ? '' : undefined} data-title={s.title} data-entry={s.entry} hidden>
+                <p class="count"></p><h2 tabindex="-1">{s.title}</h2><p class="ask">{s.ask}</p>
+                {s.prompts && <ul class="prompts">{s.prompts.map((q) => <li>{q}</li>)}</ul>}
+                {s.items?.map((id) => (
+                  <fieldset data-id={id} data-page={u(confirm[id].page)} data-says={confirm[id].says} data-key={s.key?.includes(id) ? '' : undefined}>
+                    <legend>{confirm[id].says}</legend><p>{confirm[id].why}</p>
+                    <div class="picks">{choices.map(([v, t]) => <label><input type="radio" name={id} value={v} /><span>{t}</span></label>)}<a class="see" href={`${u(confirm[id].page)}#cf-${id}`} target="_blank">See it on {page(confirm[id].page)}<span class="vh"> (new tab)</span></a></div>
+                  </fieldset>
+                ))}
+                <label class="note"><b>Notes</b><textarea rows={s.items ? 3 : 7} placeholder={s.items ? 'What should it say instead?' : ''}></textarea></label>
+                {s.prompts && <label class="skip-topic"><input type="checkbox" /> Come back to this topic</label>}
+              </section>
+            ))}
+            <section class="end" hidden>
+              <h2 tabindex="-1"></h2><p class="lede msg"></p>
+              <div class="open"><h3>Still open</h3><ul></ul></div>
+              <div class="actions"><button class="btn send" type="button">Send these notes</button><button class="btn rest" type="button">Go through the rest</button><button class="btn line copy" type="button">Copy all notes</button></div>
+              <h3>Your notes</h3><pre></pre>
+              <button class="btn line clear" type="button">Clear notes and start over</button>
+            </section>
+            <div class="nav"><button class="btn line prev" type="button">Back</button><button class="btn next" type="button">Next</button><span class="small saved" role="status"></span></div>
+          </div>
+          <aside><p class="small"></p><iframe title="The page being discussed"></iframe></aside>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>
+<style>
+  .walk { padding-top: 40px; } [hidden] { display: none !important; }
+  .start { max-width: 760px; } .start .small { margin-top: 20px; } .start details { margin-top: 32px; } .start li { padding: 6px 0; }
+  nav ol { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--forest); background: none; color: var(--forest); font: 650 1rem var(--sans); cursor: pointer; }
+  nav button:hover { background: var(--sage); } nav .done { background: var(--sage); } nav [aria-current] { background: var(--forest); color: #fff; }
+  .cols { display: grid; gap: 40px; } aside { display: none; }
+  .count { margin: 0; font-weight: 600; } h2 { margin: .1em 0 .3em; } h2:focus, h2:focus-visible { outline: none; box-shadow: none; } .ask { font-size: 1.2rem; }
+  .prompts li { padding: 6px 0; }
+  fieldset { border: 0; border-top: 1px solid #b9c4b2; margin: 0; padding: 18px 0; min-width: 0; } legend { float: left; width: 100%; padding: 0; font: 650 1.2rem/1.3 var(--serif); } legend + p { clear: both; margin: 0 0 12px; padding-top: 4px; }
+  fieldset.on { box-shadow: -14px 0 0 #fff0, inset 5px 0 0 var(--leaf); padding-left: 18px; }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .picks label { position: relative; cursor: pointer; }
+  .picks input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .picks span:not(.vh) { display: inline-flex; align-items: center; min-height: 46px; padding: 6px 16px; border: 2px solid var(--forest); border-radius: 23px; font-weight: 600; }
+  .picks label:hover span { background: var(--sage); } .picks input:checked + span { background: var(--forest); color: #fff; } .picks input:focus-visible + span { outline: 3px solid var(--maple); outline-offset: 3px; }
+  .see { margin-left: 6px; padding: 10px 0; }
+  .note { display: block; margin-top: 12px; } .note b { display: block; margin-bottom: 6px; } textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--forest); border-radius: 10px; font: inherit; background: #fff; color: inherit; resize: vertical; }
+  .skip-topic { display: inline-flex; gap: 10px; align-items: center; min-height: 48px; cursor: pointer; } .skip-topic input { width: 22px; height: 22px; accent-color: var(--forest); }
+  .nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; } .saved { margin: 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: #fff; border-radius: 10px; padding: 20px; } .open button { background: none; border: 0; padding: 8px 0; font: inherit; color: var(--maple-d); text-decoration: underline; cursor: pointer; text-align: left; }
+  .end .actions { margin: 24px 0 32px; }
+  @media (min-width: 62em) {
+    .cols.with { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } .with aside { display: block; position: sticky; top: 100px; align-self: start; } .with .see { display: none; }
+    aside p { margin: 0 0 8px; } iframe { width: 100%; height: calc(100vh - 170px); min-height: 420px; border: 2px solid var(--forest); border-radius: 12px; background: #fff; }
+    .cols:not(.with) > div { max-width: 760px; }
+  }
+</style>
+<script>
+  type State = { at: number; mode: '' | 'all' | 'key'; pick: Record<string, string>; note: Record<string, string>; later: Record<string, boolean>; sent: string };
+  const root = document.querySelector<HTMLElement>('.walk')!;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = root) => r.querySelector<T>(s)!;
+  const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = root) => [...r.querySelectorAll<T>(s)];
+  const KEY = 'walkthrough', blank = (): State => ({ at: -1, mode: '', pick: {}, note: {}, later: {}, sent: '' });
+  let st = blank();
+  try { st = { ...st, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* start fresh */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch { return false; } };
+
+  const steps = $$('.step'), LAST = steps.length - 1, END = steps.length, frame = $<HTMLIFrameElement>('iframe');
+  const inPlay = (n: number) => st.mode !== 'key' || steps[n].dataset.key !== undefined;
+  const list = () => steps.map((_, n) => n).filter(inPlay);
+  const items = (n: number, every = false) => $$('fieldset', steps[n]).filter((f) => every || st.mode !== 'key' || f.dataset.key !== undefined);
+  const note = (n: number) => (st.note[steps[n].dataset.entry!] || '').trim();
+  const isTalk = (n: number) => n !== LAST && !$$('fieldset', steps[n]).length;
+  const answered = (n: number) => (isTalk(n) ? !!note(n) || !!st.later[n] : items(n).every((f) => st.pick[f.dataset.id!]));
+  const LABEL: Record<string, string> = { yes: 'Looks right', change: 'Change it', later: 'Come back to it' };
+
+  const text = (n: number) => {
+    const rows = items(n, true).map((f) => `${f.dataset.says}: ${LABEL[st.pick[f.dataset.id!]] ?? 'Not covered yet'}`);
+    if (st.later[n]) rows.push('Come back to this topic');
+    if (note(n)) rows.push(`${rows.length ? 'Notes: ' : ''}${note(n)}`);
+    return rows.join('\n') || (n === LAST ? '' : 'Not covered yet');
+  };
+  const everything = () => steps.map((s, n) => (text(n) ? `${s.dataset.title}\n${text(n)}` : '')).filter(Boolean).join('\n\n');
+
+  let shown = '';
+  const show = (f?: HTMLElement) => {
+    $$('fieldset.on').forEach((x) => x.classList.remove('on'));
+    $('.cols').classList.toggle('with', !!f);
+    if (!f) return;
+    f.classList.add('on');
+    const src = `${f.dataset.page}#cf-${f.dataset.id}`;
+    $('aside p').textContent = `On the site: ${f.dataset.says}`;
+    if (src !== shown && matchMedia('(min-width: 62em)').matches) {
+      const same = shown.split('#')[0] === f.dataset.page; shown = src;
+      if (same) frame.contentWindow!.location.hash = `cf-${f.dataset.id}`; else frame.src = src;
+    }
+  };
+
+  const marks = () => $$('nav button').forEach((b, n) => {
+    const l = list(), i = l.indexOf(n); b.parentElement!.hidden = i < 0; b.textContent = String(i + 1);
+    const done = n === LAST ? !!note(n) : answered(n);
+    b.classList.toggle('done', done); b.setAttribute('aria-label', `${i + 1}. ${steps[n].dataset.title}${done ? ', answered' : ''}`);
+    n === st.at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+  });
+
+  function render(focus = true) {
+    const live = st.at >= 0, l = list();
+    $('.start').hidden = live; $('.go').hidden = !live;
+    if (!live) return;
+    if (st.at < END && !inPlay(st.at)) st.at = l[0];
+    steps.forEach((s, n) => {
+      s.hidden = n !== st.at; $('.count', s).textContent = `Topic ${l.indexOf(n) + 1} of ${l.length}`;
+      $$('fieldset', s).forEach((f) => { f.hidden = !items(n).includes(f); $$<HTMLInputElement>('input', f).forEach((i) => { i.checked = st.pick[f.dataset.id!] === i.value; }); });
+      $<HTMLTextAreaElement>('textarea', s).value = st.note[s.dataset.entry!] || '';
+      const c = s.querySelector<HTMLInputElement>('.skip-topic input'); if (c) c.checked = !!st.later[n];
+    });
+    const end = st.at === END; $('.end').hidden = !end; $('.next').hidden = end; $('.saved').textContent = '';
+    $('.next').textContent = st.at === LAST ? (l.every(answered) ? 'Finish and send' : 'Finish') : 'Next';
+    if (end) finish(); show(end ? undefined : items(st.at)[0]); marks(); save();
+    if (focus) { scrollTo({ top: 0, behavior: 'instant' }); (end ? $('.end h2') : $('h2', steps[st.at])).focus({ preventScroll: true }); }
+  }
+  const to = (n: number) => { st.at = n; render(); };
+
+  function finish(state: '' | 'sending' | 'failed' = '') {
+    const open = list().filter((n) => !answered(n)), now = everything(), sent = st.sent === now;
+    $('.end h2').textContent = state === 'sending' ? 'Sending…' : state === 'failed' ? 'That didn’t send' : sent ? (open.length ? 'Sent so far' : 'All sent. Thank you.') : open.length ? 'Almost there' : 'Ready to send';
+    $('.msg').textContent = state === 'failed' ? 'Check the internet connection and try again. Your notes are safe in this browser, and you can copy them below.'
+      : sent && open.length ? 'Everything you’ve answered has been sent. The topics below are still open whenever you want to finish them.'
+      : sent ? 'Your notes were sent to the Google Form. A copy stays in this browser until you clear it.'
+      : open.length ? 'A few things are still open. You can go back to them, or send what you have now.' : st.sent ? 'Something changed since you last sent. Sending again adds a new, complete copy.' : 'Every question has an answer.';
+    $('.open').hidden = !open.length;
+    $('.open ul').replaceChildren(...open.map((n) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = steps[n].dataset.title!; b.onclick = () => to(n); li.append(b); return li; }));
+    $<HTMLButtonElement>('.send').disabled = state === 'sending'; $('.send').hidden = sent; $('.rest').hidden = !(sent && st.mode === 'key');
+    $('.end pre').textContent = now;
+  }
+  async function send() {
+    const body = new URLSearchParams(), now = everything();
+    steps.forEach((s, n) => body.set(`entry.${s.dataset.entry}`, text(n)));
+    finish('sending');
+    // Google doesn't let another site read its reply, so this only knows the request went through.
+    try { await fetch(`https://docs.google.com/forms/d/e/${root.dataset.form}/formResponse`, { method: 'POST', mode: 'no-cors', body }); st.sent = now; save(); finish(); }
+    catch { finish('failed'); }
+    $('.end h2').focus({ preventScroll: true });
+  }
+
+  $$('[data-go]').forEach((b) => b.addEventListener('click', () => { st.mode = b.dataset.go as 'all' | 'key'; to(0); }));
+  $$('nav button').forEach((b, n) => b.addEventListener('click', () => to(n)));
+  $('.next').addEventListener('click', () => {
+    const l = list(), next = l[l.indexOf(st.at) + 1] ?? END, ready = next === END && l.every(answered) && st.sent !== everything();
+    to(next); if (ready) send();
+  });
+  $('.prev').addEventListener('click', () => { const l = list(); to(st.at === END ? LAST : l[l.indexOf(st.at) - 1] ?? -1); if (st.at < 0) save(); });
+  $('.send').addEventListener('click', send);
+  $('.rest').addEventListener('click', () => { st.mode = 'all'; to(list().find((n) => !answered(n)) ?? 0); });
+  $('.copy').addEventListener('click', async (e) => { const b = e.currentTarget as HTMLElement; try { await navigator.clipboard.writeText(everything()); b.textContent = 'Copied'; } catch { b.textContent = 'Select the notes below to copy'; } setTimeout(() => { b.textContent = 'Copy all notes'; }, 2500); });
+  $('.clear').addEventListener('click', () => { if (confirm('Clear every answer and note in this browser?')) { st = blank(); save(); shown = ''; render(); } });
+
+  const kept = (n: number) => { $('.saved').textContent = save() ? 'Saved in this browser' : 'Not saved: this browser is blocking storage. Copy your notes before you leave.'; marks(); if (n === LAST) $('.next').textContent = list().every(answered) ? 'Finish and send' : 'Finish'; };
+  steps.forEach((s, n) => {
+    $('textarea', s).addEventListener('input', (e) => { st.note[s.dataset.entry!] = (e.target as HTMLTextAreaElement).value; kept(n); });
+    s.querySelector('.skip-topic input')?.addEventListener('change', (e) => { st.later[n] = (e.target as HTMLInputElement).checked; kept(n); });
+    $$('fieldset', s).forEach((f) => {
+      f.addEventListener('focusin', () => show(f)); f.addEventListener('click', () => show(f));
+      f.addEventListener('change', (e) => { const v = (e.target as HTMLInputElement).value; st.pick[f.dataset.id!] = v; kept(n);
+        if (v === 'yes') { const more = items(n), next = more.slice(more.indexOf(f) + 1).find((x) => !st.pick[x.dataset.id!]); if (next) show(next); }
+      });
+    });
+  });
+  render(false);
+</script>

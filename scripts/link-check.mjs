@@ -11,7 +11,7 @@ for (const f of pages) {
     const [path, hash] = raw.split('#');
     let file = `dist/${f}`;
     if (path) { if (!path.startsWith(base + '/')) { console.error(f, 'outside base:', raw); bad++; continue; } const p = path.slice(base.length); file = 'dist' + (p.endsWith('/') ? p + 'index.html' : p); }
-    if (!existsSync(file)) { console.error(f, 'missing:', raw); bad++; } else if (hash && !readFileSync(file, 'utf8').includes(`id="${hash}"`)) { console.error(f, 'no anchor:', raw); bad++; }
+    if (!existsSync(file)) { console.error(f, 'missing:', raw); bad++; } else if (hash && !readFileSync(file, 'utf8').includes(hash.startsWith('cf-') ? `data-cid="${hash.slice(3)}"` : ` id="${hash}"`)) { console.error(f, 'no anchor:', raw); bad++; }
   }
 }
 console.log(`${n} internal links on ${pages.length} pages, ${bad} broken`);

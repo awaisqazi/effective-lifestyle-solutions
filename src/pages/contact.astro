@@ -5,7 +5,7 @@ import img from '../assets/contact.jpg'; import { practice as p, simplePractice 
 <Base exit title="Contact and booking" description="Book a free consultation with Dr. LaTashia Raymond, send a secure message, or call 630.866.3836. 101 W Grand Ave, Chicago, and by video.">
   <PageHead title="Reach out in the way that feels easiest" img={img} alt="A bridge over the Chicago River downtown" pos="45% 70%" from="Licensed clinical psychologist">
     <p class="lede">You can book a time, write to me or call. <Confirm id="reply">I reply within 1 to 2 business days.</Confirm></p>
-    <div class="actions"><Book /><Book kind="message" class="btn ghost" /><p>Or call the office at <a href={`tel:${p.tel}`}>{p.phone}</a></p></div>
+    <div class="actions"><Book /><Book kind="message" class="btn ghost" /><p>Or call the office at <Confirm id="phone"><a href={`tel:${p.tel}`}>{p.phone}</a></Confirm></p></div>
   </PageHead>
   <section class="band"><div class="wrap split top">
     <div><h2>What to say</h2><p>One sentence is enough. You could write, "I'd like to talk about therapy," or "I have a question about testing." You don't need to explain what happened.</p><p><Confirm id="safe">If it matters, tell me the safest way to reach you, and whether I may leave a voicemail.</Confirm></p><p>A free consultation takes about <Confirm id="consult">{p.consult}</Confirm>. We'll talk about what you're looking for, and there's no pressure to continue.</p><h3>Already a client?</h3><p><a href={sp.portal}>Sign in to your client portal</a> for forms, payments, messages and video visits.</p></div>

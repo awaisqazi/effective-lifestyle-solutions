@@ -50,6 +50,8 @@ a:hover { text-decoration-thickness: 2px; }
 .cbar input { width: 20px; height: 20px; accent-color: var(--forest); }
 @media (max-width: 40em) { .cbar label { margin-left: 0; } }
 body:has(#marks:checked) .cf { background: var(--leaf); color: #221a05; border-radius: 3px; box-shadow: 0 0 0 3px var(--leaf); }
+body .cf.now { background: var(--leaf); color: #221a05; border-radius: 3px; box-shadow: 0 0 0 5px var(--leaf); } .cf.now a { color: inherit !important; }
+.framed :is(.cbar, .dock) { display: none; }
 body:has(#marks:checked) .cf::after { content: ' (Confirm: ' attr(data-cf) ')'; font: 500 .9rem/1.4 var(--sans); letter-spacing: 0; }
 
 /* header */

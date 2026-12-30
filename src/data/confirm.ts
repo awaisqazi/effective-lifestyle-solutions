@@ -13,6 +13,7 @@ export const confirm = {
   safe: { page: '/contact/', says: 'Asking how to reach someone safely', why: 'Confirm you can follow a request such as no voicemail.' },
   education: { page: '/about/', says: 'Psy.D. in clinical psychology, William James College', why: 'From both directory profiles. Add internship and postdoctoral training here.' },
   license: { page: '/about/', says: 'Illinois license 071.022456', why: 'From both directory profiles.' },
+  phone: { page: '/contact/', says: 'Office phone, 630.866.3836', why: 'From your current website. Is this the number clients should call?' },
   suite: { page: '/contact/', says: 'Suite 217', why: 'On Psychology Today, but not on the current website.' },
   hours: { page: '/contact/', says: 'Monday to Thursday, 10 am to 8 pm', why: 'From Psychology Today. The current website only says evening hours.' },
   consult: { page: '/contact/', says: 'Free 20-minute consultation', why: 'Your SimplePractice booking window says 20 minutes. Psychology Today says 15. The window offers video or in person for it, not a phone call. Which do you want?' },

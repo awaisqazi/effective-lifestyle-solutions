@@ -1,0 +1,37 @@
+---
+import Confirm from './Confirm.astro';
+import { evaluations as ev, cognitiveAddOn as add } from '../data/practice';
+import { money, range } from '../lib/url';
+const f = ev[0];
+---
+<div class="split top est" data-ev={JSON.stringify(ev.map(({ id, hours, price, plus, includes }) => ({ id, hours, price, plus, includes })))} data-add={JSON.stringify(add)}>
+  <fieldset>
+    <legend>Which evaluation?</legend>
+    <div class="opts">
+      {ev.map((e, i) => <label><input type="radio" name="ev" value={e.id} checked={i === 0} />{e.name}</label>)}
+      <label style="margin-top:14px"><input type="checkbox" name="add" />Add cognitive testing (reasoning, memory, attention)</label>
+    </div>
+  </fieldset>
+  <div class="answer out" aria-live="polite">
+    <p style="margin:0">Typical total</p>
+    <span class="amt" data-o="price">{range(f.price, money)}</span>
+    <p>About <b data-o="hours">{range(f.hours)} hours</b> in all, including the written report and feedback session.</p>
+    <h3>What that covers</h3>
+    <ul class="ticks" data-o="inc">{f.includes.map((x) => <li>{x}</li>)}</ul>
+    <p class="small">You get a written estimate before you commit. <Confirm id="reduced">A few reduced-fee openings are available.</Confirm></p>
+  </div>
+</div>
+<script>
+  const el = document.querySelector<HTMLElement>('.est')!;
+  type E = { id: string; hours: number[]; price: number[]; plus?: boolean; includes: string[] };
+  const ev: E[] = JSON.parse(el.dataset.ev!), add = JSON.parse(el.dataset.add!) as { hours: number[]; price: number[] };
+  const o = (k: string) => el.querySelector<HTMLElement>(`[data-o=${k}]`)!, usd = (n: number) => '$' + n.toLocaleString('en-US');
+  const draw = () => {
+    const e = ev.find((x) => x.id === el.querySelector<HTMLInputElement>('[name=ev]:checked')!.value)!, a = el.querySelector<HTMLInputElement>('[name=add]')!.checked;
+    const sum = (k: 'hours' | 'price') => e[k].map((v, i) => v + (a ? add[k][i] : 0));
+    o('price').textContent = sum('price').map(usd).join(' to ');
+    o('hours').textContent = `${sum('hours').join(' to ')}${e.plus ? ' or more' : ''} hours`;
+    o('inc').replaceChildren(...[...e.includes, ...(a ? ['Cognitive testing: reasoning, memory, attention or executive skills'] : [])].map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+  };
+  el.addEventListener('change', draw); draw();
+</script>

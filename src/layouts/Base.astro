@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import Book from '../components/Book.astro';
+import { practice as p, simplePractice as sp, nav } from '../data/practice';
+import { u, concept } from '../lib/url';
+interface Props { title: string; description: string; exit?: boolean }
+const { title, description, exit = false } = Astro.props;
+const full = `${title} | ${p.short}`;
+const here = Astro.url.pathname;
+const canonical = new URL(here, Astro.site).href;
+const og = new URL(u('/og.jpg'), Astro.site).href;
+const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'LocalBusiness'], name: p.name, telephone: p.tel, url: new URL(u('/'), Astro.site).href, image: og, description: 'Trauma therapy and psychological testing in Chicago.', address: { '@type': 'PostalAddress', streetAddress: p.street, addressLocality: 'Chicago', addressRegion: 'IL', postalCode: '60654', addressCountry: 'US' }, founder: { '@type': 'Person', name: 'LaTashia Raymond, Psy.D.', jobTitle: 'Licensed Clinical Psychologist' } };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {concept ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:image" content={og} /><meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#17352a" />
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {concept && <div class="cbar"><span><b>Design concept.</b> Not the practice's live website. <a href={u('/review/')}>What to confirm</a></span><label><input type="checkbox" id="marks" /> Mark details to confirm</label></div>}
+    <header class="head"><div class="wrap">
+      <a class="brand" href={u('/')}><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 1C33 10 39 23 31 35 28 39 24 41 20 41 16 41 12 39 9 35 1 23 7 10 20 1Z" fill="#ae3329"/><path d="M20 10V47M20 22l7-6M20 22l-7-6M20 31l8-7M20 31l-8-7" fill="none" stroke="#fffefa" stroke-width="2.4" stroke-linecap="round"/><path d="M20 41v6" stroke="#ae3329" stroke-width="2.6" stroke-linecap="round"/></svg>{p.short}</a>
+      <nav class="menu" id="menu" aria-label="Main"><ul>
+        {nav.map(([h, l]) => <li><a href={u(h)} aria-current={here === u(h) ? 'page' : undefined}>{l}</a></li>)}
+        <li><a href={u('/contact/')} aria-current={here === u('/contact/') ? 'page' : undefined}>Contact</a></li>
+        <li><a href={sp.portal}>Client portal</a></li>
+      </ul></nav>
+      <Book>Book a free call</Book>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div></header>
+    <main id="main"><slot /></main>
+    {exit && <a class="exit" href="https://www.weather.gov/" rel="nofollow noreferrer">Leave this site</a>}
+    <footer class="foot"><div class="wrap">
+      <div class="cols">
+        <div><h2>{p.name}</h2><p>{p.clinician}, Psy.D.<br />Licensed clinical psychologist</p></div>
+        <div><h2>Visit or call</h2><p>{p.street}<br />{p.cityline}<br /><a href={`tel:${p.tel}`}>{p.phone}</a></p></div>
+        <div><h2>Pages</h2><ul>{nav.map(([h, l]) => <li><a href={u(h)}>{l}</a></li>)}</ul></div>
+        <div><h2>Clients</h2><ul><li><a href={sp.portal}>Client portal</a></li><li><Book kind="message" class="">Send a secure message</Book></li><li><a href={sp.privacy}>Notice of privacy practices</a></li><li><a href="https://www.cms.gov/nosurprises">Your right to a cost estimate</a></li></ul></div>
+      </div>
+      <hr />
+      <p><b>In an emergency, call 911.</b> For crisis support any time, call or text <a href="tel:988">988</a>. Veterans can press 1. The client portal and messages are not monitored for emergencies.</p>
+      <p>This website does not collect health information. Booking, messages and forms open in SimplePractice, the practice's secure client system.</p>
+    </div></footer>
+    <div class="dock"><a class="btn line" href={`tel:${p.tel}`}>Call</a><Book>Book a free call</Book></div>
+    <script>
+      import '../scripts/booking';
+      const b = document.querySelector<HTMLButtonElement>('.burger')!, m = document.getElementById('menu')!;
+      const set = (o: boolean) => { m.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); b.textContent = o ? 'Close' : 'Menu'; };
+      b.addEventListener('click', () => set(!m.classList.contains('open')));
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('open')) { set(false); b.focus(); } });
+      const c = document.getElementById('marks') as HTMLInputElement | null;
+      if (c) { c.checked = sessionStorage.getItem('marks') === '1'; c.addEventListener('change', () => sessionStorage.setItem('marks', c.checked ? '1' : '0')); }
+      document.querySelector('.exit')?.addEventListener('click', (e) => { e.preventDefault(); document.body.hidden = true; location.replace((e.currentTarget as HTMLAnchorElement).href); });
+    </script>
+  </body>
+</html>

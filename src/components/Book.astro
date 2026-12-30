@@ -1,0 +1,11 @@
+---
+// Opens the live SimplePractice window over the page. Without JavaScript, or if
+// SimplePractice cannot load, it is a plain link to the practice's SimplePractice page.
+import { simplePractice as sp } from '../data/practice';
+interface Props { kind?: 'book' | 'message'; class?: string }
+const { kind = 'book', class: cls = 'btn' } = Astro.props;
+const contact = kind === 'message' ? { 'data-spwidget-contact': '' } : {};
+---
+<a class={cls} href={sp.home} data-spwidget-autobind data-spwidget-scope-global
+  data-spwidget-scope-id={sp.scopeId} data-spwidget-scope-uri={sp.scopeUri}
+  data-spwidget-application-id={sp.applicationId} {...contact}><slot>{kind === 'message' ? 'Send a secure message' : 'Book a free consultation'}</slot></a>

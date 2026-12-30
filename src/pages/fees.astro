@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import Estimate from '../components/Estimate.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro';
+import PageHead from '../components/PageHead.astro'; import img from '../assets/leaf.jpg'; import { practice as p, reducedFee } from '../data/practice'; import { money, range } from '../lib/url';
+---
+<Base title="Fees and insurance" description="Therapy is $200 for 50 minutes. Evaluations run $1,500 to $3,500. Estimate your total and see how insurance and VA Community Care work.">
+  <PageHead title="What it costs" img={img} alt="A red maple leaf in sunlight" pos="70% 60%"><p class="lede">Therapy is <b>{money(p.session)}</b> for a 50-minute session. Evaluations are priced by type. The first call is free.</p></PageHead>
+  <section class="band sage"><div class="wrap"><h2>Estimate an evaluation</h2><Estimate /></div></section>
+  <section class="band"><div class="wrap"><h2>Ways to pay</h2><div class="rows">
+    <div><h3>VA Community Care</h3><p>VA pays when it has approved your care first. There is a step-by-step guide on the veterans page.</p></div>
+    <div><h3>Insurance</h3><p><Confirm id="insurance">I accept Aetna, and Optum for VA Community Care.</Confirm> Call me with your plan name and I will tell you where it stands.</p></div>
+    <div><h3>Out of network</h3><p>You pay me directly and I give you a superbill, an itemized receipt you can send to your plan. Ask your plan what it pays back for out-of-network mental health care.</p></div>
+    <div><h3>Self-pay</h3><p>Major credit cards and health savings accounts, online through your client portal.</p></div>
+    <div><h3>Reduced fee</h3><p><Confirm id="reduced">I hold a few income-based openings. Reduced-fee evaluations run {range(reducedFee, money)}.</Confirm> Ask on the free call. You will not need to make a case for yourself.</p></div>
+  </div></div></section>
+  <section class="band white"><div class="wrap split w top"><h2>Good to know</h2><div>
+    <Faq q="What should I ask my insurance company?"><ul><li>Do I have out-of-network mental health benefits?</li><li>What is my deductible, and how much have I met?</li><li>What percentage do you pay back for outpatient therapy?</li><li>Do you cover psychological testing, and does it need approval first?</li></ul></Faq>
+    <Faq q="Will I get an estimate in writing?"><p>Yes. If you are uninsured or not using insurance, federal law gives you the right to a Good Faith Estimate before care. If a bill is $400 or more above the estimate, you can dispute it. See <a href="https://www.cms.gov/medical-bill-rights/know-your-rights/no-insurance">CMS on your rights</a>.</p></Faq>
+    <Faq q="What if I need to cancel?"><p><Confirm id="cancel">Please give me at least 24 hours notice so I can offer the time to someone else. Late cancellations may be charged.</Confirm></p></Faq>
+  </div></div></section>
+  <Cta title="Ask me about cost" />
+</Base>

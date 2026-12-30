@@ -1,0 +1,20 @@
+---
+import Book from './Book.astro';
+import Confirm from './Confirm.astro';
+import { practice as p } from '../data/practice';
+interface Props { title?: string }
+const { title = 'Start with a free call' } = Astro.props;
+---
+<section class="band maple cta">
+  <div class="wrap split">
+    <div>
+      <h2>{title}</h2>
+      <p class="lede">We talk for about <Confirm id="consult">{p.consult}</Confirm>. You tell me what you are looking for, I tell you whether I can help, and you decide what happens next.</p>
+    </div>
+    <div class="actions">
+      <Book class="btn light" />
+      <Book kind="message" class="btn ghost" />
+      <p>Or call <a href={`tel:${p.tel}`}>{p.phone}</a></p>
+    </div>
+  </div>
+</section>

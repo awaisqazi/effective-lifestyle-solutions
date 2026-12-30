@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import calm from '../assets/calm.jpg';
+---
+<section class="calm" aria-labelledby="bh">
+  <Image src={calm} alt="" widths={[640, 1200, 2000]} quality={58} sizes="100vw" />
+  <div>
+    <h2 id="bh">Looking for help can be a lot</h2>
+    <p>If it would help, take one minute here first. Breathe in for four seconds, out for six.</p>
+    <div class="ring"><b aria-live="polite">Ready</b></div>
+    <button class="btn light" type="button">Start one minute</button>
+  </div>
+</section>
+<script>
+  const s = document.querySelector('.calm')!, ring = s.querySelector('.ring')!, say = ring.querySelector('b')!, go = s.querySelector('button')!;
+  let t = 0, on = false;
+  const stop = (msg: string) => { clearTimeout(t); on = false; ring.className = 'ring'; say.textContent = msg; go.textContent = 'Start one minute'; };
+  const breathe = (left: number) => {
+    if (!left) return stop('Done');
+    ring.className = 'ring in'; say.textContent = 'In';
+    t = window.setTimeout(() => { ring.className = 'ring out'; say.textContent = 'Out'; t = window.setTimeout(() => breathe(left - 1), 6000); }, 4000);
+  };
+  go.addEventListener('click', () => { if (on) return stop('Ready'); on = true; go.textContent = 'Stop'; breathe(6); });
+</script>

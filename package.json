@@ -1,0 +1,24 @@
+{
+  "name": "effective-lifestyle-solutions",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev --port 4350",
+    "build": "astro build",
+    "preview": "astro preview --port 4350",
+    "links:check": "node scripts/link-check.mjs",
+    "check": "astro build && node scripts/link-check.mjs",
+    "concept": "PUBLIC_CONCEPT=true BASE_PATH=/effective-lifestyle-solutions SITE_ORIGIN=https://awaisqazi.github.io npm run check",
+    "concept:preview": "PUBLIC_CONCEPT=true BASE_PATH=/effective-lifestyle-solutions SITE_ORIGIN=https://awaisqazi.github.io astro preview --port 4350"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/besley": "^6.0.0",
+    "@fontsource-variable/national-park": "^6.0.1",
+    "astro": "^7.5.5"
+  }
+}

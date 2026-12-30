@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro'; import { confirm } from '../data/confirm'; import { u } from '../lib/url';
+const items = Object.values(confirm);
+---
+<Base title="What to confirm" description="Details for Dr. Raymond to check before launch.">
+  <section class="band"><div class="wrap">
+    <h1>What to confirm</h1>
+    <p class="lede">{items.length} details to check before this goes live. To see each one in place, turn on "Mark details to confirm" at the top of any page.</p>
+    <table><thead><tr><th>The site says</th><th>Why to check</th><th>Page</th></tr></thead><tbody>{items.map((i) => <tr><td>{i.says}</td><td>{i.why}</td><td><a href={u(i.page)}>{i.page === '/' ? 'home' : i.page.replaceAll('/', '')}</a></td></tr>)}</tbody></table>
+    <h2 style="margin-top:56px">What would make it stronger</h2>
+    <ul class="ticks"><li>A larger portrait. The current one is 350 pixels wide, which limits how big it can be shown.</li><li>Two or three photos of the real office, so people know what they are walking into.</li><li>A short video introduction, about a minute.</li><li>The story behind the practice, in your own words.</li></ul>
+  </div></section>
+</Base>

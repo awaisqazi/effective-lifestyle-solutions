@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Book from '../components/Book.astro';
+import Confirm from '../components/Confirm.astro';
+import Breathe from '../components/Breathe.astro';
+import Cta from '../components/Cta.astro';
+import home from '../assets/home.jpg';
+import face from '../assets/dr-raymond.jpg';
+import testing from '../assets/testing.jpg';
+import birch from '../assets/about.jpg';
+import boots from '../assets/veterans.jpg';
+import { practice as p } from '../data/practice';
+import { u } from '../lib/url';
+const paths = [
+  { k: 'Something happened, and it still affects me', h: 'Trauma therapy', t: 'You do not have to tell me the whole story on day one. We start with what is hardest now, such as sleep, being on edge or avoiding things, and build from there.', len: 'Weekly 50-minute sessions', cost: '$200 a session', to: '/therapy/', l: 'How therapy works' },
+  { k: 'I think I might have ADHD', h: 'An ADHD evaluation', t: 'Trouble with focus can come from ADHD, trauma, anxiety or poor sleep. Testing helps tell them apart, so treatment aims at the right thing.', len: '6 to 10 hours in all', cost: '$1,500 to $2,500', to: '/testing/', l: 'How testing works' },
+  { k: 'I wonder if I am autistic, or have a learning difference', h: 'An in-depth evaluation', t: 'Many adults reach this question after years of working around it. We look at how you think, learn and get through daily life, then put the answer in writing.', len: '12 to 16 hours or more', cost: '$2,800 to $3,500', to: '/testing/', l: 'How testing works' },
+  { k: 'I served, or I am a first responder', h: 'Care from someone who served', t: 'I am a veteran too, so you will not need to explain the acronyms. I see veterans through VA Community Care, and service members and first responders privately.', len: 'Therapy, an evaluation, or both', cost: 'VA may cover approved care', to: '/veterans/', l: 'Care for veterans and first responders' },
+  { k: 'I am asking for my child', h: 'Testing for a child or teen', t: 'I offer ADHD and learning evaluations for young people. You will leave with findings and recommendations you can share with a school. My therapy practice is for adults.', len: '6 to 16 hours, by question', cost: '$1,500 to $3,500', to: '/testing/', l: 'How testing works' },
+  { k: 'I am not sure yet', h: 'A free phone call', t: 'That is a fine place to start. Tell me what has been going on and I will say plainly what might help, even if that is someone else.', len: `About ${p.consult}`, cost: 'Free', to: '/faq/', l: 'Read common questions' },
+];
+---
+<Base title="Trauma therapy and psychological testing in Chicago" description="Dr. LaTashia Raymond is a Chicago psychologist and military veteran offering trauma therapy and testing for PTSD, ADHD, autism and learning differences.">
+  <section class="hero">
+    <div class="txt">
+      <div class="who chip"><Image src={face} alt="Dr. LaTashia Raymond" width={168} loading="eager" /><p><b>{p.clinician}</b>Psychologist and military veteran</p></div>
+      <h1>Trauma therapy and psychological testing, from a psychologist who also served</h1>
+      <p class="lede">I help adults in Chicago work through trauma, and I help people of all ages get clear answers about PTSD, ADHD, autism and learning.</p>
+      <div class="actions"><Book /><a class="btn ghost" href="#start">Find where to start</a></div>
+    </div>
+    <div class="pic">
+      <Image src={home} alt="A plank path leading through a birch forest" width={1000} widths={[480, 720, 1000]} quality={34} sizes="(min-width: 860px) 45vw, 100vw" loading="eager" fetchpriority="high" style="object-position:50% 70%" />
+      <div class="card"><Image src={face} alt="Dr. LaTashia Raymond, smiling" width={350} loading="eager" /><p><b>{p.clinician}</b>Licensed clinical psychologist and military veteran</p></div>
+    </div>
+  </section>
+  <div class="facts"><ul class="wrap"><li>Accepting new clients</li><li>In person in River North, or by video</li><li>Evening appointments</li><li>VA Community Care provider</li></ul></div>
+
+  <section class="band" id="start"><div class="wrap">
+    <h2>What brings you here?</h2>
+    <p class="lede">Pick the closest one. Nothing you choose is saved.</p>
+    <div class="split top finder">
+      <fieldset><legend class="vh">What brings you here?</legend><div class="opts">
+        {paths.map((x, i) => <label><input type="radio" name="path" value={i} checked={i === 0} />{x.k}</label>)}
+      </div></fieldset>
+      <div aria-live="polite">
+        {paths.map((x, i) => <div class="answer" data-p={i} hidden={i > 0}><h3 style="font-size:1.8rem">{x.h}</h3><p>{x.t}</p><dl><dt>Time</dt><dd>{x.len}</dd><dt>Cost</dt><dd>{x.cost}</dd><dt>First step</dt><dd>A free call</dd></dl><div class="actions"><Book /><a href={u(x.to)}>{x.l}</a></div></div>)}
+      </div>
+    </div>
+  </div></section>
+
+  <Breathe />
+
+  <section class="band white"><div class="wrap split">
+    <Image class="photo tall" src={birch} alt="Birch trees in autumn" widths={[480, 800, 1200]} quality={58} sizes="(min-width: 860px) 45vw, 90vw" />
+    <div>
+      <h2>I know how hard it can be to ask</h2>
+      <p>I spent years in uniform before I became a psychologist. I saw what trauma and stress do to service members and their families, and I saw how many people carried it alone.</p>
+      <p><Confirm id="story">I also grew up in a community with too little support. Both are why I work the way I do: directly, without judgment, and at a pace you control.</Confirm></p>
+      <p>You will not get a one-size plan from me. We decide together what you are working toward, and we check whether it is helping.</p>
+      <p><a href={u('/about/')}>More about my background</a></p>
+    </div>
+  </div></section>
+
+  <section class="band sage"><div class="wrap">
+    <h2>How it starts</h2>
+    <ol class="steps three">
+      <li><h3>We talk</h3><p>A free call, about <Confirm id="consult">{p.consult}</Confirm>. You ask questions, and I tell you if I am a good fit.</p></li>
+      <li><h3>You fill in forms privately</h3><p>I send them to your secure client portal. You also get a written cost estimate before you commit.</p></li>
+      <li><h3>We meet</h3><p>In person at 101 W Grand Ave or by video. You leave the first appointment knowing what comes next.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="band"><div class="wrap split">
+    <div>
+      <h2>Testing that gives you a plan</h2>
+      <p>A label alone does not change much. Every evaluation ends with a written report in plain language and a session where we go through it together: what I found, what it means, and what to do about it.</p>
+      <ul class="ticks"><li>PTSD and trauma, civilian or military</li><li>ADHD, for children and adults</li><li>Autism and learning differences</li><li>Diagnosis and personality</li></ul>
+      <div class="actions"><a class="btn line" href={u('/testing/')}>How testing works</a><a href={u('/fees/')}>Estimate the cost</a></div>
+    </div>
+    <Image class="photo" src={testing} alt="Hands drawing a line with a ruler in a sketchbook" widths={[480, 800, 1200]} quality={58} sizes="(min-width: 860px) 45vw, 90vw" />
+  </div></section>
+
+  <section class="hero sub">
+    <div class="txt"><h2>You should not have to translate your service</h2><p>Veterans, active duty, Guard and Reserve, police, fire, EMS and dispatch. I provide therapy and evaluations for trauma that comes with the job.</p><div class="actions"><a class="btn light" href={u('/veterans/')}>Care for veterans and first responders</a></div></div>
+    <div class="pic"><Image src={boots} alt="A person in boots walking a wooden path through woods" widths={[480, 800, 1200, 1600]} quality={58} sizes="(min-width: 860px) 45vw, 100vw" style="object-position:72% 60%" /></div>
+  </section>
+  <Cta />
+</Base>
+<script>
+  const f = document.querySelector('.finder')!;
+  const show = () => { const v = f.querySelector<HTMLInputElement>('input:checked')!.value; f.querySelectorAll<HTMLElement>('[data-p]').forEach((p) => (p.hidden = p.dataset.p !== v)); };
+  f.addEventListener('change', show); show();
+</script>

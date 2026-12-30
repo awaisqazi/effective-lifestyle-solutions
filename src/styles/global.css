@@ -55,7 +55,7 @@ body:has(#marks:checked) .cf::after { content: ' (Confirm: ' attr(data-cf) ')'; 
 /* header */
 .head { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); padding: 0 var(--gut); }
 .head .wrap { display: flex; align-items: center; gap: 26px; min-height: 76px; }
-.brand { display: flex; align-items: center; gap: 11px; font: 650 1.12rem/1.1 var(--serif); color: var(--forest); text-decoration: none; margin-right: auto; max-width: 13em; }
+.brand { display: flex; align-items: center; gap: 11px; font: 650 1.12rem/1.1 var(--serif); color: var(--forest); text-decoration: none; margin-right: auto; max-width: 13em; flex: 1 1 9em; }
 .brand svg { width: 34px; flex: none; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
 .menu a { display: block; padding: 11px; color: var(--forest); text-decoration: none; font-weight: 550; border-radius: 6px; }

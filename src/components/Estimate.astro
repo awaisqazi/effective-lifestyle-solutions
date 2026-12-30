@@ -1,6 +1,6 @@
 ---
 import Confirm from './Confirm.astro';
-import { evaluations as ev, cognitiveAddOn as add } from '../data/practice';
+import { evaluations as ev, cognitiveAddOn as add, practice as p } from '../data/practice';
 import { money, range } from '../lib/url';
 const f = ev[0];
 ---
@@ -8,17 +8,19 @@ const f = ev[0];
   <fieldset>
     <legend>Which evaluation?</legend>
     <div class="opts">
-      {ev.map((e, i) => <label><input type="radio" name="ev" value={e.id} checked={i === 0} />{e.name}</label>)}
-      <label style="margin-top:14px"><input type="checkbox" name="add" />Add cognitive testing (reasoning, memory, attention)</label>
+      {ev.map((e, i) => <label><input type="radio" name="ev" value={e.id} checked={i === 0} /><span>{e.name}<small data-price={e.id}>{range(e.price, money)}</small></span></label>)}
+      <label style="margin-top:14px"><input type="checkbox" name="add" /><span>Add cognitive testing (reasoning, memory, attention)<small>{range(add.price, money)} more</small></span></label>
     </div>
   </fieldset>
-  <div class="answer out" aria-live="polite">
+  <p class="vh" role="status" data-o="say"></p>
+  <div class="answer out">
     <p style="margin:0">Typical total</p>
     <span class="amt" data-o="price">{range(f.price, money)}</span>
     <p>About <b data-o="hours">{range(f.hours)} hours</b> in all, including the written report and feedback session.</p>
     <h3>What that covers</h3>
     <ul class="ticks" data-o="inc">{f.includes.map((x) => <li>{x}</li>)}</ul>
-    <p class="small">You get a written estimate before you commit. <Confirm id="reduced">A few reduced-fee openings are available.</Confirm></p>
+    <p><Confirm id="intake">Your first evaluation visit is a one-hour intake, listed at {money(p.intake)}. I'll tell you how it fits into your total before you book.</Confirm></p>
+    <p><Confirm id="reduced">If this is more than you can manage, please ask me about a reduced fee.</Confirm></p>
   </div>
 </div>
 <script>
@@ -33,5 +35,6 @@ const f = ev[0];
     o('hours').textContent = `${sum('hours').join(' to ')}${e.plus ? ' or more' : ''} hours`;
     o('inc').replaceChildren(...[...e.includes, ...(a ? ['Cognitive testing: reasoning, memory, attention or executive skills'] : [])].map((t) => Object.assign(document.createElement('li'), { textContent: t })));
   };
-  el.addEventListener('change', draw); draw();
+  const all = () => { const a = el.querySelector<HTMLInputElement>('[name=add]')!.checked; for (const e of ev) el.querySelector(`[data-price=${e.id}]`)!.textContent = e.price.map((v, i) => usd(v + (a ? add.price[i] : 0))).join(' to '); };
+  el.addEventListener('change', () => { draw(); all(); o('say').textContent = `Typical total ${o('price').textContent}, about ${o('hours').textContent}`; }); draw(); all();
 </script>

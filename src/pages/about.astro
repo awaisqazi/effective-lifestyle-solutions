@@ -1,26 +1,25 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import PageHead from '../components/PageHead.astro'; import Cta from '../components/Cta.astro';
-import img from '../assets/about.jpg'; import face from '../assets/dr-raymond.jpg'; import { u } from '../lib/url';
+import { u } from '../lib/url';
 ---
 <Base title="About Dr. LaTashia Raymond" description="Dr. LaTashia Raymond, Psy.D., is a licensed clinical psychologist and military veteran in Chicago specializing in trauma and psychological assessment.">
-  <PageHead title="I served, and then I became a psychologist" img={img} alt="Birch trees in autumn"><p class="lede">I am Dr. LaTashia Raymond, founder and clinical director of Effective Lifestyle Solutions.</p></PageHead>
+  <PageHead portrait title="I am a psychologist and a military veteran"><p class="lede">I'm Dr. LaTashia Raymond, founder and clinical director of Effective Lifestyle Solutions. I'm glad you're here.</p></PageHead>
   <section class="band"><div class="wrap split w top">
-    <div><Image class="photo" style="aspect-ratio:1;max-width:350px" src={face} alt="Dr. LaTashia Raymond, smiling" width={350} /></div>
+    <h2>Why I do this work</h2>
     <div>
-      <p class="lede"><Confirm id="service">I spent 26 years in the military.</Confirm> I saw how deeply trauma and stress reach into service members, veterans and their families, and how hard it was for many of them to find help that fit.</p>
-      <p><Confirm id="story">That stayed with me. So did where I come from. I grew up in an underserved community, and I know what it is like when care is far away, expensive, or offered by someone who does not understand your life.</Confirm></p>
-      <p><Confirm id="experience">I have more than 12 years of experience in crisis and trauma work.</Confirm> Today I do two things: I treat trauma, and I evaluate people who need clear answers. Each makes me better at the other. Testing keeps me from guessing, and therapy reminds me there is a person behind every score.</p>
-      <p>If we work together, expect warmth, plain talk and honesty. I will tell you what I think and why. You will always have the final say.</p>
+      <p class="lede"><Confirm id="service">I'm a 26-year veteran.</Confirm> My time in the military showed me how deeply trauma and stress affect service members, veterans and the people who love them.</p>
+      <p><Confirm id="story">My roots in an underserved community shaped my commitment to culturally responsive, nonjudgmental care for people from all backgrounds. You deserve to be understood in the context of your own life.</Confirm></p>
+      <p><Confirm id="experience">I have more than 12 years of crisis and trauma experience, including work before I was licensed as a psychologist.</Confirm> Today I offer trauma therapy for adults, and evaluations for people who want to understand themselves or their child better. In both, I listen to the person first.</p>
+      <p>My approach is collaborative, warm and tailored to you, never one-size-fits-all. Together, we'll work toward clarity, healing and meaningful change that fits your values and goals.</p>
     </div>
   </div></section>
   <section class="band white"><div class="wrap split top">
-    <div><h2>What you can count on</h2><p>These hold for every client, in therapy or testing.</p></div>
-    <div class="rows"><div><h3>You set the pace</h3><p>I explain the options. You choose, and you can change your mind.</p></div><div><h3>Your whole life counts</h3><p>Culture, race, faith, family and service all shape how people hurt and heal. They belong in the room.</p></div><div><h3>Methods that are tested</h3><p>I use approaches with research behind them, and we check whether they work for you.</p></div><div><h3>No surprises</h3><p>You know the cost, the steps and the reason for each one ahead of time.</p></div></div>
+    <div><h2>What you can count on</h2><p>In therapy or in testing, you can expect these from me.</p></div>
+    <div class="rows"><div><h3>You set the pace</h3><p>I'll explain the options and we'll decide together. You can always change your mind.</p></div><div><h3>Your whole life counts</h3><p>Culture, race, faith, family and service all shape how people hurt and heal. They belong in the room.</p></div><div><h3>Research, used with care</h3><p>I draw on approaches with research behind them, and we check whether they're working for you.</p></div><div><h3>No surprises</h3><p>I'll tell you the cost, the steps and the reasons ahead of time.</p></div></div>
   </div></section>
   <section class="band sage"><div class="wrap"><h2>Training and credentials</h2>
     <dl class="spec"><dt>Degree</dt><dd><Confirm id="education">Doctor of Psychology (Psy.D.), clinical psychology, William James College</Confirm></dd><dt>License</dt><dd><Confirm id="license">Licensed clinical psychologist, Illinois, 071.022456</Confirm></dd><dt>Focus</dt><dd>Trauma and PTSD, psychological and neuropsychological assessment, autism assessment</dd><dt>Treatments</dt><dd>Cognitive Processing Therapy, Prolonged Exposure, Cognitive Behavioral Therapy</dd><dt>Member</dt><dd>American Psychological Association</dd><dt>Veterans</dt><dd>VA Community Care provider</dd></dl>
     <p><a href={u('/veterans/')}>Care for veterans and first responders</a></p>
   </div></section>
-  <Cta title="See if we are a good fit" />
+  <Cta />
 </Base>

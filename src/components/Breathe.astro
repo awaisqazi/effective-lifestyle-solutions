@@ -1,12 +1,14 @@
 ---
 import { Image } from 'astro:assets';
+import Confirm from './Confirm.astro';
 import calm from '../assets/calm.jpg';
 ---
 <section class="calm" aria-labelledby="bh">
   <Image src={calm} alt="" widths={[640, 1200, 2000]} quality={58} sizes="100vw" />
   <div>
-    <h2 id="bh">Looking for help can be a lot</h2>
-    <p>If it would help, take one minute here first. Breathe in for four seconds, out for six.</p>
+    <h2 id="bh">Reaching out can take a lot</h2>
+    <p>If you'd like, pause here for a minute. Breathe in for four seconds and out for six. You can stop at any time.</p>
+    <p><Confirm id="calm">If breathing exercises aren't for you, look around and name five things you can see.</Confirm></p>
     <div class="ring"><b aria-live="polite">Ready</b></div>
     <button class="btn light" type="button">Start one minute</button>
   </div>

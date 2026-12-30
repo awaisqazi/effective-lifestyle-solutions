@@ -1,6 +1,6 @@
 # Effective Lifestyle Solutions website concept
 
-Astro site for a Chicago psychology practice. Static, no trackers, no forms of its own. Booking, messages and the client portal run on the practice's SimplePractice account.
+Astro site for a Chicago psychology practice. Static, no trackers or forms of its own. Booking, messages and the client portal run on the practice's SimplePractice account.
 
 ## Commands
 - `npm run dev`: work locally on port 4350
@@ -14,7 +14,7 @@ Astro site for a Chicago psychology practice. Static, no trackers, no forms of i
 - `RESEARCH.md`: design evidence. `CREDITS.md`: photo sources
 
 ## SimplePractice
-The booking and message buttons use SimplePractice's own widget for outside websites, with the practice's public widget IDs. The script loads only when someone reaches for a button. If it cannot load, the button is a normal link.
+The booking and message buttons use SimplePractice's own widget for outside websites, with the practice's public widget IDs. Nothing from SimplePractice loads until a click, because its window runs its own analytics. If it cannot load, the button is a normal link.
 
 SimplePractice says the widget needs the Plus plan. Before launch, copy fresh code from Settings > Scheduling and inquiries > Widgets and compare the IDs.
 

@@ -1,5 +1,5 @@
-// SimplePractice is only contacted when someone reaches for a booking button,
-// so an ordinary page view sends it nothing and stays fast.
+// SimplePractice loads only after a click on a booking or message button. Its window
+// uses its own analytics, so browsing this site must never contact it, not even on hover.
 const SRC = 'https://widget-cdn.simplepractice.com/assets/integration-1.0.js';
 let ready: Promise<void> | undefined;
 
@@ -25,9 +25,6 @@ function frameLoaded(contact: boolean) {
 }
 
 for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-spwidget-autobind]')) {
-  const warm = () => void load().catch(() => {});
-  a.addEventListener('pointerenter', warm, { once: true });
-  a.addEventListener('focus', warm, { once: true });
   let open = false;
   a.addEventListener('click', async (e) => {
     if (open) { open = false; return; }
@@ -36,6 +33,8 @@ for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-spwidget-aut
     e.stopImmediatePropagation();
     if (a.ariaBusy === 'true') return;
     a.ariaBusy = 'true';
+    const label = a.textContent;
+    a.textContent = 'Opening…';
     try {
       await load();
       await frameLoaded(a.hasAttribute('data-spwidget-contact'));
@@ -45,6 +44,7 @@ for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-spwidget-aut
       location.href = a.href;
     } finally {
       a.ariaBusy = 'false';
+      a.textContent = label;
     }
   });
 }

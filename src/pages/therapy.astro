@@ -1,50 +1,51 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro';
+import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Crisis from '../components/Crisis.astro';
 import img from '../assets/therapy.jpg'; import leaf from '../assets/leaf.jpg'; import { u } from '../lib/url';
 ---
-<Base exit title="Trauma therapy for adults" description="Therapy in Chicago and by video for PTSD, complex trauma, sexual assault, racial trauma, anxiety and sleep, using CPT, Prolonged Exposure and CBT.">
-  <PageHead title="Therapy for trauma, at a pace you set" img={img} alt="Morning light through trees" pos="50% 60%">
-    <p class="lede">For adults 18 and over living with the effects of something that happened, whether last month or decades ago.</p>
+<Base exit title="Trauma therapy for adults" description="Warm, culturally responsive trauma therapy in Chicago and by video for PTSD, complex trauma, sexual assault, racial trauma, anxiety and sleep.">
+  <PageHead title="Therapy for trauma, at a pace that feels safe to you" img={img} alt="Morning light through trees" pos="50% 60%" from="Licensed clinical psychologist">
+    <p class="lede">For adults living with the effects of something that happened, whether it was last month or many years ago.</p>
     <div class="actions"><Book /></div>
   </PageHead>
   <section class="band"><div class="wrap split top">
-    <div><h2>You might recognize some of this</h2><p>You do not need a diagnosis to come in. You do not need to be sure it counts as trauma, either.</p></div>
-    <ul class="ticks"><li>You sleep badly, or dread going to sleep</li><li>You are always scanning, tense or quick to anger</li><li>You avoid places, people or conversations</li><li>You feel numb, or far away from people you love</li><li>You blame yourself for what happened</li><li>You get through the day, and it takes everything you have</li></ul>
+    <div><h2>You might recognize some of this</h2><p>You do not need a diagnosis to come in. You do not need to be sure it counts as trauma, either.</p><p>These are common ways that people respond to being hurt or overwhelmed. They are not signs of weakness, and they can get better.</p></div>
+    <ul class="ticks"><li>You sleep badly, or dread going to sleep</li><li>You feel tense, watchful or quick to anger</li><li>You stay away from certain places, people or conversations</li><li>You feel numb, or far away from people you love</li><li>You blame yourself, even for things that were never your fault</li><li>You get through the day, and it takes everything you have</li></ul>
   </div></section>
   <section class="band white"><div class="wrap">
-    <h2>What I help with</h2>
+    <h2>What we can work on together</h2>
     <div class="rows">
-      <div><h3>PTSD and complex trauma</h3><p>From a single event or from years of them, including childhood trauma and violence.</p></div>
-      <div><h3>Sexual assault and military sexual trauma</h3><p>You decide what you share and when. I will never push for details.</p></div>
-      <div><h3>Racial trauma and identity-based harm</h3><p>Harm from racism and discrimination is real, and you will not have to prove it here.</p></div>
+      <div><h3>PTSD and complex trauma</h3><p>From one event or from years of them, including things that happened in childhood.</p></div>
+      <div><h3>Sexual assault and military sexual trauma</h3><p>You decide what you share and when, and I won't push you for details. Some treatments involve describing the memory and some don't, so I'll explain the difference before you choose.</p></div>
+      <div><h3>Racial trauma and discrimination</h3><p>Harm from racism and discrimination is real, and you will not have to prove it here. Your culture and identity are part of our work whenever you want them to be.</p></div>
       <div><h3>Military and deployment stress</h3><p>Combat, loss, moral injury and coming home. <a href={u('/veterans/')}>More for veterans and first responders</a></p></div>
-      <div><h3>Anxiety, stress and sleep</h3><p>On their own, or tangled up with trauma. Insomnia and nightmares can be treated directly.</p></div>
-      <div><h3>Life changes</h3><p>Leaving the service, divorce, a new role, a loss. Times when old ways of coping stop working.</p></div>
+      <div><h3>Anxiety, stress and sleep</h3><p>On their own, or tangled up with trauma. Poor sleep and nightmares deserve attention too.</p></div>
+      <div><h3>Life changes</h3><p>Leaving the service, divorce, a new role, a loss. Times when what used to help has stopped helping.</p></div>
     </div>
   </div></section>
   <section class="band dark"><div class="wrap">
-    <h2>The two trauma treatments I use most</h2>
-    <p class="lede">Both are recommended for PTSD by the US Department of Veterans Affairs and Department of Defense. Both have a clear structure and an end point.</p>
+    <h2>Two trauma treatments I offer</h2>
+    <p class="lede">Both are recommended for PTSD by the US Departments of Veterans Affairs and Defense. I'll explain each one, and we'll choose together. You can say no to either.</p>
     <div class="split top" style="margin-top:36px">
-      <div><h3>Cognitive Processing Therapy (CPT)</h3><p>Trauma can change what you believe about yourself, other people and safety. We look at those beliefs closely and test whether they hold up.</p><p><Confirm id="pace">Often about 12 weekly sessions.</Confirm> You can do CPT without describing the event in detail.</p></div>
-      <div><h3>Prolonged Exposure (PE)</h3><p>Avoiding reminders works in the short term and shrinks your life in the long term. We approach memories and places step by step, until they lose their grip.</p><p>Often 8 to 15 weekly sessions, which can run longer than a standard visit.</p></div>
+      <div><h3>Cognitive Processing Therapy (CPT)</h3><p>Trauma can leave you with painful beliefs, such as "it was my fault." Together we look at where those beliefs came from and whether they are fair to you. I won't question whether it happened or how much it hurt.</p><p><Confirm id="pace">Often about 12 sessions.</Confirm> You can do CPT without describing the event in detail.</p></div>
+      <div><h3>Prolonged Exposure (PE)</h3><p>Staying away from reminders is a natural way to protect yourself. If it has started to limit your life, we can work toward those memories and places in small steps you agree to, with the aim of making them easier to face.</p><p><Confirm id="pace">Often 8 to 15 sessions, which can run up to 90 minutes. We agree on the length and cost before we start.</Confirm></p></div>
     </div>
-    <p class="small" style="margin-top:28px">Source: <a href="https://www.ptsd.va.gov/professional/treat/txessentials/overview_therapy.asp">National Center for PTSD</a>. Your plan may be shorter or longer.</p>
+    <p class="small" style="margin-top:28px">From the National Center for PTSD: <a href="https://www.ptsd.va.gov/professional/treat/txessentials/cpt_for_ptsd_pro.asp">about CPT</a> and <a href="https://www.ptsd.va.gov/professional/treat/txessentials/prolonged_exposure_pro.asp">about PE</a>. Your care may be shorter or longer.</p>
   </div></section>
   <section class="band"><div class="wrap split">
-    <div><h2>And when something else fits better</h2><p>Some people need steadier ground before trauma work. Some are not here for trauma at all. I also draw on:</p>
-      <ul class="ticks"><li><b>CBT</b>, to change patterns in thinking and behavior</li><li><b>DBT skills</b>, for intense emotions and relationships</li><li><b>Solution-focused therapy</b>, for one specific problem</li><li><b>Narrative therapy</b>, to tell your story on your own terms</li><li><b>Executive function coaching</b>, for planning and follow-through</li></ul></div>
+    <div><h2>Your care is shaped around you</h2><p>Some people want steadier ground before trauma work. Some aren't here about trauma at all. I also draw on:</p>
+      <ul class="ticks"><li><b>Cognitive Behavioral Therapy (CBT)</b>, for patterns in thoughts and habits that keep you stuck</li><li><b>Dialectical Behavior Therapy (DBT)</b>, for strong emotions and relationships</li><li><b>Solution-focused therapy</b>, for one problem you want to work on now</li><li><b>Narrative therapy</b>, for telling your story in your own way</li><li><b>Executive function coaching</b>, for planning and following through</li></ul></div>
     <Image class="photo" src={leaf} alt="A red maple leaf in sunlight" widths={[480, 800, 1200]} quality={58} sizes="(min-width: 860px) 45vw, 90vw" />
   </div></section>
-  <section class="band sage"><div class="wrap"><h2>What the first weeks look like</h2>
-    <ol class="steps three"><li><h3>First appointment</h3><p>We talk about what is going on now and what you want to be different. Share only what you want to.</p></li><li><h3>The next few</h3><p>We agree on a plan and a way to tell if it is working. You learn skills for sleep, stress and hard moments.</p></li><li><h3>Then the main work</h3><p>Weekly sessions with practice in between. We check progress often, and change course if we need to.</p></li></ol>
+  <section class="band sage"><div class="wrap"><h2>What the first weeks can look like</h2>
+    <ol class="steps three"><li><h3>We get to know each other</h3><p>We talk about how things are now and what you'd like to be different. Share only what you want to.</p></li><li><h3>We find some steadiness</h3><p>We make a plan together. I can teach you skills for sleep, stress and hard moments, so you have something to lean on.</p></li><li><h3>We do the deeper work</h3><p>When you're ready. We check often on how it's going for you, and change course if it isn't helping.</p></li></ol>
   </div></section>
-  <section class="band"><div class="wrap split w top"><h2>Before you book</h2><div>
-    <Faq q="Will I have to talk about what happened?"><p>Not right away, and never before you are ready. Some treatments involve going back to the memory and some do not. I explain each one first, and you choose.</p></Faq>
-    <Faq q="What if it feels worse at first?"><p>Facing hard things can stir them up for a while. We plan for that, go step by step, and you can slow down or stop at any point.</p></Faq>
-    <Faq q="Is what I say private?"><p>Yes, with a few legal limits. For example, I must act if someone is in immediate danger or a child is being abused. We go over all of them at the start.</p></Faq>
-    <Faq q="How does the Leave this site button work?"><p>It quickly replaces this page with a weather website. It does not erase your browsing history. If someone checks your device, consider using one they cannot reach.</p></Faq>
+  <section class="band"><div class="wrap split w top"><h2>Things people often wonder</h2><div>
+    <Faq open q="Will I have to talk about what happened?"><p>Not right away, and never before you are ready. Some treatments involve going back to the memory and some do not. I explain each one first, and you choose.</p></Faq>
+    <Faq q="What if it feels worse at first?"><p>Facing hard things can stir them up for a while. We plan for that and go step by step. You can slow down or stop at any point, and I won't be disappointed in you.</p></Faq>
+    <Faq q="Is what I say private?"><p><Confirm id="privacy">Yes, with some exceptions in the law, such as a serious danger to someone's life or the abuse of a child. If you are an adult who was assaulted, telling me does not mean I report it to the police. You can talk with me about dark thoughts, too. I'll go through the exceptions with you before you share anything.</Confirm></p></Faq>
+    <Faq q="How does the Leave site button work?"><p>It quickly replaces this page with a weather website. It does not erase your browsing history. If the booking window is open, close it first. If someone checks your phone or computer, consider using one they can't reach.</p></Faq>
   </div></div></section>
+  <Crisis />
   <Cta />
 </Base>

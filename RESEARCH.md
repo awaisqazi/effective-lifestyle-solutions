@@ -8,8 +8,8 @@ Reviewed December 29, 2026. Most published advice on therapist websites comes fr
 | An exit button suits only pages where the content could put someone at risk. It can put off other visitors | [GOV.UK, user research](https://design-system.service.gov.uk/components/exit-this-page/) | "Leave this site" is on Therapy and Contact only |
 | An exit button does not clear browser history, and people should be told | [NNEDV Safety Net, expert advice](https://www.techsafety.org/agency-website-safety-tips) | Explained in the Therapy questions |
 | Short chunks, literal words, visible steps, no unexpected movement | [W3C cognitive accessibility guidance](https://www.w3.org/TR/coga-usable/) | Nothing moves until asked, steps are numbered, few metaphors |
-| Veterans can see seeking help as weakness or a career risk | [RAND](https://www.rand.org/health-care/projects/navigating-mental-health-care-for-veterans/barriers-to-care.html) | "Will my command, department or employer find out?" comes first |
-| CPT and PE are recommended for PTSD, with typical session counts | [National Center for PTSD](https://www.ptsd.va.gov/professional/treat/txessentials/overview_therapy.asp) | Treatment descriptions on Therapy |
+| Veterans can see seeking help as weakness or a career risk | [RAND](https://www.rand.org/health-care/projects/navigating-mental-health-care-for-veterans/barriers-to-care.html) | "Will my command, department or employer find out?" is the first thing on the page, already open |
+| CPT and PE are recommended for PTSD, with typical session counts | National Center for PTSD: [CPT](https://www.ptsd.va.gov/professional/treat/txessentials/cpt_for_ptsd_pro.asp), [PE](https://www.ptsd.va.gov/professional/treat/txessentials/prolonged_exposure_pro.asp) | Treatment descriptions on Therapy |
 | Self-pay clients have a right to a cost estimate, and can dispute $400 or more over it | [CMS](https://www.cms.gov/medical-bill-rights/know-your-rights/no-insurance) | Fees page |
 
 ## Similar sites reviewed

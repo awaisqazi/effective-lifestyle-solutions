@@ -1,41 +1,43 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro';
-import img from '../assets/testing.jpg'; import pencil from '../assets/pencil.jpg'; import { evaluations as ev } from '../data/practice'; import { u, money, range } from '../lib/url';
+import img from '../assets/testing.jpg'; import { evaluations as ev } from '../data/practice'; import { u, money, range } from '../lib/url';
 ---
 <Base title="Psychological testing and evaluations" description="ADHD, autism, learning and PTSD evaluations in Chicago. See what is included, how many hours each takes and what it costs before you book.">
-  <PageHead title="Psychological testing that answers your question" img={img} alt="Hands drawing a line with a ruler in a sketchbook" pos="70% 50%">
-    <p class="lede">Every evaluation starts with something you want to know. It ends with a written answer and a plan.</p>
+  <PageHead title="Psychological testing built around your question" img={img} alt="Hands drawing a line with a ruler in a sketchbook" pos="70% 50%">
+    <p class="lede">Maybe you've wondered about this for years. We'll start with what you want to understand, and I'll be with you at each step.</p>
     <div class="actions"><Book /><a href={u('/fees/')}>Estimate the cost</a></div>
   </PageHead>
   <section class="band"><div class="wrap">
     <h2>Which evaluation fits?</h2>
-    <p><Confirm id="ages">I test children and adults.</Confirm> If you are not sure which one you need, we will work it out on the free call.</p>
+    <p><Confirm id="ages">Some evaluations are available for children as well as adults.</Confirm> You don't need to know which one is right. We'll work that out together in a free consultation.</p>
     <div class="rows price">
-      {ev.map((e) => <div><div><h3>{e.name}</h3><p><i>{e.asks}</i></p><p class="small">{e.who}</p></div><ul style="padding-left:1.1em">{e.includes.map((i) => <li>{i}</li>)}</ul><p><span class="amt">{range(e.price, money)}</span><br />{range(e.hours)}{e.plus && ' or more'} hours</p></div>)}
+      {ev.map((e) => <div id={e.id}><div><h3>{e.name}</h3><p><i>{e.asks}</i></p><p class="small">{e.who}</p></div><ul style="padding-left:1.1em">{e.includes.map((i) => <li>{i}</li>)}</ul><p><span class="amt">{range(e.price, money)}</span><br />{range(e.hours)}{e.plus && ' or more'} hours</p></div>)}
     </div>
+    <p style="margin-top:26px"><Confirm id="autism">Autism evaluations are shaped to each person's history and needs.</Confirm> <Confirm id="reduced">If the cost is more than you can manage, please ask me about a reduced fee.</Confirm></p>
   </div></section>
   <section class="band dark"><div class="wrap">
     <h2>What happens, step by step</h2>
     <ol class="steps three">
-      <li><h3>Free call</h3><p>You tell me the question. I tell you which evaluation fits, what it costs, and whether you need one at all.</p></li>
-      <li><h3>Interview</h3><p>We go through your history: school, work, health, relationships and what you have already tried.</p></li>
-      <li><h3>Questionnaires</h3><p>You fill these in. With your permission, someone who knows you well may fill some in too.</p></li>
-      <li><h3>Testing</h3><p>Puzzles, questions and tasks, split across visits if needed. You cannot fail, and you can take breaks.</p></li>
-      <li><h3>Report</h3><p>I score everything and write it up. <Confirm id="report">Most reports are ready 2 to 3 weeks after testing.</Confirm></p></li>
-      <li><h3>Feedback session</h3><p>We go through the results together. Bring questions, and bring someone with you if you like.</p></li>
+      <li><h3>Free consultation</h3><p>Tell me what you've been wondering. We'll talk about which evaluation fits, what it costs, and whether you need one.</p></li>
+      <li><h3>Interview</h3><p>We talk about your life so far: school, work, health, relationships and what you've already tried.</p></li>
+      <li><h3>Questionnaires</h3><p>You fill these in on your own time. If you agree, someone who knows you well may fill some in too.</p></li>
+      <li><h3>Testing</h3><p>Questions, puzzles and tasks, split over visits if that's easier. There's no passing or failing, and you can take breaks.</p></li>
+      <li><h3>Report</h3><p>I put everything together and write it up for you. <Confirm id="report">Most reports are ready 2 to 3 weeks after testing.</Confirm></p></li>
+      <li><h3>Feedback session</h3><p>We go through it together, with time for your questions. You can bring someone with you.</p></li>
     </ol>
   </div></section>
-  <section class="band white"><div class="wrap split">
-    <Image class="photo" src={pencil} alt="A hand sketching with a mechanical pencil" widths={[480, 800, 1200]} quality={58} sizes="(min-width: 860px) 45vw, 90vw" />
-    <div><h2>What you leave with</h2><ul class="ticks"><li>A clear answer, including when the answer is no</li><li>An explanation of your strengths, not only your struggles</li><li>Recommendations for treatment, work, school and home</li><li>A report you can share with a doctor, school or employer if you choose</li></ul><p>A diagnosis does not guarantee medication, accommodations or benefits. Those decisions belong to your doctor, school, employer or agency.</p></div>
+  <section class="band white"><div class="wrap split top">
+    <div><h2>What you leave with</h2><p>If the results aren't what you expected, we'll talk about what else might explain your experience. A diagnosis doesn't guarantee medication, accommodations or benefits. Your doctor, school, employer or agency decides those.</p></div>
+    <ul class="ticks"><li>A careful explanation of what I found, including anything still uncertain</li><li>An explanation of your strengths, not only your struggles</li><li>Recommendations for treatment, work, school and home</li><li>A report you can share with a doctor, school or employer if you choose</li></ul>
   </div></section>
   <section class="band"><div class="wrap split w top"><h2>Common questions about testing</h2><div>
-    <Faq q="How is this different from an online ADHD quiz?"><p>A quiz counts symptoms. An evaluation looks for the reason behind them. Trauma, anxiety, depression and poor sleep can all look like ADHD, and people can have more than one.</p></Faq>
-    <Faq q="How should I prepare?"><p>Sleep and eat as you normally would, and bring your glasses or hearing aids. Do not practice for the tests. Old report cards or past evaluations are useful if you have them. Ask your prescriber before changing any medication.</p></Faq>
+    <Faq q="How is this different from an online ADHD quiz?"><p>A quiz can be a useful first clue. An evaluation looks for the reasons behind what you're noticing. Trauma, anxiety, depression and poor sleep can all look like ADHD, and people can have more than one.</p></Faq>
+    <Faq q="How should I prepare?"><p>There's nothing to study. Sleep and eat as you usually would, and bring glasses or hearing aids if you use them. Old report cards or past evaluations can help if you have them. Please keep taking any medication as prescribed, unless your prescriber tells you otherwise.</p></Faq>
     <Faq q="Can we split it over several days?"><p>Yes. Longer evaluations usually take more than one visit. Tell me what helps you: shorter blocks, a quiet room, written instructions or more breaks.</p></Faq>
-    <Faq q="Is it too late to be tested as an adult?"><p>No. Many adults seek testing after years of coping, or after a child is diagnosed.</p></Faq>
+    <Faq q="Is it too late to be tested as an adult?"><p>No. Many adults come after years of getting by, or after their child is diagnosed.</p></Faq>
+    <Faq open id="child" q="What if I'm asking for my child?"><p><Confirm id="ages">ADHD evaluations are available for children. Please ask me about ages, and about autism and learning evaluations.</Confirm> I'll explain how to prepare your child, where you'll be during testing, and how the results can help at school. For ages 12 to 17, we'll agree at the start on how results are shared.</p></Faq>
+    <Faq q="Is anything reported to the state?"><p><Confirm id="state">Usually not. Illinois requires a notice in some cases, including some significant developmental disabilities at age 14 and older, as the law defines them. I'll explain this before we start, so you can decide.</Confirm></p></Faq>
     <Faq q="Will insurance pay for it?"><p>It depends on your plan and the reason for testing. See <a href={u('/fees/')}>fees and insurance</a>.</p></Faq>
   </div></div></section>
-  <Cta title="Tell me what you want to find out" />
+  <Cta />
 </Base>

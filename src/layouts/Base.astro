@@ -5,6 +5,7 @@ import { practice as p, simplePractice as sp, nav } from '../data/practice';
 import { u, concept } from '../lib/url';
 interface Props { title: string; description: string; exit?: boolean }
 const { title, description, exit = false } = Astro.props;
+const away = 'https://www.weather.gov/';
 const full = `${title} | ${p.short}`;
 const here = Astro.url.pathname;
 const canonical = new URL(here, Astro.site).href;
@@ -27,18 +28,19 @@ const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'Loc
   <body>
     <a class="skip" href="#main">Skip to content</a>
     {concept && <div class="cbar"><span><b>Design concept.</b> Not the practice's live website. <a href={u('/review/')}>What to confirm</a></span><label><input type="checkbox" id="marks" /> Mark details to confirm</label></div>}
+    <div class="util"><div class="wrap"><a href={`tel:${p.tel}`}>Call {p.phone}</a><a href={sp.portal}>Client portal</a></div></div>
     <header class="head"><div class="wrap">
       <a class="brand" href={u('/')}><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 1C33 10 39 23 31 35 28 39 24 41 20 41 16 41 12 39 9 35 1 23 7 10 20 1Z" fill="#ae3329"/><path d="M20 10V47M20 22l7-6M20 22l-7-6M20 31l8-7M20 31l-8-7" fill="none" stroke="#fffefa" stroke-width="2.4" stroke-linecap="round"/><path d="M20 41v6" stroke="#ae3329" stroke-width="2.6" stroke-linecap="round"/></svg>{p.short}</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav class="menu" id="menu" aria-label="Main"><ul>
         {nav.map(([h, l]) => <li><a href={u(h)} aria-current={here === u(h) ? 'page' : undefined}>{l}</a></li>)}
         <li><a href={u('/contact/')} aria-current={here === u('/contact/') ? 'page' : undefined}>Contact</a></li>
-        <li><a href={sp.portal}>Client portal</a></li>
+        <li class="only"><a href={sp.portal}>Client portal</a></li>
       </ul></nav>
-      <Book>Book a free call</Book>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <Book>Book a free consultation</Book>
+      {exit && <a class="btn exit" href={away} rel="nofollow noreferrer">Leave site</a>}
     </div></header>
     <main id="main"><slot /></main>
-    {exit && <a class="exit" href="https://www.weather.gov/" rel="nofollow noreferrer">Leave this site</a>}
     <footer class="foot"><div class="wrap">
       <div class="cols">
         <div><h2>{p.name}</h2><p>{p.clinician}, Psy.D.<br />Licensed clinical psychologist</p></div>
@@ -47,19 +49,23 @@ const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'Loc
         <div><h2>Clients</h2><ul><li><a href={sp.portal}>Client portal</a></li><li><Book kind="message" class="">Send a secure message</Book></li><li><a href={sp.privacy}>Notice of privacy practices</a></li><li><a href="https://www.cms.gov/nosurprises">Your right to a cost estimate</a></li></ul></div>
       </div>
       <hr />
-      <p><b>In an emergency, call 911.</b> For crisis support any time, call or text <a href="tel:988">988</a>. Veterans can press 1. The client portal and messages are not monitored for emergencies.</p>
-      <p>This website does not collect health information. Booking, messages and forms open in SimplePractice, the practice's secure client system.</p>
+      <h2>If you need someone now</h2>
+      <p><b>If you're in danger, call 911.</b> To talk with someone at any hour, call or text <a href="tel:988">988</a>. Veterans can call 988 and press 1, or text <a href="sms:838255">838255</a>. For sexual assault support, call RAINN at <a href="tel:8006564673">800.656.4673</a>. I can't watch the client portal or messages for emergencies.</p>
+      <p>This website has no trackers of its own and doesn't collect health information. Booking and messages open in SimplePractice, a separate secure service with its own privacy policy.</p>
     </div></footer>
-    <div class="dock"><a class="btn line" href={`tel:${p.tel}`}>Call</a><Book>Book a free call</Book></div>
+    <div class:list={["dock", { three: exit }]}><a class="btn line" href={`tel:${p.tel}`}>Call</a><Book>Free consultation</Book>{exit && <a class="btn exit" href={away} rel="nofollow noreferrer">Leave site</a>}</div>
+    <noscript><style>.burger, .calm button, .calm .ring { display: none !important; } .menu { display: block !important; position: static !important; }</style></noscript>
     <script>
       import '../scripts/booking';
       const b = document.querySelector<HTMLButtonElement>('.burger')!, m = document.getElementById('menu')!;
       const set = (o: boolean) => { m.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); b.textContent = o ? 'Close' : 'Menu'; };
       b.addEventListener('click', () => set(!m.classList.contains('open')));
       addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('open')) { set(false); b.focus(); } });
+      document.addEventListener('click', (e) => { if (!b.contains(e.target as Node) && !m.contains(e.target as Node)) set(false); });
+      m.addEventListener('focusout', (e) => { const to = e.relatedTarget as Node | null; if (to && to !== b && !m.contains(to)) set(false); });
       const c = document.getElementById('marks') as HTMLInputElement | null;
       if (c) { c.checked = sessionStorage.getItem('marks') === '1'; c.addEventListener('change', () => sessionStorage.setItem('marks', c.checked ? '1' : '0')); }
-      document.querySelector('.exit')?.addEventListener('click', (e) => { e.preventDefault(); document.body.hidden = true; location.replace((e.currentTarget as HTMLAnchorElement).href); });
+      document.querySelectorAll('.exit').forEach((x) => x.addEventListener('click', (e) => { e.preventDefault(); document.body.hidden = true; location.replace((e.currentTarget as HTMLAnchorElement).href); }));
     </script>
   </body>
 </html>

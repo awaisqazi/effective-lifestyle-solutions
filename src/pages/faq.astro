@@ -1,26 +1,26 @@
 ---
-import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import PageHead from '../components/PageHead.astro';
-import img from '../assets/therapy.jpg'; import { practice as p } from '../data/practice'; import { u } from '../lib/url';
+import Base from '../layouts/Base.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import PageHead from '../components/PageHead.astro';
+import { practice as p } from '../data/practice'; import { u } from '../lib/url';
 ---
 <Base title="Common questions" description="Answers about starting therapy or testing with Dr. LaTashia Raymond in Chicago: telehealth, privacy, fit, cost and what to expect.">
-  <PageHead title="Common questions" img={img} alt="Morning light through trees" pos="50% 40%"><p class="lede">If yours is not here, call <a href={`tel:${p.tel}`}>{p.phone}</a> or send a message.</p></PageHead>
+  <PageHead title="Common questions"><p class="lede">It's natural to have a lot of them. If yours isn't here, call <a href={`tel:${p.tel}`}>{p.phone}</a> or <Book kind="message" class="">send me a message</Book>.</p></PageHead>
   <section class="band"><div class="wrap split w top"><h2>Getting started</h2><div>
-    <Faq q="How do I know if you are the right psychologist for me?"><p>Use the free call to find out. Ask how I would approach your situation, and notice how you feel talking to me. If I am not the right person, I will say so and suggest where to look.</p></Faq>
-    <Faq q="Should I start with therapy or testing?"><p>If you want relief from something you can name, start with therapy. If you keep asking why something is hard, or treatment has not worked, testing may help first. We can decide on the call.</p></Faq>
-    <Faq q="How soon can I be seen?"><p>I am accepting new clients. The booking window shows my current openings, including evenings.</p></Faq>
+    <Faq q="How do I know if you are the right psychologist for me?"><p>The free consultation is a good way to find out. Ask how I'd approach what you're facing, and notice how you feel talking with me. If someone else would be a better fit, I'll help you think about where to look.</p></Faq>
+    <Faq q="Should I start with therapy or testing?"><p>If you want support with something you're living through, therapy is often the place to start. If you keep wondering why something is so hard, or treatment hasn't helped, testing may come first. We can decide together.</p></Faq>
+    <Faq q="How soon can I be seen?"><p>I'm accepting new clients. You can request a time in the booking window, including some evenings, and I'll confirm it.</p></Faq>
     <Faq q="Do I need a referral?"><p>Not if you pay privately. VA Community Care needs VA's approval first, and some insurance plans have their own rules.</p></Faq>
   </div></div></section>
   <section class="band white"><div class="wrap split w top"><h2>Appointments</h2><div>
     <Faq q="Can we meet by video?"><p><Confirm id="telehealth">Yes, if you are in Illinois at the time of the appointment.</Confirm> You need a private spot and a steady connection. Some testing has to happen in person.</p></Faq>
     <Faq q="What is the client portal?"><p>It is a secure SimplePractice page where you sign forms, pay, message me and join video visits. You get an invitation once we book.</p></Faq>
-    <Faq q="Do you see children?"><p>I evaluate children for ADHD and learning concerns. My therapy practice is for adults 18 and over.</p></Faq>
+    <Faq q="Do you see children?"><p><Confirm id="ages">I offer ADHD evaluations for children. Please ask me about ages and other testing.</Confirm> My therapy practice is for adults 18 and over.</p></Faq>
     <Faq q="What if I need changes to the room, the lighting or the format?"><p>Tell me before we meet. Less light, more breaks, written questions, a support person: most things are easy to arrange.</p></Faq>
   </div></div></section>
   <section class="band"><div class="wrap split w top"><h2>Privacy and safety</h2><div>
-    <Faq q="Who can see my records?"><p>Your records are confidential under federal and Illinois law. I share them with your written permission, or in the few situations where the law requires it. Read the full notice from the link at the bottom of this page.</p></Faq>
-    <Faq q="Does this website track me?"><p>No. It has no advertising or analytics trackers. When you open the booking window or portal you are using SimplePractice, which has its own privacy policy.</p></Faq>
-    <Faq q="Can I reach you in a crisis?"><p>I cannot respond to emergencies. Call 911 if you are in danger. Call or text 988 any time for crisis support, and press 1 if you are a veteran.</p></Faq>
-    <Faq q="How much does it cost?"><p>Therapy is $200 a session, and evaluations run $1,500 to $3,500. <a href={u('/fees/')}>See fees and insurance</a>.</p></Faq>
+    <Faq q="Who can see my records?"><p><Confirm id="privacy">Your records are confidential under federal and Illinois law, and I usually need your written permission to share them. The law requires or allows some exceptions, such as safety emergencies, suspected abuse, certain court orders and billing.</Confirm> The full notice is linked at the bottom of this page.</p></Faq>
+    <Faq q="Does this website track me?"><p>This website has no advertising or analytics trackers of its own. When you click a booking, message or portal link, SimplePractice opens. It's a separate service with its own cookies, analytics and privacy policy.</p></Faq>
+    <Faq q="Can I reach you in a crisis?"><p>I can't respond to emergencies, and I don't want you to wait for me. If you're in danger, call 911. Call or text 988 at any hour. Veterans can call 988 and press 1, or text 838255. For sexual assault support, call RAINN at 800.656.4673.</p></Faq>
+    <Faq q="How much does it cost?"><p>Therapy is $200 for 50 minutes. Most evaluations are $1,500 to $3,500, and adding cognitive testing costs $750 to $1,250 more. Reduced fees are sometimes available. <a href={u('/fees/')}>See fees and insurance</a>.</p></Faq>
   </div></div></section>
   <Cta />
 </Base>

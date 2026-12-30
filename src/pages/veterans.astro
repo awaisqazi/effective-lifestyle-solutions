@@ -1,37 +1,37 @@
 ---
-import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro';
+import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Crisis from '../components/Crisis.astro';
 import img from '../assets/veterans.jpg';
 ---
-<Base title="Care for veterans, service members and first responders" description="PTSD therapy and evaluations in Chicago from a psychologist and military veteran. VA Community Care provider. Police, fire and EMS welcome.">
-  <PageHead title="For veterans, service members and first responders" img={img} alt="A person in boots walking a wooden path through woods" pos="72% 60%">
-    <p class="lede">I am a veteran and a psychologist. You can skip the part where you explain what an MOS is.</p>
+<Base title="Care for veterans, service members and first responders" description="Trauma therapy and PTSD evaluations in Chicago with a psychologist who is a military veteran. VA Community Care provider. First responders welcome.">
+  <PageHead title="For veterans, service members and first responders" img={img} alt="A person in boots walking a wooden path through woods" pos="72% 60%" from="Psychologist and military veteran">
+    <p class="lede">I'm a veteran and a psychologist. I know something of military life from the inside, and I want to hear what it was like for you.</p>
     <div class="actions"><Book /></div>
   </PageHead>
-  <section class="band"><div class="wrap split top">
-    <div><h2>What people bring here</h2><p>The job teaches you to push through. That works until it stops working. Getting help is maintenance, and it is easier before something breaks.</p></div>
-    <ul class="ticks"><li>Combat and deployment trauma</li><li>Moral injury: what you did, saw or could not stop</li><li>Military sexual trauma</li><li>Critical incidents, and the slow build-up of calls</li><li>Sleep, anger and always being on alert</li><li>Leaving the service, and working out who you are now</li></ul>
-  </div></section>
-  <section class="band dark"><div class="wrap">
-    <h2>Using VA Community Care</h2>
-    <p class="lede">VA may pay for you to see me instead of a VA clinic. You need VA's approval before your first appointment.</p>
-    <ol class="steps three" style="margin-top:32px">
-      <li><h3>Ask for a referral</h3><p>Tell your VA care team you want community care for mental health, and give them my name. Drive time and wait time both count toward eligibility.</p></li>
-      <li><h3>Get the authorization</h3><p>VA decides if you are eligible and what it will cover. Wait for this before booking a paid visit.</p></li>
-      <li><h3>Book with me</h3><p>Send a message once you are approved. If you need more visits later, we ask VA to extend the authorization.</p></li>
-    </ol>
-    <p class="small" style="margin-top:30px">Rules can change. Check <a href="https://www.va.gov/resources/how-to-get-community-care-referrals-and-schedule-appointments/">VA's current steps</a>.</p>
-  </div></section>
-  <section class="band white"><div class="wrap split top">
-    <div><h2>Therapy</h2><p>I use Cognitive Processing Therapy and Prolonged Exposure, two of the treatments VA and the Department of Defense recommend for PTSD. Both are structured, and both have an end point.</p></div>
-    <div><h2>Evaluations</h2><p>A comprehensive trauma evaluation covers PTSD, moral injury, personality and risk, with a review of your records. It takes 10 to 14 hours or more and ends in a full written report.</p></div>
-  </div></section>
-  <section class="band"><div class="wrap split w top"><h2>Straight answers</h2><div>
-    <Faq q="Will my command, department or employer find out?"><p>I do not contact them. I need your written permission to share anything, apart from a few legal limits we go over at the start. If you hold a clearance or a duty status with reporting rules, ask me about it on the first call.</p></Faq>
-    <Faq q="What does VA see if it pays?"><p><Confirm id="records">VA receives treatment records for care it authorizes, so it can coordinate your care. If you pay privately, I send nothing to VA unless you ask me to.</Confirm></p></Faq>
-    <Faq q="Can an evaluation support my VA claim?"><p><Confirm id="claims">You can submit private medical evidence with a claim. My reports say what I find, whether or not it helps the claim, and VA makes the decision. Tell me before we start if this is your goal.</Confirm></p></Faq>
-    <Faq q="I am a first responder, not military. Is this for me?"><p>Yes. Police, fire, EMS, dispatch, corrections and emergency department staff are all welcome.</p></Faq>
-    <Faq q="Do you speak to units or workplaces?"><p><Confirm id="seminars">Yes. I offer seminars on mental health and resilience.</Confirm> Send a message with your group and dates.</p></Faq>
+  <section class="band"><div class="wrap split w top"><h2>What people often ask first</h2><div>
+    <Faq open q="Will my command, department or employer find out?"><p><Confirm id="privacy">I don't contact them to say you are here, and I normally need your written permission to share anything. There are exceptions in the law. If I determine that someone is a clear and present danger to themselves or others, Illinois requires me to notify the state, and that can affect a FOID card. Being in therapy or having a PTSD diagnosis does not set that off by itself.</Confirm></p><p>Different rules can apply on active duty or with a clearance. Please ask before you tell me anything you're worried about, and I'll tell you what I know and what I don't.</p></Faq>
+    <Faq q="I'm a first responder, not military. Is this for me?"><p>Yes. Police, fire, EMS, dispatch and corrections are all welcome.</p></Faq>
+    <Faq q="What does VA see if it pays?"><p><Confirm id="records">VA receives treatment records for care it approves, so it can coordinate your care. If you pay privately, I don't send records to VA unless you ask me to.</Confirm></p></Faq>
+    <Faq q="Can an evaluation support my VA claim?"><p><Confirm id="claims">You can submit private medical evidence with a claim. VA may still ask for its own exam, and VA makes the decision. My report will say what I find, whether or not it helps the claim. If this is your goal, please tell me before we start.</Confirm></p></Faq>
   </div></div></section>
-  <section class="band" style="padding-top:0"><div class="wrap crisis"><h2>If tonight is the hard part</h2><p>Reach the Veterans Crisis Line any time. <b>Call <a href="tel:988">988</a> and press 1</b>, or <b>text <a href="sms:838255">838255</a></b>. You do not need to be enrolled in VA care.</p></div></section>
+  <section class="band white"><div class="wrap split top">
+    <div><h2>What we can work through together</h2><p>You may have learned to push through and keep going. That may have helped you get this far. You don't have to carry it by yourself now, and it isn't too late to get support.</p></div>
+    <ul class="ticks"><li>Combat and deployment trauma</li><li>Moral injury: guilt, shame or anger about something that went against your values</li><li>Military sexual trauma</li><li>Critical incidents, and the calls that add up over time</li><li>Sleep, anger and always being on alert</li><li>Leaving the service, and working out what comes next</li></ul>
+  </div></section>
+  <section class="band dark" id="va"><div class="wrap">
+    <h2>Using VA Community Care</h2>
+    <p class="lede">VA may pay for you to see me instead of going to a VA clinic. It needs to approve this first, and you don't have to sort it out alone.</p>
+    <ol class="steps three" style="margin-top:32px">
+      <li><h3>Ask your VA team</h3><p>Tell them you'd like community care for mental health, and give them my name. They look at things like drive time and wait time.</p></li>
+      <li><h3>VA reviews it</h3><p>VA checks that you're eligible and prepares a referral. This can take up to 14 days.</p></li>
+      <li><h3>Schedule with me</h3><p>You can book, or ask VA to book for you. If you book, tell your VA team within 14 days. Have your authorization letter before our first visit.</p></li>
+    </ol>
+    <p style="margin-top:30px">If you need more care later, you or I can ask VA for a new referral. Rules can change, so please check <a href="https://www.va.gov/resources/how-to-get-community-care-referrals-and-schedule-appointments/">VA's current steps</a>.</p>
+  </div></section>
+  <section class="band"><div class="wrap split top">
+    <div><h2>Therapy</h2><p>Cognitive Processing Therapy and Prolonged Exposure are two of the treatments that VA and the Department of Defense recommend for PTSD. I offer both, and we'd choose together.</p></div>
+    <div><h2>Evaluations</h2><p>A comprehensive trauma evaluation looks at PTSD, moral injury, how you cope and relate to others, and whether you're safe. I also review records you agree to share. Before we begin, I'll explain why I ask each thing and who could see the report.</p></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><h2>For units, departments and workplaces</h2><p><Confirm id="seminars">I offer seminars on mental health and resilience.</Confirm> Send me a message about your group and what you hope people take away.</p><Book kind="message" class="btn line">Ask about a seminar</Book></div></section>
+  <Crisis title="If you need to talk to someone tonight" />
   <Cta />
 </Base>

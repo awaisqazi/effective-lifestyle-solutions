@@ -1,4 +1,5 @@
 ---
-interface Props { q: string }
+interface Props { q: string; open?: boolean; id?: string }
+const { q, open = false, id } = Astro.props;
 ---
-<details class="faq"><summary>{Astro.props.q}</summary><div><slot /></div></details>
+<details class="faq" open={open} id={id}><summary><h3>{q}</h3></summary><div><slot /></div></details>

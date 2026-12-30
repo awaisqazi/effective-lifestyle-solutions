@@ -1,0 +1,11 @@
+---
+interface Props { title?: string }
+const { title = 'If you need to talk to someone now' } = Astro.props;
+---
+<section class="band" style="padding-top:0"><div class="wrap crisis"><h2>{title}</h2>
+  <ul>
+    <li><b>In danger:</b> call <a href="tel:911">911</a>.</li>
+    <li><b>Any crisis, day or night:</b> call or text <a href="tel:988">988</a>.</li>
+    <li><b>Veterans:</b> call <a href="tel:988">988</a> and press 1, or text <a href="sms:838255">838255</a>. You don't need to be enrolled in VA care.</li>
+    <li><b>Sexual assault support:</b> call RAINN at <a href="tel:8006564673">800.656.4673</a>.</li>
+  </ul></div></section>

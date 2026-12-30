@@ -11,6 +11,7 @@ const away = 'https://www.weather.gov/';
 const full = `${title} | ${p.short}`;
 const here = Astro.url.pathname;
 const current = (h: string) => (here === u(h) ? 'page' : h === '/services/' && underServices.some((x) => here === u(x)) ? 'true' : undefined);
+const kids = [['/therapy/', 'Therapy'], ['/testing/', 'Testing'], ['/veterans/', 'Veterans']] as const; // shown under Services in the phone menu
 const canonical = new URL(here, Astro.site).href;
 const og = new URL(u('/og.jpg'), Astro.site).href;
 const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'LocalBusiness'], name: p.name, telephone: p.tel, email: p.email, url: new URL(u('/'), Astro.site).href, image: og, logo: new URL(u('/favicon.png'), Astro.site).href, description: 'Trauma therapy for adults and psychological evaluations for children, adolescents and adults in Chicago, with telehealth in Illinois and participating PSYPACT states.', address: { '@type': 'PostalAddress', streetAddress: `${p.street}, ${p.suite}`, addressLocality: 'Chicago', addressRegion: 'IL', postalCode: '60654', addressCountry: 'US' }, openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '10:00', closes: '20:00' }, founder: { '@type': 'Person', name: 'LaTashia Raymond, Psy.D.', jobTitle: 'Licensed Clinical Psychologist' } };
@@ -35,7 +36,7 @@ const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'Loc
     <div class="util"><div class="wrap"><a href={`tel:${p.tel}`}>Call {p.phone}</a><a href={sp.portal}>Client portal</a></div></div>
     <header class="head"><div class="wrap">
       <a class="brand" href={u('/')}><Image src={logo} alt="" width={148} loading="eager" />{p.short}</a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <button class="burger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet"><i aria-hidden="true"></i>Menu</button>
       <nav class="menu" id="menu" aria-label="Main"><ul>
         {nav.map(([h, l]) => <li><a href={u(h)} aria-current={current(h)}>{l}</a></li>)}
         <li class="only"><a href={sp.portal}>Client portal</a></li>
@@ -43,6 +44,15 @@ const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'Loc
       <Book />
       {exit && <a class="btn exit" href={away} rel="nofollow noreferrer">Leave site</a>}
     </div></header>
+    <dialog class="sheet" id="sheet" aria-label="Menu"><div class="in">
+      <div class="bar"><Image src={logo} alt="" width={148} /><button class="burger shut" type="button"><i aria-hidden="true"></i>Close</button></div>
+      <nav aria-label="Main"><ul>
+        {nav.map(([h, l]) => <li><a href={u(h)} aria-current={current(h)}>{l}</a>
+          {h === '/services/' && <ul class="kids">{kids.map(([k, t]) => <li><a href={u(k)} aria-current={here === u(k) ? 'page' : undefined}>{t}</a></li>)}</ul>}</li>)}
+      </ul></nav>
+      <div class="more"><a href={sp.portal}>Client portal</a><Book kind="message" class="">Send a message</Book></div>
+      <div class="go"><Book /><a class="btn ghost" href={`tel:${p.tel}`}>Call</a>{exit && <a class="btn exit" href={away} rel="nofollow noreferrer">Leave site</a>}</div>
+    </div></dialog>
     <main id="main"><slot /></main>
     <footer class="foot"><div class="wrap">
       <div class="cols">
@@ -61,12 +71,15 @@ const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'Loc
     <noscript><style>.burger, .calm { display: none !important; } .menu { display: block !important; position: static !important; }</style></noscript>
     <script>
       import '../scripts/booking';
-      const b = document.querySelector<HTMLButtonElement>('.burger')!, m = document.getElementById('menu')!;
-      const set = (o: boolean) => { m.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); b.textContent = o ? 'Close' : 'Menu'; };
-      b.addEventListener('click', () => set(!m.classList.contains('open')));
-      addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('open')) { set(false); b.focus(); } });
-      document.addEventListener('click', (e) => { if (!b.contains(e.target as Node) && !m.contains(e.target as Node)) set(false); });
-      m.addEventListener('focusout', (e) => { const to = e.relatedTarget as Node | null; if (to && to !== b && !m.contains(to)) set(false); });
+      // The phone and tablet menu. A modal <dialog> keeps focus inside, closes on Escape and returns focus to the button.
+      const b = document.querySelector<HTMLButtonElement>('.head .burger')!, m = document.getElementById('sheet') as HTMLDialogElement;
+      b.addEventListener('click', () => { m.showModal(); b.setAttribute('aria-expanded', 'true'); });
+      m.addEventListener('close', () => b.setAttribute('aria-expanded', 'false'));
+      // Links close it, and so does a tap beside the panel. A booking button stays put, showing "Opening…", until
+      // SimplePractice is ready and clicks it a second time (see booking.ts). Capture, because that script stops the click.
+      m.addEventListener('click', (e) => { const t = e.target as HTMLElement, a = t.closest('a'); if (t === m || t.closest('.shut') || (a && (!a.matches('[data-spwidget-autobind]') || a.ariaBusy === 'true'))) m.close(); }, true);
+      addEventListener('pageshow', () => m.open && m.close());
+      matchMedia('(min-width: 75.01em)').addEventListener('change', (e) => { if (e.matches && m.open) m.close(); });
       const c = document.getElementById('marks') as HTMLInputElement | null;
       if (c) { c.checked = sessionStorage.getItem('marks') === '1'; c.addEventListener('change', () => sessionStorage.setItem('marks', c.checked ? '1' : '0')); }
       // The walkthrough at /review/ points here with #cf-<id> to show one detail in place.

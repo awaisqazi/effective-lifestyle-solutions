@@ -14,7 +14,7 @@ const current = (h: string) => (here === u(h) ? 'page' : h === '/services/' && u
 const kids = [['/therapy/', 'Therapy'], ['/testing/', 'Testing'], ['/veterans/', 'Veterans']] as const; // shown under Services in the phone menu
 const canonical = new URL(here, Astro.site).href;
 const og = new URL(u('/og.jpg'), Astro.site).href;
-const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'LocalBusiness'], name: p.name, telephone: p.tel, email: p.email, url: new URL(u('/'), Astro.site).href, image: og, logo: new URL(u('/favicon.png'), Astro.site).href, description: 'Trauma therapy for adults and psychological evaluations for children, adolescents and adults in Chicago, with telehealth in Illinois and participating PSYPACT states.', address: { '@type': 'PostalAddress', streetAddress: `${p.street}, ${p.suite}`, addressLocality: 'Chicago', addressRegion: 'IL', postalCode: '60654', addressCountry: 'US' }, openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '10:00', closes: '20:00' }, founder: { '@type': 'Person', name: 'LaTashia Raymond, Psy.D.', jobTitle: 'Licensed Clinical Psychologist' } };
+const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'LocalBusiness'], name: p.name, telephone: p.tel, email: p.email, url: new URL(u('/'), Astro.site).href, image: og, logo: new URL(u('/logo-square.png'), Astro.site).href, description: 'Trauma therapy for adults and psychological evaluations for children, adolescents and adults in Chicago, with telehealth in Illinois and participating PSYPACT states.', address: { '@type': 'PostalAddress', streetAddress: `${p.street}, ${p.suite}`, addressLocality: 'Chicago', addressRegion: 'IL', postalCode: '60654', addressCountry: 'US' }, openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '10:00', closes: '20:00' }, founder: { '@type': 'Person', name: 'LaTashia Raymond, Psy.D.', jobTitle: 'Licensed Clinical Psychologist' } };
 ---
 <!doctype html>
 <html lang="en">
@@ -26,7 +26,7 @@ const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'Loc
     {concept ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:image" content={og} /><meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#06432a" />
-    <link rel="icon" type="image/png" href={u('/favicon.png')} />
+    <link rel="icon" type="image/png" sizes="96x96" href={u('/tab-icon.png')} /><link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
     {data && <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />}
   </head>

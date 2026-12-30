@@ -20,18 +20,21 @@ const paths = [
   { k: 'I am asking for my child', h: 'Testing for your child', t: "You know your child best, so I'll start by listening to you. We'll talk about your child's age, what you're seeing, and which evaluation would help. My therapy practice is for adults.", len: 'Depends on the evaluation', cost: 'From $1,500', to: '/testing/#child', l: 'How testing works' },
 ];
 const featured = [
-  ['Individual Therapy (Adults 18+)', 'Trauma-informed therapy for PTSD, complex trauma, anxiety, depression, stress, sleep problems and life transitions.', '/therapy/'],
-  ['Psychological Evaluations', 'Comprehensive testing used to better understand mental health concerns, strengths, challenges, diagnoses, and treatment recommendations.', '/testing/'],
-  ['ADHD Evaluations', 'For children, adolescents, and adults with concerns about attention, organization, impulsivity, or executive functioning.', '/testing/#adhd'],
-  ['Autism Evaluations', 'An evaluation of characteristics associated with autism spectrum disorder, with diagnostic clarification when appropriate.', '/testing/#autism'],
-  ['Educational Testing', 'Testing of learning, academic achievement, and cognitive functioning to answer questions about school and learning differences.', '/testing/#autism'],
+  ['Individual Therapy', 'Trauma-informed therapy for PTSD, complex trauma, anxiety, depression, stress, sleep problems and life transitions.', '/therapy/', 'Adults 18 and older'],
+  ['Psychological Evaluations', 'Comprehensive testing used to better understand mental health concerns, strengths, challenges, diagnoses, and treatment recommendations.', '/testing/', 'Children, adolescents, and adults'],
+  ['ADHD Evaluations', 'For concerns about attention, concentration, organization, impulsivity, or executive functioning.', '/testing/#adhd', 'Children, adolescents, and adults'],
+  ['Autism Evaluations', 'An evaluation of characteristics associated with autism spectrum disorder, with diagnostic clarification when appropriate.', '/testing/#autism', 'Children, adolescents, and adults'],
+  ['Educational Testing', 'Testing of learning, academic achievement, and cognitive functioning to answer questions about school and learning differences.', '/testing/#autism', 'Children, adolescents, and adults'],
 ];
+// The services sit along a trail that bends toward each one. x is 25 or 75 at the middle of every 100-tall row.
+const bend = (i: number) => (i % 2 ? 75 : 25);
+const way = featured.reduce((d, _, i) => `${d} C${i ? `${bend(i - 1)} ${i * 100}` : '50 25'} ${bend(i)} ${i * 100 + (i ? 0 : 25)} ${bend(i)} ${i * 100 + 50}`, 'M50 0') + ` C${bend(featured.length - 1)} ${featured.length * 100 - 25} 50 ${featured.length * 100 - 25} 50 ${featured.length * 100}`;
 const why = ['Personalized care from one experienced psychologist', 'Evidence-based treatment and assessment', 'Trauma-informed approach', 'Comprehensive evaluation services', 'Detailed reports with practical recommendations', 'Veteran-informed perspective', 'Culturally responsive care', 'Consistent care from one psychologist throughout the process'];
 ---
 <Base title="Psychological testing and trauma therapy in Chicago" description="Trauma-informed therapy for adults and psychological, ADHD, autism and educational evaluations for children, adolescents and adults with Dr. LaTashia Raymond in Chicago.">
   <section class="hero">
     <div class="txt">
-      <div class="who chip"><Image src={face} alt="Dr. LaTashia Raymond" width={168} loading="eager" /><p><b>{p.clinician}</b>Licensed Clinical Psychologist</p></div>
+      <div class="who chip"><Image src={face} alt="Dr. LaTashia Raymond, smiling" width={240} loading="eager" /><p><b>{p.clinician}</b>Licensed Clinical Psychologist and Army Veteran</p></div>
       <h1 class="lines"><span class="l">Empathy Meets Expertise. </span><span class="l">Assessments That Inform. </span><span class="l">Therapy That Transforms.</span></h1>
       <p class="lede">Offering trauma-informed therapy for adults and comprehensive psychological, educational, ADHD, autism, and trauma-focused evaluations for children, adolescents, and adults.</p>
       <p>Every service is tailored to each client's unique needs, strengths, and goals.</p>
@@ -41,7 +44,6 @@ const why = ['Personalized care from one experienced psychologist', 'Evidence-ba
     <div class="pic">
       <Image src={home} alt="A plank path leading through a woodland of birch and fir" width={1000} widths={[480, 720, 1000]} quality={34} sizes="(min-width: 860px) 45vw, 65vw" loading="eager" fetchpriority="high" style="object-position:50% 70%" />
       {concept && <span class="stand"><Confirm id="trail">Sample trail photo, for your approval</Confirm></span>}
-      <div class="card"><Image src={face} alt="Dr. LaTashia Raymond, smiling" width={600} loading="eager" /><p><b>{p.clinician}</b>Licensed Clinical Psychologist and Army Veteran</p></div>
     </div>
   </section>
   <div class="facts"><ul class="wrap"><li>In person in Chicago, or by secure video</li><li>Evening appointments</li><li>Aetna and Optum VA Community Care</li><li>PSYPACT authorized</li></ul></div>
@@ -57,8 +59,12 @@ const why = ['Personalized care from one experienced psychologist', 'Evidence-ba
   </div></section>
 
   <section class="band"><div class="wrap">
-    <h2>Services</h2>
-    <div class="cards three">{featured.map(([h, t, to]) => <div><h3>{h}</h3><p>{t}</p><p><a href={u(to)}>Learn more<span class="vh"> about {h}</span></a></p></div>)}</div>
+    <h2 class="mid">Services</h2>
+    <ol class="trail" style={`--n:${featured.length}`}>
+      <svg class="way" viewBox={`0 0 100 ${featured.length * 100}`} preserveAspectRatio="none" aria-hidden="true"><path d={way} /><path class="gold" d={way} /></svg>
+      {featured.map(([h, t, to, who]) => <li><i class="leaf" aria-hidden="true"></i><div><h3><a href={u(to)}>{h}</a></h3><p class="for">{who}</p><p>{t}</p></div></li>)}
+    </ol>
+    <p class="mid"><a href={u('/services/')}>See every service</a></p>
   </div></section>
 
   <section class="band sage" id="start"><div class="wrap">

@@ -1,16 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import dr from '../assets/dr-raymond.jpg';
-import logo from '../assets/logo.png';
 import { practice as p } from '../data/practice';
 import { u } from '../lib/url';
 // from: a small photo of Dr. Raymond with a line, so a page never loses the person behind it.
-interface Props { title: string; from?: string }
-const { title, from } = Astro.props;
+// pic: a photo of the real office beside the heading (below it on phones). portrait: her photo there instead.
+interface Props { title: string; from?: string; pic?: ImageMetadata; alt?: string; at?: string; portrait?: boolean }
+const { title, from, pic, alt = '', at = '50% 50%', portrait } = Astro.props;
 ---
-<section class="hero sub plain">
+<section class:list={['hero sub plain', { room: pic, own: portrait }]}>
   <div class="txt"><h1>{title}</h1><slot />
-    {from && <div class="who from"><Image src={dr} alt="" width={168} loading="eager" /><p><b><a href={u('/about/')}>{p.clinician}</a></b>{from}</p></div>}
+    {from && <div class="who from">{!portrait && <Image class="face" src={dr} alt="" width={168} loading="eager" />}<p><b><a href={u('/about/')}>{p.clinician}</a></b>{from}</p></div>}
   </div>
-  <Image class="seal" src={logo} alt="" width={500} loading="eager" />
+  {pic && <div class="pic"><Image src={pic} alt={alt} width={1075} widths={[480, 760, 1075]} sizes="(min-width: 860px) 45vw, 100vw" quality={70} loading="eager" style={`object-position:${at}`} /></div>}
+  {portrait && <Image class="face" src={dr} alt="Dr. LaTashia Raymond, smiling" width={640} loading="eager" />}
 </section>

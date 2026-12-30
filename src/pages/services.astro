@@ -1,4 +1,5 @@
 ---
+import shelves from '../assets/office-shelves.jpg';
 import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro';
 import { areas } from '../data/practice'; import { u } from '../lib/url';
 const evals = [
@@ -28,7 +29,7 @@ const more = [
 ];
 ---
 <Base title="Services: Therapy, Evaluations and Workshops" description="See every service in one place: adult therapy, psychological evaluations for children and adults, consultation, and workshops for organizations.">
-  <PageHead title="Therapy and psychological evaluations" from="Licensed Clinical Psychologist in Chicago">
+  <PageHead title="Therapy and psychological evaluations" pic={shelves} at="85% 25%" alt="A carved wooden bookcase behind Dr. Raymond's desk, holding books, a clock and an old typewriter" from="Licensed Clinical Psychologist in Chicago">
     <p class="lede">Individual therapy is for adults ages 18 and older. Psychological evaluations are for children, adolescents, and adults. You work directly with me for both.</p>
     <div class="actions"><Book /></div>
   </PageHead>

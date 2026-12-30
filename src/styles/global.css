@@ -107,7 +107,7 @@ html:has(.sheet[open]) { overflow: hidden; }
 .who img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; }
 .hero .chip { margin-bottom: 24px; }
 @media (min-width: 53.75em) { .hero .chip img { width: 112px; height: 112px; } .hero .chip { gap: 20px; margin-bottom: 30px; } .hero .chip b { font-size: 1.35rem; } }
-.facts { background: var(--pine); color: #f3f5ec; padding: 20px var(--gut); } .facts ul { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 8px 32px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); font-weight: 550; line-height: 1.35; }
+.facts a { color: inherit; } .facts { background: var(--pine); color: #f3f5ec; padding: 20px var(--gut); } .facts ul { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 8px 32px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); font-weight: 550; line-height: 1.35; }
 .facts li { padding-left: 26px; position: relative; } .facts li::before { content: ''; position: absolute; left: 0; top: .32em; width: 12px; height: 12px; background: var(--gold); border-radius: 0 70% 0 70%; }
 
 /* chooser (finder and fee estimate) */
@@ -176,7 +176,11 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .btn.exit { background: var(--ink); color: #fff; border-color: #fff; } .btn.exit:hover { background: #000; }
 @media (max-width: 40em) { .dock.three { grid-template-columns: auto 1fr auto; } .dock.three .btn { padding-inline: 12px; font-size: 1rem; line-height: 1.15; text-align: center; } }
 .hero.plain { min-height: 0; position: relative; } .hero.plain .txt > * { max-width: 760px; }
-.hero .seal { display: none; } @media (min-width: 62em) { .hero.plain { grid-template-columns: minmax(0, 1fr); } .hero.plain .txt { padding-block: 76px; } .hero .seal { display: block; position: absolute; right: max(var(--gut), calc((100vw - 1220px) / 2)); top: 50%; translate: 0 -50%; width: 250px; } }
+@media (min-width: 62em) { .hero.plain:not(.room, .own) { grid-template-columns: minmax(0, 1fr); } .hero.plain .txt { padding-block: 76px; } }
+/* Inner pages open on a photo of the real office, or on Dr. Raymond. On phones the photo is a strip under the words. */
+.hero.room .pic { min-height: 220px; } .hero.own > .face { width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--gold); margin: 0 var(--gut) 44px; } .hero.own .txt { padding-bottom: 28px; }
+@media (min-width: 53.75em) { .hero.room { min-height: 480px; } .hero.room .txt { padding-right: 48px; } .hero.own > .face { width: clamp(240px, 24vw, 320px); height: auto; aspect-ratio: 1; margin: 40px auto; align-self: center; } .hero.own .txt { padding-bottom: 76px; } }
+.face { view-transition-name: dr-raymond; } /* her photo travels from page to page */
 .hero .from { margin-top: 30px; } .hero .from img { width: 64px; height: 64px; }
 /* The answer opens under the choice on phones and beside the list on wide screens. */
 .finder { display: grid; gap: 8px; } .finder .answer { display: none; } .finder .opt:has(:checked) + .answer, .finder:not(:has(:checked)) .none { display: block; }
@@ -229,6 +233,16 @@ dl > * { overflow-wrap: anywhere; } @media (max-width: 30em) { .spec { grid-temp
   /* On their own, or the build folds them into the shorthand and browsers drop the whole rule. */
   .sprig .stem, .sprig .all .lf, .sprig .all .rib { animation-timeline: --sprig; } .sprig .one .lf, .sprig .one .rib { animation-timeline: view(); }
 } }
+
+/* Phones: the woods come first on Home when there is room, and the booking bar already holds Book Online, so the page heads don't repeat it. */
+@media (max-width: 53.74em) and (min-height: 44em) { .hero:not(.sub) .pic { order: -1; min-height: 25vh; } }
+@media (max-width: 40em) {
+  .hero .actions > [data-spwidget-autobind]:not([data-spwidget-contact]) { display: none; } .hero .actions:not(:has(> :not([data-spwidget-autobind]:not([data-spwidget-contact])))) { display: none; }
+  .foot .cols { grid-template-columns: 1fr 1fr; } .foot .cols > :not(.half) { grid-column: 1 / -1; }
+}
+.saying { font: 500 clamp(1.6rem, 1.1rem + 2vw, 2.6rem)/1.25 var(--serif); color: var(--forest); max-width: 24em; margin: 6px 0 1em; } @media (min-width: 62em) { .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; } }
+:root { interpolate-size: allow-keywords; } .faq::details-content { height: 0; overflow: clip; transition: height .25s ease, content-visibility .25s allow-discrete; } .faq[open]::details-content { height: auto; }
+@media (max-width: 53.74em) and (prefers-reduced-motion: no-preference) { .finder .answer { animation: soften .25s ease; } @keyframes soften { from { opacity: 0; } } }
 
 /* iPhone Duo, folded (page 382 x 580 on a 466-wide screen). Safari colors its side rail from the page
    background, so the rail, menu bar and booking bar become one forest green frame around the content. */

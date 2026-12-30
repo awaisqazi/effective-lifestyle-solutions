@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Crisis from '../components/Crisis.astro';
 import { u } from '../lib/url'; import { discount } from '../data/faq';
 ---
-<Base title="Veteran and First Responder Trauma Care in Chicago" description="Trauma therapy and PTSD evaluations with a psychologist who is an Army Veteran. See how VA Community Care works and what stays private.">
-  <PageHead title="For veterans, service members and first responders" from="Licensed Clinical Psychologist in Chicago and Army Veteran">
-    <p class="lede">I'm a psychologist and an Army Veteran with more than 26 years of service. I know something of military life from the inside, and I want to hear what it was like for you.</p>
+<Base crisis title="Veteran and First Responder Trauma Care in Chicago" description="Trauma therapy and PTSD evaluations with a psychologist who is an Army Veteran. See how VA Community Care works and what stays private.">
+  <PageHead portrait title="For Veterans, Service Members and First Responders" from="Licensed Clinical Psychologist in Chicago and Army Veteran">
+    <p class="lede">I'm a psychologist and an Army Veteran with more than 26 years of service. I understand many of the challenges of military life, and I want to hear what it was like for you.</p>
     <div class="actions"><Book /></div>
   </PageHead>
   <section class="band"><div class="wrap split w top"><h2>What people often ask first</h2><div>
-    <Faq open q="Will my command, department or employer find out?"><p><Confirm id="privacy">I don't contact them to say you are here, and I normally need your written permission to share anything. There are exceptions in the law. If I determine that someone is a clear and present danger to themselves or others, Illinois requires me to notify the state, and that can affect a FOID card. Being in therapy or having a PTSD diagnosis does not set that off by itself.</Confirm></p><p>Different rules can apply on active duty or with a clearance. Please ask before you tell me anything you're worried about, and I'll tell you what I know and what I don't.</p></Faq>
+    <Faq open q="Will my command, department or employer find out?"><p><Confirm id="privacy">I don't contact them to say you are here, and I normally need your written permission to share anything. Being in therapy or having a PTSD diagnosis does not change that by itself. There are exceptions in the law. If I determine that someone is a clear and present danger to themselves or others, Illinois requires me to notify the state, and that can affect a FOID card.</Confirm></p><p>Different rules can apply on active duty or with a clearance. Please ask before you tell me anything you're worried about, and I'll tell you what I know and what I don't.</p></Faq>
     <Faq q="I'm a first responder, not military. Is this for me?"><p>Yes. Police, fire, EMS, dispatch and corrections are all welcome.</p></Faq>
     <Faq q="What does VA see if it pays?"><p><Confirm id="records">VA receives treatment records for care it approves, so it can coordinate your care. If you pay privately, I don't send records to VA unless you ask me to.</Confirm></p></Faq>
     <Faq q="Can an evaluation support my VA claim?"><p><Confirm id="claims">You can submit private medical evidence with a claim. VA may still ask for its own exam, and VA makes the decision. My report will say what I find, whether or not it helps the claim. If this is your goal, please tell me before we start.</Confirm></p></Faq>
@@ -34,5 +34,5 @@ import { u } from '../lib/url'; import { discount } from '../data/faq';
   <section class="band" style="padding-top:0"><div class="wrap"><h2>For units, departments and workplaces</h2><p>I offer <a href={u("/services/#workshops")}>seminars on mental health and resilience</a>. Send me a message about your group and what you hope people take away.</p><Book kind="message" class="btn line">Ask about a seminar</Book></div></section>
   <section class="band" style="padding-top:0"><div class="wrap"><h2>A small thank you</h2><p>{discount}</p></div></section>
   <Crisis title="If you need to talk to someone tonight" />
-  <Cta />
+  <Cta title="I welcome your questions.">My goal is to help you understand your options and determine whether Effective Lifestyle Solutions, PLLC is the right fit for your needs.</Cta>
 </Base>

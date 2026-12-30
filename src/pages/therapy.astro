@@ -1,14 +1,15 @@
 ---
+import chairs from '../assets/office-chairs.jpg';
 import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Crisis from '../components/Crisis.astro';
 import { practice as p } from '../data/practice'; import { u, money } from '../lib/url';
 ---
-<Base exit title="Trauma and PTSD Therapist in Chicago for Adults" description="Therapy for adults living with PTSD, childhood trauma, racial trauma, sexual assault or community violence. Meet in Chicago or by secure video.">
-  <PageHead title="Therapy for trauma, at a pace that feels safe to you" from="Licensed Clinical Psychologist in Chicago">
+<Base exit crisis title="Trauma and PTSD Therapist in Chicago for Adults" description="Therapy for adults living with PTSD, childhood trauma, racial trauma, sexual assault or community violence. Meet in Chicago or by secure video.">
+  <PageHead title="Therapy for trauma, at a pace that feels safe to you" pic={chairs} at="20% 88%" alt="Two brown leather armchairs beside tall green plants and a window in Dr. Raymond's office" from="Licensed Clinical Psychologist in Chicago">
     <p class="lede">For adults ages 18 and older living with the effects of something that happened, whether it was last month or many years ago. We can meet at my office in Chicago or by secure video.</p>
     <div class="actions"><Book /></div>
   </PageHead>
   <section class="band"><div class="wrap split top">
-    <div><h2>You might recognize some of this</h2><p>You do not need a diagnosis to come in. You do not need to be sure it counts as trauma, either.</p><p>These are common ways that people respond to being hurt or overwhelmed. They are not signs of weakness, and they can get better.</p></div>
+    <div><h2>You might recognize some of this</h2><p>You can come in without a diagnosis, even if you're not sure it counts as trauma.</p><p>These are common ways that people respond to being hurt or overwhelmed. They are not signs of weakness, and they can get better.</p></div>
     <ul class="ticks"><li>You sleep badly, or dread going to sleep</li><li>You feel tense, watchful or quick to anger</li><li>You stay away from certain places, people or conversations</li><li>You feel numb, or far away from people you love</li><li>You blame yourself, even for things that were never your fault</li><li>You get through the day, and it takes everything you have</li></ul>
   </div></section>
   <section class="band white"><div class="wrap">
@@ -16,7 +17,7 @@ import { practice as p } from '../data/practice'; import { u, money } from '../l
     <div class="rows">
       <div><h3>PTSD, complex trauma and childhood trauma</h3><p>From one event or from years of them. Not sure whether it's PTSD? <a href={u('/testing/#ptsd')}>See PTSD evaluations</a></p></div>
       <div><h3>Sexual assault and military sexual trauma</h3><p>You decide what you share and when, and I won't push you for details. Some treatments involve describing the memory and some don't, so I'll explain the difference before you choose.</p></div>
-      <div id="racial-trauma"><h3>Racial trauma and identity-based harm</h3><p>Harm from racism and discrimination is real, and you will not have to prove it here. Your culture and identity are part of our work whenever you want them to be.</p></div>
+      <div id="racial-trauma"><h3>Racial trauma and identity-based harm</h3><p>Harm from racism and discrimination is real, and I take it seriously. Your culture and identity are part of our work whenever you want them to be.</p></div>
       <div id="community-violence"><h3>Community violence</h3><p>Living with what you saw, what you lost, or never quite feeling safe where you live.</p></div>
       <div><h3>Military and first responder stress</h3><p>Combat, loss, moral injury, critical incidents and coming home. <a href={u('/veterans/')}>More for veterans and first responders</a></p></div>
       <div><h3>Anxiety, depression, burnout and insomnia</h3><p>On their own, or tangled up with trauma. Poor sleep and nightmares deserve attention too.</p></div>
@@ -41,11 +42,11 @@ import { practice as p } from '../data/practice'; import { u, money } from '../l
   </div></section>
   <section class="band"><div class="wrap split w top"><h2>Things people often wonder</h2><div>
     <Faq open q="Will I have to talk about what happened?"><p>Not right away, and never before you are ready. Some treatments involve going back to the memory and some do not. I explain each one first, and you choose.</p></Faq>
-    <Faq q="What if it feels worse at first?"><p>Facing hard things can stir them up for a while. We plan for that and go step by step. You can slow down or stop at any point, and I won't be disappointed in you.</p></Faq>
+    <Faq q="What if it feels worse at first?"><p>Facing hard things can stir them up for a while. We plan for that and go step by step. You can slow down or stop at any point, and that is always okay.</p></Faq>
     <Faq q="Is what I say private?"><p><Confirm id="privacy">Yes, with some exceptions in the law, such as a serious danger to someone's life or the abuse of a child. If you are an adult who was assaulted, telling me does not mean I report it to the police. You can talk with me about thoughts of suicide or self-harm, too. I'll go through the exceptions with you before you share anything.</Confirm></p></Faq>
     <Faq q="What does therapy cost?"><p>Therapy is {money(p.session)} for 50 minutes. Active-duty Service Members, Veterans, and First Responders receive {money(p.discount)} off each session. The first consultation is free. If that's more than you can manage, please ask me about a reduced fee. <a href={u('/fees/')}>See fees and insurance</a>.</p></Faq>
     <Faq q="How does the Leave site button work?"><p>It quickly replaces this page with a weather website. It does not erase your browsing history. If the booking window is open, close it first. If someone checks your phone or computer, consider using one they can't reach.</p></Faq>
   </div></div></section>
   <Crisis />
-  <Cta />
+  <Cta title="Seeking help takes courage.">My goal is to provide a supportive environment where you feel heard, respected, and understood.</Cta>
 </Base>

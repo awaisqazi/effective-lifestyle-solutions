@@ -41,7 +41,7 @@ const why = ['Personalized care from one experienced psychologist', 'Evidence-ba
 <Base data={data} title="Trauma Therapy and Psychological Testing in Chicago" description="Trauma-informed therapy for adults, and ADHD, autism and psychological evaluations for children, adolescents and adults, with one Chicago psychologist.">
   <section class="hero">
     <div class="txt">
-      <div class="who chip"><Image src={face} alt="Dr. LaTashia Raymond, smiling" width={240} loading="eager" /><p><b>{p.clinician}</b>Licensed Clinical Psychologist and Army Veteran</p></div>
+      <div class="who chip"><Image class="face" src={face} alt="Dr. LaTashia Raymond, smiling" width={240} loading="eager" /><p><b>{p.clinician}</b>Licensed Clinical Psychologist and Army Veteran</p></div>
       <h1 class="lines"><span class="l">Empathy Meets Expertise. </span><span class="l">Assessments That Inform. </span><span class="l">Therapy That Transforms.</span></h1>
       <p class="lede">Offering trauma-informed therapy for adults and comprehensive psychological, educational, ADHD, autism, and trauma-focused evaluations for children, adolescents, and adults.</p>
       <p>Every service is tailored to each client's unique needs, strengths, and goals.</p>
@@ -74,6 +74,11 @@ const why = ['Personalized care from one experienced psychologist', 'Evidence-ba
     <p class="mid"><a href={u('/services/')}>See every service</a></p>
   </div></section>
 
+  <section class="band white"><div class="wrap split w top">
+    <div><h2>Areas of Focus</h2><p>You don't need a diagnosis, or a name for what you're going through, to reach out.</p></div>
+    <ul class="ticks cols2">{areas.map((x) => <li>{x}</li>)}</ul>
+  </div></section>
+
   <section class="band sage" id="start"><div class="wrap">
     <h2>What brings you here?</h2>
     <p class="lede">Choose one if you'd like, or keep scrolling. Nothing you choose is saved or sent.</p>
@@ -89,11 +94,6 @@ const why = ['Personalized care from one experienced psychologist', 'Evidence-ba
 
 
   <Breathe />
-
-  <section class="band"><div class="wrap split w top">
-    <div><h2>Areas of Focus</h2><p>You don't need a diagnosis, or a name for what you're going through, to reach out.</p></div>
-    <ul class="ticks cols2">{areas.map((x) => <li>{x}</li>)}</ul>
-  </div></section>
 
   <section class="band white"><div class="wrap split">
     <Image class="photo room" src={office} alt="Dr. Raymond's office: two brown leather armchairs, tall green plants by the windows, a globe, a record player and a carved wooden desk" width={1100} widths={[480, 760, 1100]} sizes="(min-width: 860px) 46vw, 90vw" quality={72} />
@@ -113,7 +113,7 @@ const why = ['Personalized care from one experienced psychologist', 'Evidence-ba
   </div></section>
 
 
-  <section class="band dark"><div class="wrap split w top">
+  <section class="band"><div class="wrap split w top">
     <h2>Why Choose Effective Lifestyle Solutions, PLLC?</h2>
     <ul class="ticks cols2">{why.map((x) => <li>{x}</li>)}</ul>
   </div></section>
@@ -121,8 +121,16 @@ const why = ['Personalized care from one experienced psychologist', 'Evidence-ba
 </Base>
 <script>
   // The answers show and hide in CSS. This only tells screen readers what changed.
-  document.querySelector('.finder')!.addEventListener('change', (e) => {
-    const h = (e.target as HTMLElement).closest('label')?.nextElementSibling?.querySelector('h3');
+  const finder = document.querySelector<HTMLElement>('.finder')!;
+  // On phones the last answer closes above the new choice, which would push it off the screen. Hold the choice where it was tapped.
+  // Positions are read before the tap lands, because a radio button is already checked by the time "click" fires.
+  const labels = [...finder.querySelectorAll('label')], was = new Map<Element, number>();
+  const note = () => labels.forEach((l) => was.set(l, l.getBoundingClientRect().top));
+  finder.addEventListener('pointerdown', note); finder.addEventListener('keydown', note);
+  finder.addEventListener('change', (e) => {
+    const label = (e.target as HTMLElement).closest('label')!;
+    if (matchMedia('(max-width: 53.74em)').matches) scrollBy({ top: label.getBoundingClientRect().top - (was.get(label) ?? label.getBoundingClientRect().top), behavior: 'instant' });
+    const h = label.nextElementSibling?.querySelector('h3');
     if (h) document.getElementById('picked')!.textContent = `${h.textContent}. Details follow this option.`;
   });
 </script>

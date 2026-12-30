@@ -5,8 +5,8 @@ import Book from '../components/Book.astro';
 import logo from '../assets/logo.png';
 import { practice as p, simplePractice as sp, nav, underServices } from '../data/practice';
 import { u, concept } from '../lib/url';
-interface Props { title: string; description: string; exit?: boolean; data?: object }
-const { title, description, exit = false, data } = Astro.props;
+interface Props { title: string; description: string; exit?: boolean; crisis?: boolean; data?: object } // crisis: the page has its own crisis card, so the footer doesn't repeat the numbers
+const { title, description, exit = false, crisis = false, data } = Astro.props;
 const away = 'https://www.weather.gov/';
 const here = Astro.url.pathname;
 const full = here === u('/') || title.length <= 28 ? `${title} | ${p.short}` : title; // long titles go without the name, so search results don't cut them off
@@ -58,13 +58,13 @@ const ld = { '@context': 'https://schema.org', '@type': 'MedicalBusiness', '@id'
       <div class="cols">
         <div><Image class="logo" src={logo} alt="ELS, the Effective Lifestyle Solutions logo" width={300} /><h2>{p.name}</h2><p>{p.clinician}, Psy.D.<br />Licensed clinical psychologist</p></div>
         <div><h2>Visit or call</h2><p>{p.street}, {p.suite}<br />{p.cityline}<br /><a href={`tel:${p.tel}`}>{p.phone}</a><br /><a href={`mailto:${p.email}`}>{p.email}</a></p><p>{p.hours}</p></div>
-        <div><h2>Pages</h2><ul>{nav.map(([h, l]) => <li><a href={u(h)}>{l}</a></li>)}<li><a href={u('/services/#workshops')}>Workshops and seminars</a></li></ul></div>
-        <div><h2>Clients</h2><ul><li><a href={sp.portal}>Client portal</a></li><li><Book kind="message" class="">Send a secure message</Book></li><li><a href={sp.privacy}>Notice of privacy practices</a></li><li><a href="https://www.cms.gov/nosurprises">Your right to a cost estimate</a></li></ul></div>
+        <div class="half"><h2>Pages</h2><ul>{nav.map(([h, l]) => <li><a href={u(h)}>{l}</a></li>)}<li><a href={u('/services/#workshops')}>Workshops and seminars</a></li></ul></div>
+        <div class="half"><h2>Clients</h2><ul><li><a href={sp.portal}>Client portal</a></li><li><Book kind="message" class="">Send a secure message</Book></li><li><a href={sp.privacy}>Notice of privacy practices</a></li><li><a href="https://www.cms.gov/nosurprises">Your right to a cost estimate</a></li></ul></div>
       </div>
       <p class="legal"><a href={u('/privacy/')}>Privacy Policy</a><a href={u('/terms/')}>Terms &amp; Conditions</a><a href={u('/accessibility/')}>Accessibility Statement</a><a href={u('/contact/')}>Contact</a></p>
       <hr />
-      <h2>If you need someone now</h2>
-      <p><b>If you're in danger, call 911.</b> To talk with someone at any hour, call or text <a href="tel:988">988</a>. Veterans can call 988 and press 1, or text <a href="sms:838255">838255</a>. For sexual assault support, call RAINN at <a href="tel:8006564673">800.656.4673</a>. I can't watch the client portal or messages for emergencies.</p>
+      {crisis ? <p>I can't watch the client portal or messages for emergencies.</p> : <Fragment><h2>If you need someone now</h2>
+      <p><b>If you're in danger, call 911.</b> To talk with someone at any hour, call or text <a href="tel:988">988</a>. Veterans can call 988 and press 1, or text <a href="sms:838255">838255</a>. For sexual assault support, call RAINN at <a href="tel:8006564673">800.656.4673</a>. I can't watch the client portal or messages for emergencies.</p></Fragment>}
       <p>This website has no trackers of its own and doesn't collect health information. Booking and messages open in SimplePractice, a separate secure service with its own privacy policy.</p>
     </div></footer>
     <div class:list={["dock", { three: exit }]}><a class="btn line" href={`tel:${p.tel}`}>Call</a><Book />{exit && <a class="btn exit" href={away} rel="nofollow noreferrer">Leave site</a>}</div>

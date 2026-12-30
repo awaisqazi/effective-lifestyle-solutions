@@ -5,7 +5,7 @@ Reviewed December 29, 2026. Most published advice on therapist websites comes fr
 | Finding | Source | What it changed here |
 |---|---|---|
 | Clients judged fit from the photo and wording more than from qualifications | [Doctoral thesis, University of Brighton](https://research.brighton.ac.uk/p/en/studenttheses/what-factors-influence-a-clients-choice-of-counsellor-or-psychoth) | Portrait and first-person voice in the first screen |
-| An exit button suits only pages where the content could put someone at risk. It can put off other visitors | [GOV.UK, user research](https://design-system.service.gov.uk/components/exit-this-page/) | "Leave this site" is on Therapy and Contact only |
+| An exit button suits only pages where the content could put someone at risk. It can put off other visitors | [GOV.UK, user research](https://design-system.service.gov.uk/components/exit-this-page/) | "Leave site" is on Therapy and Contact only |
 | An exit button does not clear browser history, and people should be told | [NNEDV Safety Net, expert advice](https://www.techsafety.org/agency-website-safety-tips) | Explained in the Therapy questions |
 | Short chunks, literal words, visible steps, no unexpected movement | [W3C cognitive accessibility guidance](https://www.w3.org/TR/coga-usable/) | Nothing moves until asked, steps are numbered, few metaphors |
 | Veterans can see seeking help as weakness or a career risk | [RAND](https://www.rand.org/health-care/projects/navigating-mental-health-care-for-veterans/barriers-to-care.html) | "Will my command, department or employer find out?" is the first thing on the page, already open |

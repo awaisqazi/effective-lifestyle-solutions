@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Crisis from '../components/Crisis.astro';
-import img from '../assets/therapy.jpg'; import leaf from '../assets/leaf.jpg'; import { u } from '../lib/url';
+import img from '../assets/therapy.jpg'; import leaf from '../assets/leaf.jpg'; import { practice as p } from '../data/practice'; import { u, money } from '../lib/url';
 ---
 <Base exit title="Trauma therapy for adults" description="Warm, culturally responsive trauma therapy in Chicago and by video for PTSD, complex trauma, sexual assault, racial trauma, anxiety and sleep.">
   <PageHead title="Therapy for trauma, at a pace that feels safe to you" img={img} alt="Morning light through trees" pos="50% 60%" from="Licensed clinical psychologist">
@@ -43,7 +43,8 @@ import img from '../assets/therapy.jpg'; import leaf from '../assets/leaf.jpg'; 
   <section class="band"><div class="wrap split w top"><h2>Things people often wonder</h2><div>
     <Faq open q="Will I have to talk about what happened?"><p>Not right away, and never before you are ready. Some treatments involve going back to the memory and some do not. I explain each one first, and you choose.</p></Faq>
     <Faq q="What if it feels worse at first?"><p>Facing hard things can stir them up for a while. We plan for that and go step by step. You can slow down or stop at any point, and I won't be disappointed in you.</p></Faq>
-    <Faq q="Is what I say private?"><p><Confirm id="privacy">Yes, with some exceptions in the law, such as a serious danger to someone's life or the abuse of a child. If you are an adult who was assaulted, telling me does not mean I report it to the police. You can talk with me about dark thoughts, too. I'll go through the exceptions with you before you share anything.</Confirm></p></Faq>
+    <Faq q="Is what I say private?"><p><Confirm id="privacy">Yes, with some exceptions in the law, such as a serious danger to someone's life or the abuse of a child. If you are an adult who was assaulted, telling me does not mean I report it to the police. You can talk with me about thoughts of suicide or self-harm, too. I'll go through the exceptions with you before you share anything.</Confirm></p></Faq>
+    <Faq q="What does therapy cost?"><p>Therapy is {money(p.session)} for 50 minutes, or {money(p.shortSession)} for 30. The first consultation is free. If that's more than you can manage, please ask me about a reduced fee. <a href={u('/fees/')}>See fees and insurance</a>.</p></Faq>
     <Faq q="How does the Leave site button work?"><p>It quickly replaces this page with a weather website. It does not erase your browsing history. If the booking window is open, close it first. If someone checks your phone or computer, consider using one they can't reach.</p></Faq>
   </div></div></section>
   <Crisis />

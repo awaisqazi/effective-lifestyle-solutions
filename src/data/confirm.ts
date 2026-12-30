@@ -3,7 +3,7 @@
 export type Item = { page: string; says: string; why: string };
 export const confirm = {
   service: { page: '/about/', says: '26 years as a veteran', why: 'Psychology Today says "26-year Veteran". Confirm what that means, and add a branch if you want it public.' },
-  experience: { page: '/about/', says: 'More than 12 years of crisis and trauma work', why: 'From Psychology Today. Worded to include work before licensure, so it cannot be misread. Confirm the number.' },
+  experience: { page: '/about/', says: 'More than 12 years of crisis and trauma work', why: 'From Psychology Today. Worded to include work before licensure. Confirm the number and how you describe it.' },
   story: { page: '/about/', says: 'Roots in an underserved community', why: 'Kept close to your current bio. Add more only if you want to.' },
   privacy: { page: '/therapy/', says: 'Limits of confidentiality', why: 'Drafted from Illinois law and your privacy notice. Please have your attorney or malpractice carrier check the wording.' },
   intake: { page: '/fees/', says: 'Evaluation intake, $250', why: 'Listed in your SimplePractice booking window but not on your current fee list. Is it included in the evaluation price?' },

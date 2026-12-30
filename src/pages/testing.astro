@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro'; import PageHead from '../components/Pa
 import img from '../assets/testing.jpg'; import { evaluations as ev } from '../data/practice'; import { u, money, range } from '../lib/url';
 ---
 <Base title="Psychological testing and evaluations" description="ADHD, autism, learning and PTSD evaluations in Chicago. See what is included, how many hours each takes and what it costs before you book.">
-  <PageHead title="Psychological testing built around your question" img={img} alt="Hands drawing a line with a ruler in a sketchbook" pos="70% 50%">
+  <PageHead title="Psychological testing built around your question" img={img} alt="Hands drawing a line with a ruler in a sketchbook" pos="70% 50%" from="Licensed clinical psychologist">
     <p class="lede">Maybe you've wondered about this for years. We'll start with what you want to understand, and I'll be with you at each step.</p>
     <div class="actions"><Book /><a href={u('/fees/')}>Estimate the cost</a></div>
   </PageHead>
@@ -39,5 +39,5 @@ import img from '../assets/testing.jpg'; import { evaluations as ev } from '../d
     <Faq q="Is anything reported to the state?"><p><Confirm id="state">Usually not. Illinois requires a notice in some cases, including some significant developmental disabilities at age 14 and older, as the law defines them. I'll explain this before we start, so you can decide.</Confirm></p></Faq>
     <Faq q="Will insurance pay for it?"><p>It depends on your plan and the reason for testing. See <a href={u('/fees/')}>fees and insurance</a>.</p></Faq>
   </div></div></section>
-  <Cta />
+  <Cta title="Start with the question you have" />
 </Base>

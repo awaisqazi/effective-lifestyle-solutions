@@ -138,7 +138,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .hero .btn:not(.ghost) { background: #fff; color: var(--maple-d); } .hero .btn:not(.ghost):hover { background: var(--sage); }
 .hero.plain { min-height: 0; } @media (min-width: 53.75em) { .hero.plain { grid-template-columns: 1fr; } .hero.plain .txt { padding-block: 72px; } .hero.plain .txt > * { max-width: 760px; } }
 .hero .from { margin-top: 30px; } .hero .from img { width: 64px; height: 64px; }
-.pic.portrait { background: var(--pine); display: grid; place-items: center; padding: 40px 20px; } .hero .pic.portrait > img { position: static; width: min(350px, 78%); height: auto; border-radius: 16px; }
+.pic.portrait { background: var(--pine); display: grid; place-items: center; padding: 40px 20px; } .hero .pic.portrait > img { position: static; width: min(280px, 72%); height: auto; border-radius: 16px; }
 /* The answer opens under the choice on phones and beside the list on wide screens. */
 .finder { display: grid; gap: 8px; } .finder .answer { display: none; } .finder .opt:has(:checked) + .answer, .finder:not(:has(:checked)) .none { display: block; }
 .finder .answer { margin-bottom: 10px; }

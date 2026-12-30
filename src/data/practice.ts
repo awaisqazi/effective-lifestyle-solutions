@@ -1,4 +1,5 @@
 // Every fact the site repeats lives here. Change it once and every page updates.
+const zip = '60654';
 export const practice = {
   name: 'Effective Lifestyle Solutions, PLLC',
   short: 'Effective Lifestyle Solutions',
@@ -8,13 +9,14 @@ export const practice = {
   tel: '+16308663836',
   street: '101 W Grand Ave',
   suite: 'Suite\u00a0217',
-  cityline: 'Chicago, IL 60654',
+  zip,
+  cityline: `Chicago, IL ${zip}`,
   hours: 'Monday through Thursday, 10:00 AM to 8:00 PM',
   consult: '20 minutes',
   session: 200,
   discount: 25,
   intake: 250,
-  maps: 'https://www.google.com/maps/dir/?api=1&destination=101+W+Grand+Ave+Chicago+IL+60654',
+  maps: `https://www.google.com/maps/dir/?api=1&destination=101+W+Grand+Ave+Chicago+IL+${zip}`,
 };
 
 // SimplePractice. These are the public widget IDs her current site already uses.

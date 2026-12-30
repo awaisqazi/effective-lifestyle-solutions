@@ -8,13 +8,13 @@ import { u, concept } from '../lib/url';
 interface Props { title: string; description: string; exit?: boolean; data?: object }
 const { title, description, exit = false, data } = Astro.props;
 const away = 'https://www.weather.gov/';
-const full = `${title} | ${p.short}`;
 const here = Astro.url.pathname;
+const full = here === u('/') || title.length <= 28 ? `${title} | ${p.short}` : title; // long titles go without the name, so search results don't cut them off
 const current = (h: string) => (here === u(h) ? 'page' : h === '/services/' && underServices.some((x) => here === u(x)) ? 'true' : undefined);
 const kids = [['/therapy/', 'Therapy'], ['/testing/', 'Testing'], ['/veterans/', 'Veterans']] as const; // shown under Services in the phone menu
 const canonical = new URL(here, Astro.site).href;
 const og = new URL(u('/og.jpg'), Astro.site).href;
-const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'LocalBusiness'], name: p.name, telephone: p.tel, email: p.email, url: new URL(u('/'), Astro.site).href, image: og, logo: new URL(u('/logo-square.png'), Astro.site).href, description: 'Trauma therapy for adults and psychological evaluations for children, adolescents and adults in Chicago, with telehealth in Illinois and participating PSYPACT states.', address: { '@type': 'PostalAddress', streetAddress: `${p.street}, ${p.suite}`, addressLocality: 'Chicago', addressRegion: 'IL', postalCode: '60654', addressCountry: 'US' }, openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '10:00', closes: '20:00' }, founder: { '@type': 'Person', name: 'LaTashia Raymond, Psy.D.', jobTitle: 'Licensed Clinical Psychologist' } };
+const ld = { '@context': 'https://schema.org', '@type': 'MedicalBusiness', '@id': new URL(u('/#practice'), Astro.site).href, priceRange: '$200-$3,500', areaServed: { '@type': 'State', name: 'Illinois' }, name: p.name, telephone: p.tel, email: p.email, url: new URL(u('/'), Astro.site).href, image: og, logo: new URL(u('/logo-square.png'), Astro.site).href, description: 'Trauma therapy for adults and psychological evaluations for children, adolescents and adults in Chicago, with telehealth in Illinois and participating PSYPACT states.', address: { '@type': 'PostalAddress', streetAddress: `${p.street}, ${p.suite}`, addressLocality: 'Chicago', addressRegion: 'IL', postalCode: p.zip, addressCountry: 'US' }, openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '10:00', closes: '20:00' }, founder: { '@type': 'Person', name: 'LaTashia Raymond, Psy.D.', jobTitle: 'Licensed Clinical Psychologist' } };
 ---
 <!doctype html>
 <html lang="en">
@@ -58,7 +58,7 @@ const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'Loc
       <div class="cols">
         <div><Image class="logo" src={logo} alt="ELS, the Effective Lifestyle Solutions logo" width={300} /><h2>{p.name}</h2><p>{p.clinician}, Psy.D.<br />Licensed clinical psychologist</p></div>
         <div><h2>Visit or call</h2><p>{p.street}, {p.suite}<br />{p.cityline}<br /><a href={`tel:${p.tel}`}>{p.phone}</a><br /><a href={`mailto:${p.email}`}>{p.email}</a></p><p>{p.hours}</p></div>
-        <div><h2>Pages</h2><ul>{nav.map(([h, l]) => <li><a href={u(h)}>{l}</a></li>)}</ul></div>
+        <div><h2>Pages</h2><ul>{nav.map(([h, l]) => <li><a href={u(h)}>{l}</a></li>)}<li><a href={u('/services/#workshops')}>Workshops and seminars</a></li></ul></div>
         <div><h2>Clients</h2><ul><li><a href={sp.portal}>Client portal</a></li><li><Book kind="message" class="">Send a secure message</Book></li><li><a href={sp.privacy}>Notice of privacy practices</a></li><li><a href="https://www.cms.gov/nosurprises">Your right to a cost estimate</a></li></ul></div>
       </div>
       <p class="legal"><a href={u('/privacy/')}>Privacy Policy</a><a href={u('/terms/')}>Terms &amp; Conditions</a><a href={u('/accessibility/')}>Accessibility Statement</a><a href={u('/contact/')}>Contact</a></p>

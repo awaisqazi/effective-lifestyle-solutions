@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Crisis from '../components/Crisis.astro';
 import { practice as p } from '../data/practice'; import { u, money } from '../lib/url';
 ---
-<Base exit title="Trauma and PTSD therapy for adults in Chicago" description="Trauma-informed therapy in Chicago and by video for adults: PTSD, complex and childhood trauma, racial trauma, military sexual trauma, anxiety, depression and sleep.">
-  <PageHead title="Therapy for trauma, at a pace that feels safe to you" from="Licensed Clinical Psychologist">
-    <p class="lede">For adults ages 18 and older living with the effects of something that happened, whether it was last month or many years ago.</p>
+<Base exit title="Trauma and PTSD Therapist in Chicago for Adults" description="Therapy for adults living with PTSD, childhood trauma, racial trauma, sexual assault or community violence. Meet in Chicago or by secure video.">
+  <PageHead title="Therapy for trauma, at a pace that feels safe to you" from="Licensed Clinical Psychologist in Chicago">
+    <p class="lede">For adults ages 18 and older living with the effects of something that happened, whether it was last month or many years ago. We can meet at my office in Chicago or by secure video.</p>
     <div class="actions"><Book /></div>
   </PageHead>
   <section class="band"><div class="wrap split top">
@@ -14,12 +14,12 @@ import { practice as p } from '../data/practice'; import { u, money } from '../l
   <section class="band white"><div class="wrap">
     <h2>What we can work on together</h2>
     <div class="rows">
-      <div><h3>PTSD and complex trauma</h3><p>From one event or from years of them, including things that happened in childhood.</p></div>
+      <div><h3>PTSD, complex trauma and childhood trauma</h3><p>From one event or from years of them. Not sure whether it's PTSD? <a href={u('/testing/#ptsd')}>See PTSD evaluations</a></p></div>
       <div><h3>Sexual assault and military sexual trauma</h3><p>You decide what you share and when, and I won't push you for details. Some treatments involve describing the memory and some don't, so I'll explain the difference before you choose.</p></div>
-      <div><h3>Racial trauma and identity-based harm</h3><p>Harm from racism and discrimination is real, and you will not have to prove it here. Your culture and identity are part of our work whenever you want them to be.</p></div>
-      <div><h3>Community violence</h3><p>Living with what you saw, what you lost, or never quite feeling safe where you live.</p></div>
+      <div id="racial-trauma"><h3>Racial trauma and identity-based harm</h3><p>Harm from racism and discrimination is real, and you will not have to prove it here. Your culture and identity are part of our work whenever you want them to be.</p></div>
+      <div id="community-violence"><h3>Community violence</h3><p>Living with what you saw, what you lost, or never quite feeling safe where you live.</p></div>
       <div><h3>Military and first responder stress</h3><p>Combat, loss, moral injury, critical incidents and coming home. <a href={u('/veterans/')}>More for veterans and first responders</a></p></div>
-      <div><h3>Anxiety, depression, burnout and sleep</h3><p>On their own, or tangled up with trauma. Poor sleep and nightmares deserve attention too.</p></div>
+      <div><h3>Anxiety, depression, burnout and insomnia</h3><p>On their own, or tangled up with trauma. Poor sleep and nightmares deserve attention too.</p></div>
       <div><h3>Life changes</h3><p>Leaving the service, divorce, a new role, a loss. Times when what used to help has stopped helping.</p></div>
     </div>
   </div></section>

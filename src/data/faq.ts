@@ -53,7 +53,7 @@ export const faq: { id: string; title: string; qs: [string, string][] }[] = [
   ] },
   { id: 'telehealth', title: 'Telehealth & PSYPACT', qs: [
     ['What is PSYPACT?', 'PSYPACT (Psychology Interjurisdictional Compact) allows authorized psychologists to provide telepsychology services to eligible clients located in participating jurisdictions, subject to applicable requirements.'],
-    ['Can I receive therapy if I live outside Illinois?', 'Telehealth services may be available if you are physically located in a participating PSYPACT jurisdiction at the time of your appointment. Eligibility depends on applicable requirements and individual circumstances.'],
+    ['Can I receive therapy if I live outside Illinois?', 'Telehealth services may be available if you are physically located in a participating PSYPACT jurisdiction at the time of your appointment. Eligibility depends on applicable requirements and individual circumstances.</p><p><a href="' + u('/contact/#psypact') + '">Telehealth across state lines</a>'],
     ['Can I continue therapy when traveling outside Illinois?', 'Possibly. If you are traveling to a participating PSYPACT jurisdiction, you may be able to continue therapy through telehealth. Please discuss your travel plans with Dr. Raymond beforehand.'],
   ] },
 ];

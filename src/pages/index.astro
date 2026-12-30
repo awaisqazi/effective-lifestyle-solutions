@@ -13,25 +13,32 @@ import { u, concept } from '../lib/url';
 const reduced = "If the cost is a worry, please ask me about a reduced fee.";
 const paths = [
   { k: 'Something happened, and it still affects me', h: 'Trauma therapy', t: "I'm glad you're here. You don't have to tell me the whole story. We can start with whatever is hardest right now, like sleep or feeling on edge, and go from there.", len: '50-minute sessions, often weekly', cost: '$200 a session', to: '/therapy/', l: 'How therapy works' },
-  { k: 'I am hurting from racism or discrimination', h: 'Therapy that takes it seriously', t: "You won't have to convince me that it happened, or explain why it hurts. Your culture, your identity and what you've lived through are all welcome here.", len: '50-minute sessions, often weekly', cost: '$200 a session', to: '/therapy/', l: 'How therapy works' },
+  { k: 'I am hurting from racism or discrimination', h: 'Therapy that takes it seriously', t: "You won't have to convince me that it happened, or explain why it hurts. Your culture, your identity and what you've lived through are all welcome here.", len: '50-minute sessions, often weekly', cost: '$200 a session', to: '/therapy/#racial-trauma', l: 'Therapy for racial trauma' },
   { k: 'I served, or I am a first responder', h: 'Care from someone who served', t: "I'm an Army Veteran, so some of this won't need explaining. I also welcome police, fire, EMS, dispatch and corrections.", len: 'Therapy, an evaluation, or both', cost: 'VA may cover care it approves', to: '/veterans/', l: 'Care for veterans and first responders' },
-  { k: 'I think I might have ADHD', h: 'An ADHD evaluation', t: "Trouble with focus can come from ADHD, trauma, anxiety or poor sleep, and sometimes more than one. We'll look at the whole picture together, so the help you get fits you.", len: '6 to 10 hours, split over visits', cost: '$1,500 to $2,500', to: '/testing/#adhd', l: 'How testing works' },
-  { k: 'I wonder about autism or a learning difference', h: 'An in-depth evaluation', t: "Many adults come to this question after years of working hard to fit in or keep up. We'll look at how you think, learn and get through daily life, and I'll put what I find in writing.", len: '12 to 16 hours or more, split over visits', cost: '$2,800 to $3,500', to: '/testing/#autism', l: 'How testing works' },
-  { k: 'I am asking for my child', h: 'Testing for your child', t: "You know your child best, so I'll start by listening to you. We'll talk about your child's age, what you're seeing, and which evaluation would help. My therapy practice is for adults.", len: 'Depends on the evaluation', cost: 'From $1,500', to: '/testing/#child', l: 'How testing works' },
+  { k: 'I think I might have ADHD', h: 'An ADHD evaluation', t: "Trouble with focus can come from ADHD, trauma, anxiety or poor sleep, and sometimes more than one. We'll look at the whole picture together, so the help you get fits you.", len: '6 to 10 hours, split over visits', cost: '$1,500 to $2,500', to: '/testing/#adhd', l: 'About ADHD evaluations' },
+  { k: 'I wonder about autism or a learning difference', h: 'An in-depth evaluation', t: "Many adults come to this question after years of working hard to fit in or keep up. We'll look at how you think, learn and get through daily life, and I'll put what I find in writing.", len: '12 to 16 hours or more, split over visits', cost: '$2,800 to $3,500', to: '/testing/#autism', l: 'About these evaluations' },
+  { k: 'I am asking for my child', h: 'Testing for your child', t: "You know your child best, so I'll start by listening to you. We'll talk about your child's age, what you're seeing, and which evaluation would help. My therapy practice is for adults.", len: 'Depends on the evaluation', cost: 'From $1,500', to: '/testing/#child', l: 'Testing for children and teens' },
 ];
 const featured = [
   ['Individual Therapy', 'Trauma-informed therapy for PTSD, complex trauma, anxiety, depression, stress, sleep problems and life transitions.', '/therapy/', 'Adults 18 and older'],
   ['Psychological Evaluations', 'Comprehensive testing used to better understand mental health concerns, strengths, challenges, diagnoses, and treatment recommendations.', '/testing/', 'Children, adolescents, and adults'],
   ['ADHD Evaluations', 'For concerns about attention, concentration, organization, impulsivity, or executive functioning.', '/testing/#adhd', 'Children, adolescents, and adults'],
   ['Autism Evaluations', 'An evaluation of characteristics associated with autism spectrum disorder, with diagnostic clarification when appropriate.', '/testing/#autism', 'Children, adolescents, and adults'],
-  ['Educational Testing', 'Testing of learning, academic achievement, and cognitive functioning to answer questions about school and learning differences.', '/testing/#autism', 'Children, adolescents, and adults'],
+  ['Educational Testing', 'Testing of learning, academic achievement, and cognitive functioning to answer questions about school and learning differences.', '/testing/#learning', 'Children, adolescents, and adults'],
 ];
-// The services sit along a trail that bends toward each one. x is 25 or 75 at the middle of every 100-tall row.
-const bend = (i: number) => (i % 2 ? 75 : 25);
-const way = featured.reduce((d, _, i) => `${d} C${i ? `${bend(i - 1)} ${i * 100}` : '50 25'} ${bend(i)} ${i * 100 + (i ? 0 : 25)} ${bend(i)} ${i * 100 + 50}`, 'M50 0') + ` C${bend(featured.length - 1)} ${featured.length * 100 - 25} 50 ${featured.length * 100 - 25} 50 ${featured.length * 100}`;
+// One sprig, five leaves: the services are separate choices, so every leaf opens at once and none leads to the next.
+// Each entry is one branch: leaf angle, then the four points of its curve, from the shared root to the leaf.
+const branches = [[-40, 500, 196, 440, 150, 230, 190, 118, 104], [-20, 500, 196, 478, 140, 350, 160, 304, 82], [5, 500, 196, 490, 160, 506, 120, 500, 78], [22, 500, 196, 516, 130, 640, 164, 698, 82], [38, 500, 196, 566, 156, 760, 186, 884, 104]];
+const sprig = branches.map(([turn, ...c]) => {
+  const at = (t: number, i: number) => (1 - t) ** 3 * c[i] + 3 * (1 - t) ** 2 * t * c[i + 2] + 3 * (1 - t) * t * t * c[i + 4] + t ** 3 * c[i + 6];
+  const buds = [0.42, 0.62, 0.82].map((t, i) => { const [x, y] = [at(t, 0), at(t, 1)]; return `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(at(t + 0.02, 1) - y, at(t + 0.02, 0) - x) * 57.3 + 90 + (i % 2 ? 48 : -48)).toFixed(0)}) scale(.36)`; });
+  return { d: `M${c[0]} ${c[1]} C${c.slice(2).join(' ')}`, tip: `translate(${c[6]} ${c[7]}) rotate(${turn})`, buds };
+});
+const leaf = 'M0 6 C-27 -10 -25 -46 0 -76 C25 -46 27 -10 0 6';
+const data = { '@context': 'https://schema.org', '@type': 'WebSite', name: p.short, url: new URL(u('/'), Astro.site).href };
 const why = ['Personalized care from one experienced psychologist', 'Evidence-based treatment and assessment', 'Trauma-informed approach', 'Comprehensive evaluation services', 'Detailed reports with practical recommendations', 'Veteran-informed perspective', 'Culturally responsive care', 'Consistent care from one psychologist throughout the process'];
 ---
-<Base title="Psychological testing and trauma therapy in Chicago" description="Trauma-informed therapy for adults and psychological, ADHD, autism and educational evaluations for children, adolescents and adults with Dr. LaTashia Raymond in Chicago.">
+<Base data={data} title="Trauma Therapy and Psychological Testing in Chicago" description="Trauma-informed therapy for adults, and ADHD, autism and psychological evaluations for children, adolescents and adults, with one Chicago psychologist.">
   <section class="hero">
     <div class="txt">
       <div class="who chip"><Image src={face} alt="Dr. LaTashia Raymond, smiling" width={240} loading="eager" /><p><b>{p.clinician}</b>Licensed Clinical Psychologist and Army Veteran</p></div>
@@ -46,7 +53,7 @@ const why = ['Personalized care from one experienced psychologist', 'Evidence-ba
       {concept && <span class="stand"><Confirm id="trail">Sample trail photo, for your approval</Confirm></span>}
     </div>
   </section>
-  <div class="facts"><ul class="wrap"><li>In person in Chicago, or by secure video</li><li>Evening appointments</li><li>Aetna and Optum VA Community Care</li><li>PSYPACT authorized</li></ul></div>
+  <div class="facts"><ul class="wrap"><li>In person in Chicago, or by secure video</li><li>Evening appointments</li><li>Aetna and Optum VA Community Care</li><li><a href={u('/contact/#psypact')}>PSYPACT authorized</a></li></ul></div>
 
   <section class="band white"><div class="wrap split w top">
     <h2>Thoughtful Assessment. Clear Answers. Personalized Care.</h2>
@@ -60,10 +67,10 @@ const why = ['Personalized care from one experienced psychologist', 'Evidence-ba
 
   <section class="band"><div class="wrap">
     <h2 class="mid">Services</h2>
-    <ol class="trail" style={`--n:${featured.length}`}>
-      <svg class="way" viewBox={`0 0 100 ${featured.length * 100}`} preserveAspectRatio="none" aria-hidden="true"><path d={way} /><path class="gold" d={way} /></svg>
-      {featured.map(([h, t, to, who]) => <li><i class="leaf" aria-hidden="true"></i><div><h3><a href={u(to)}>{h}</a></h3><p class="for">{who}</p><p>{t}</p></div></li>)}
-    </ol>
+    <div class="sprig">
+      <ul>{featured.map(([h, t, to, who]) => <li><svg class="one" viewBox="-30 -80 60 90" aria-hidden="true"><path class="lf" d={leaf} /><path class="rib" d="M0 4 V-52" /></svg><div><h3><a href={u(to)}>{h}</a></h3><p class="for">{who}</p><p>{t}</p></div></li>)}</ul>
+      <svg class="all" viewBox="0 0 1000 204" aria-hidden="true">{sprig.map((b) => <g><path class="stem" pathLength="1" d={b.d} />{b.buds.map((t) => <g transform={t}><path class="lf bud" d={leaf} /></g>)}<g transform={b.tip}><path class="lf" d={leaf} /><path class="rib" d="M0 4 V-52" /></g></g>)}</svg>
+    </div>
     <p class="mid"><a href={u('/services/')}>See every service</a></p>
   </div></section>
 

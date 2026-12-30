@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro'; import { confirm } from '../data/confirm'; import { u } from '../lib/url';
 import { steps, other, form } from '../data/walkthrough';
+// Concept only. The real-domain build has no review page at all.
+export const getStaticPaths = () => (import.meta.env.PUBLIC_CONCEPT === 'true' ? [{ params: { walk: 'review' } }] : []);
 const all = [...steps, { ...other, ask: 'Is there anything we missed?' } as (typeof steps)[number]];
 const placed = steps.flatMap((s) => s.items ?? []);
 const missing = Object.keys(confirm).filter((k) => !placed.includes(k as keyof typeof confirm));

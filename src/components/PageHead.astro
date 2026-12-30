@@ -3,13 +3,14 @@ import { Image } from 'astro:assets';
 import dr from '../assets/dr-raymond.jpg';
 import logo from '../assets/logo.png';
 import { practice as p } from '../data/practice';
+import { u } from '../lib/url';
 // from: a small photo of Dr. Raymond with a line, so a page never loses the person behind it.
 interface Props { title: string; from?: string }
 const { title, from } = Astro.props;
 ---
 <section class="hero sub plain">
   <div class="txt"><h1>{title}</h1><slot />
-    {from && <div class="who from"><Image src={dr} alt="" width={168} loading="eager" /><p><b>{p.clinician}</b>{from}</p></div>}
+    {from && <div class="who from"><Image src={dr} alt="" width={168} loading="eager" /><p><b><a href={u('/about/')}>{p.clinician}</a></b>{from}</p></div>}
   </div>
   <Image class="seal" src={logo} alt="" width={500} loading="eager" />
 </section>

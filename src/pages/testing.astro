@@ -2,16 +2,17 @@
 import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro';
 import { evaluations as ev } from '../data/practice'; import { u, money, range } from '../lib/url';
 ---
-<Base title="ADHD, autism and psychological testing in Chicago" description="ADHD, autism, learning disability, personality and PTSD evaluations in Chicago for children, adolescents and adults. See what is included, how long it takes and what it costs.">
-  <PageHead title="Psychological testing built around your question" from="Licensed Clinical Psychologist">
+<Base title="ADHD, Autism and Learning Disability Testing in Chicago" description="Evaluations for children, adolescents and adults in Chicago, including ADHD, autism, learning disability and PTSD. See the steps, hours and cost.">
+  <PageHead title="Psychological testing built around your question" from="Licensed Clinical Psychologist in Chicago">
     <p class="lede">Maybe you've wondered about this for years. We'll start with what you want to understand, and I'll be with you at each step.</p>
     <div class="actions"><Book /><a href={u('/fees/')}>Estimate the cost</a></div>
   </PageHead>
   <section class="band"><div class="wrap">
     <h2>Which evaluation fits?</h2>
     <p><Confirm id="ages">Evaluations are available for children, adolescents, and adults.</Confirm> You don't need to know which one is right. We'll work that out together in a free consultation.</p>
+    <p>I offer ADHD, autism and PTSD evaluations, educational and learning disability testing, academic achievement and cognitive (IQ) testing, personality assessments, and diagnostic clarification.</p>
     <div class="rows price">
-      {ev.map((e) => <div id={e.id}><div><h3>{e.name}</h3><p><i>{e.asks}</i></p></div><ul style="padding-left:1.1em">{e.includes.map((i) => <li>{i}</li>)}</ul><p><span class="amt">{range(e.price, money)}</span><br />{range(e.hours)}{e.plus && ' or more'} hours</p></div>)}
+      {ev.map((e) => <div id={e.id}><div id={e.id === 'autism' ? 'learning' : undefined}><h3>{e.name}</h3><p><i>{e.asks}</i></p></div><ul style="padding-left:1.1em">{e.includes.map((i) => <li>{i}</li>)}</ul><p><span class="amt">{range(e.price, money)}</span><br />{range(e.hours)}{e.plus && ' or more'} hours</p></div>)}
     </div>
     <p style="margin-top:26px"><Confirm id="autism">Autism evaluations are shaped to each person's history and needs.</Confirm> <Confirm id="reduced">If the cost is more than you can manage, please ask me about a reduced fee.</Confirm></p>
   </div></section>

@@ -201,25 +201,33 @@ dl > * { overflow-wrap: anywhere; } @media (max-width: 30em) { .spec { grid-temp
 .policy h2 { font-size: 1.6rem; margin-top: 1.5em; } .policy { max-width: 760px; }
 .foot .logo { width: 150px; margin-bottom: 18px; } .foot .legal { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 22px; }
 
-/* Home: services as stops on a trail. Gold fills the path and each leaf as the page scrolls; without support, or with reduced motion, it is simply all gold. */
+/* Home: services as five leaves on one sprig, like the one in the logo. They are separate choices, so they all open together and
+   none leads to the next. Pointing at a service turns its own leaf gold. Without scroll timelines, or with reduced motion, it is simply drawn. */
 .mid { text-align: center; margin-inline: auto; }
-.trail { --col: 52px; position: relative; list-style: none; padding: 0; margin: 20px 0 34px; display: grid; grid-auto-rows: 1fr; view-timeline: --trail block; }
-.way { position: absolute; left: 0; top: 0; width: var(--col); height: 100%; overflow: visible; } .way path { fill: none; stroke: #e2dcc4; stroke-width: 15px; stroke-linecap: round; vector-effect: non-scaling-stroke; } .way .gold { stroke: var(--gold); stroke-width: 3px; }
-.trail li { position: relative; display: grid; grid-template-columns: var(--col) 1fr; gap: 22px; align-items: center; padding: 18px 0; }
-.trail li > div { grid-column: 2; } .trail h3 { font-size: clamp(1.7rem, 1.4rem + 1vw, 2.2rem); margin-bottom: 2px; } .trail h3 a { color: var(--forest); text-decoration-color: transparent; transition: text-decoration-color .2s; } .trail h3 a::after { content: ''; position: absolute; inset: 0; } .trail li:hover h3 a { text-decoration-color: var(--gold-d); }
-.trail p { margin: 0; } .trail .for { color: var(--walnut); font-weight: 600; margin-bottom: 6px; }
-.leaf { position: absolute; left: calc(var(--col) * .25); top: 50%; width: 26px; height: 26px; margin: -13px; background: var(--gold); border: 3px solid var(--cream); outline: 2px solid var(--walnut); border-radius: 0 70% 0 70%; transition: scale .3s; } .trail li:nth-of-type(even) .leaf { left: calc(var(--col) * .75); border-radius: 70% 0 70% 0; } .trail li:hover .leaf { scale: 1.25; }
-@media (min-width: 47.5em) {
-  .trail { --col: 210px; margin-block: 8px 40px; } .way { left: 50%; translate: -50% 0; } .way path:first-child { stroke-width: 26px; }
-  .trail li { grid-template-columns: 1fr var(--col) 1fr; gap: 18px; min-height: 178px; padding: 12px 0; }
-  .trail li > div { grid-column: 1; justify-self: end; max-width: 400px; } .trail li:nth-of-type(even) > div { grid-column: 3; justify-self: start; }
-  .leaf { left: calc(50% - var(--col) * .25); width: 34px; height: 34px; margin: -17px; } .trail li:nth-of-type(even) .leaf { left: calc(50% + var(--col) * .25); }
+.sprig { margin: 26px 0 30px; view-timeline: --sprig block; }
+.sprig ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 30px 44px; }
+.sprig li { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 18px; align-items: start; margin: 0; }
+.sprig h3 { font-size: clamp(1.55rem, 1.4rem + .6vw, 1.8rem); line-height: 1.15; margin-bottom: 4px; } .sprig h3 a { color: var(--forest); text-decoration-color: transparent; transition: text-decoration-color .2s; } .sprig h3 a::after { content: ''; position: absolute; inset: 0; } .sprig li:hover h3 a { text-decoration-color: var(--gold-d); }
+.sprig p { margin: 0; } .sprig .for { color: var(--walnut); font-weight: 600; margin-bottom: 6px; }
+.sprig svg { display: block; width: 100%; overflow: visible; } .sprig .all { display: none; }
+.lf { fill: var(--pine); transition: fill .35s; } .rib { stroke: var(--cream); stroke-width: 1.6; opacity: .55; } .stem { fill: none; stroke: var(--gold-d); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+.bud { fill: #7f9a68; }
+.sprig li:hover .lf { fill: var(--gold); }
+@media (min-width: 47.5em) { .sprig ul { grid-template-columns: 1fr 1fr; } .sprig li:first-child { grid-column: 1 / -1; } }
+@media (min-width: 70em) {
+  .sprig ul { grid-template-columns: repeat(5, 1fr); gap: 0; } .sprig li, .sprig li:first-child { display: block; grid-column: auto; padding: 0 14px 22px; text-align: center; }
+  .sprig .one { display: none; } .sprig .all { display: block; } .sprig p { font-size: 1.02rem; line-height: 1.5; }
+  .sprig:has(li:nth-child(1):is(:hover, :focus-within)) .all > g:nth-child(1) .lf { fill: var(--gold); }
+  .sprig:has(li:nth-child(2):is(:hover, :focus-within)) .all > g:nth-child(2) .lf { fill: var(--gold); }
+  .sprig:has(li:nth-child(3):is(:hover, :focus-within)) .all > g:nth-child(3) .lf { fill: var(--gold); }
+  .sprig:has(li:nth-child(4):is(:hover, :focus-within)) .all > g:nth-child(4) .lf { fill: var(--gold); }
+  .sprig:has(li:nth-child(5):is(:hover, :focus-within)) .all > g:nth-child(5) .lf { fill: var(--gold); }
 }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
-  .way .gold { animation: walk linear both; animation-range: entry 45% exit 30%; } @keyframes walk { from { clip-path: inset(0 -20px 100% -20px); } to { clip-path: inset(0 -20px 0 -20px); } }
-  .leaf { animation: arrive-leaf linear both; animation-range: cover 34% cover 46%; } @keyframes arrive-leaf { from { background: var(--cream); } }
+  .stem { animation: grow linear both; animation-range: entry 35% cover 48%; } .lf, .rib { animation: unfurl linear both; animation-range: entry 60% cover 52%; } .one .lf, .one .rib { animation-range: entry 20% cover 30%; }
+  @keyframes grow { from { stroke-dashoffset: 1; } } @keyframes unfurl { from { transform: scale(.25); } }
   /* On their own, or the build folds them into the shorthand and browsers drop the whole rule. */
-  .trail .way .gold { animation-timeline: --trail; } .trail li .leaf { animation-timeline: view(); }
+  .sprig .stem, .sprig .all .lf, .sprig .all .rib { animation-timeline: --sprig; } .sprig .one .lf, .sprig .one .rib { animation-timeline: view(); }
 } }
 
 /* iPhone Duo, folded (page 382 x 580 on a 466-wide screen). Safari colors its side rail from the page

@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Book from '../components/Book.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro';
 import { areas } from '../data/practice'; import { u } from '../lib/url';
 const evals = [
-  ['Psychological Evaluation', 'Comprehensive testing used to better understand mental health concerns, strengths, challenges, diagnoses, and treatment recommendations.'],
-  ['ADHD Evaluation', 'Comprehensive assessment for children, adolescents, and adults experiencing concerns related to attention, concentration, organization, impulsivity, or executive functioning.'],
-  ['Autism Evaluation', 'Assessment designed to evaluate characteristics associated with autism spectrum disorder and provide diagnostic clarification when appropriate.'],
-  ['Educational Testing', 'Assessment of learning, academic achievement, and cognitive functioning to help answer questions related to educational performance and learning differences.'],
+  ['Psychological Evaluation', 'Comprehensive testing used to better understand mental health concerns, strengths, challenges, diagnoses, and treatment recommendations.', '/testing/#diagnostic', 'What an evaluation includes'],
+  ['ADHD Evaluation', 'Comprehensive assessment for children, adolescents, and adults experiencing concerns related to attention, concentration, organization, impulsivity, or executive functioning.', '/testing/#adhd', 'ADHD testing, hours and cost'],
+  ['Autism Evaluation', 'Assessment designed to evaluate characteristics associated with autism spectrum disorder and provide diagnostic clarification when appropriate.', '/testing/#autism', 'Autism evaluations, hours and cost'],
+  ['Educational Testing', 'Assessment of learning, academic achievement, and cognitive functioning to help answer questions related to educational performance and learning differences.', '/testing/#learning', 'Learning evaluations, hours and cost'],
 ];
 // Dr. Raymond's own topic list, from her Wix site.
 const talks = [
@@ -27,8 +27,8 @@ const more = [
   ['Memory and Cognitive Functioning', 'Tests learning, recall and thinking speed.'],
 ];
 ---
-<Base title="Therapy and psychological testing services in Chicago" description="Individual therapy for adults 18 and older, plus psychological, ADHD, autism, educational, PTSD and trauma evaluations for children, adolescents and adults in Chicago.">
-  <PageHead title="Therapy and psychological evaluations" from="Licensed Clinical Psychologist">
+<Base title="Services: Therapy, Evaluations and Workshops" description="See every service in one place: adult therapy, psychological evaluations for children and adults, consultation, and workshops for organizations.">
+  <PageHead title="Therapy and psychological evaluations" from="Licensed Clinical Psychologist in Chicago">
     <p class="lede">Individual therapy is for adults ages 18 and older. Psychological evaluations are for children, adolescents, and adults. You work directly with me for both.</p>
     <div class="actions"><Book /></div>
   </PageHead>
@@ -38,14 +38,14 @@ const more = [
   </div></section>
   <section class="band white"><div class="wrap">
     <h2>Psychological Assessment &amp; Evaluation</h2><p class="lede">For children, adolescents, and adults. Every evaluation ends with a written report and time to go over it together.</p>
-    <div class="cards">{evals.map(([h, t]) => <div><h3>{h}</h3><p>{t}</p></div>)}</div>
+    <div class="cards">{evals.map(([h, t, to, l]) => <div><h3>{h}</h3><p>{t}</p><p><a href={u(to)}>{l}</a></p></div>)}</div>
     <h3 class="big" style="margin-top:52px">Additional assessment services</h3>
     <div class="cards small3 three">{more.map(([h, t]) => <div><h3>{h.startsWith('Memory') ? <Confirm id="neuro">{h}</Confirm> : h}</h3><p>{t}</p></div>)}</div>
     <p style="margin-top:30px"><a href={u('/testing/')}>What happens in an evaluation</a></p>
   </div></section>
   <section class="band"><div class="wrap"><h2>Additional services</h2><div class="rows">
     <div><h3>Consultation Services</h3><p><Confirm id="seminars">If you have a question about trauma or psychological assessment, I can consult with you.</Confirm> <Book kind="message" class="">Send me a message</Book> about what you need.</p></div>
-    <div><h3>Service Members, Veterans and First Responders</h3><p>How VA Community Care works, what stays private, and common questions. <a href={u('/veterans/')}>Read more</a></p></div>
+    <div><h3>Service Members, Veterans and First Responders</h3><p>How VA Community Care works, what stays private, and common questions. <a href={u('/veterans/')}>Care for Veterans and first responders</a></p></div>
   </div></div></section>
   <section class="band sage" id="workshops"><div class="wrap">
     <h2>Mental Health and Resilience Seminars</h2>

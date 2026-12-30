@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /review/
 
 Sitemap: https://www.effectivelifestylesolutions.com/sitemap-index.xml

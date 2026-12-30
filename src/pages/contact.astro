@@ -3,8 +3,8 @@ import { Image } from 'astro:assets'; import desk from '../assets/office-desk.jp
 import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import Book from '../components/Book.astro'; import PageHead from '../components/PageHead.astro'; import Crisis from '../components/Crisis.astro';
 import { practice as p, simplePractice as sp, map } from '../data/practice';
 ---
-<Base exit title="Contact and booking" description="Book online, send a secure message, or call (630) 866-3836. Dr. LaTashia Raymond, 101 W. Grand Ave., Chicago. Evening hours Monday through Thursday and telehealth.">
-  <PageHead title="Let's Start the Conversation" from="Licensed Clinical Psychologist">
+<Base exit title="Contact, Chicago Office and Telehealth (PSYPACT)" description="Book a free consultation, send a secure message or call. Chicago office at 101 W Grand Ave, evening hours, and telehealth in participating PSYPACT states.">
+  <PageHead title="Let's Start the Conversation" from="Licensed Clinical Psychologist in Chicago">
     <p class="lede">Reaching out is often the hardest part. Whether you are looking for support through therapy, seeking answers through psychological testing, or simply have questions about services, I welcome your questions. My goal is to help you understand your options and determine whether Effective Lifestyle Solutions, PLLC is the right fit for your needs.</p>
     <div class="actions"><Book /><Confirm id="form"><Book kind="message" class="btn ghost" /></Confirm><p>Or call <a href={`tel:${p.tel}`}>{p.phone}</a></p></div>
   </PageHead>

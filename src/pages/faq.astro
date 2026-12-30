@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.ast
 import { faq } from '../data/faq'; import { u } from '../lib/url';
 const data = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.flatMap((c) => c.qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<\/p><p>/g, ' ').replace(/<[^>]+>/g, '') } }))) };
 ---
-<Base data={data} title="Frequently asked questions about therapy and testing" description="Answers about therapy, psychological, ADHD and autism evaluations, insurance, evening appointments, reports, telehealth and PSYPACT with Dr. Raymond in Chicago.">
+<Base data={data} title="Therapy and Psychological Testing Questions, Answered" description="Plain answers about starting therapy, what an evaluation involves, insurance, evening appointments, written reports, and telehealth outside Illinois.">
   <PageHead title="Frequently Asked Questions"><p class="lede">Choose a topic, or scroll through them all.</p><ul class="jump">{faq.map((c) => <li><a href={`#${c.id}`}>{c.title}</a></li>)}</ul></PageHead>
   {faq.map((c, i) => <section class:list={['band faqs', { white: i % 2 }]} id={c.id}><div class="wrap split w top"><h2>{c.title}</h2><div>{c.qs.map(([q, a]) => <Faq q={q}><Fragment set:html={`<p>${a}</p>`} /></Faq>)}</div></div></section>)}
   <Cta title="Still have questions?">Feel free to contact Effective Lifestyle Solutions, PLLC or schedule a free consultation.</Cta>

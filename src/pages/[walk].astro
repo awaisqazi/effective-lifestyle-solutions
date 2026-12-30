@@ -17,7 +17,7 @@ const choices = [['yes', 'Looks right'], ['change', 'Change it'], ['later', 'Com
         <h1>Let’s walk through it together</h1>
         <p class="lede">Take one topic at a time, look at what the site says, and note what to change. You can stop and come back whenever you like. Nothing here is final.</p>
         <div class="actions"><button class="btn" type="button" data-go="all">Start the full walkthrough</button><button class="btn line" type="button" data-go="key">Just the key questions</button></div>
-        <p class="small">The full version has {all.length} short topics. The key questions cover {steps.filter((s) => s.key).length + 1} and leaves the rest for later. Notes save in this browser as you go, then send to a private Google Form at the end. Please leave out anything about clients.</p>
+        <p class="small">The full version has {all.length} short topics. The key questions cover {steps.filter((s) => s.key).length + 1} and leave the rest for later. Notes save in this browser as you go, then send to a private Google Form at the end. Please leave out anything about clients.</p>
         <details><summary>See every detail in one list</summary><ul>{Object.values(confirm).map((i) => <li><b>{i.says}.</b> {i.why} <a href={u(i.page)}>{page(i.page)}</a></li>)}</ul></details>
       </div>
       <noscript><p>The walkthrough needs JavaScript. You can still read every detail in the list above.</p></noscript>
@@ -113,7 +113,9 @@ const choices = [['yes', 'Looks right'], ['change', 'Change it'], ['later', 'Com
   };
   const everything = () => steps.map((s, n) => (text(n) ? `${s.dataset.title}\n${text(n)}` : '')).filter(Boolean).join('\n\n');
 
-  let shown = '';
+  let shown = '', loading = false;
+  // A choice made while a page is still loading is applied once it arrives. If an earlier page lands late, ask for the right one again.
+  frame.addEventListener('load', () => { const [path, id] = shown.split('#'), w = frame.contentWindow!; if (path && w.location.pathname !== path) { frame.src = shown; return; } loading = false; if (id && w.location.hash !== `#${id}`) w.location.hash = id; });
   const show = (f?: HTMLElement) => {
     $$('fieldset.on').forEach((x) => x.classList.remove('on'));
     $('.cols').classList.toggle('with', !!f);
@@ -123,7 +125,7 @@ const choices = [['yes', 'Looks right'], ['change', 'Change it'], ['later', 'Com
     $('aside p').textContent = `On the site: ${f.dataset.says}`;
     if (src !== shown && matchMedia('(min-width: 62em)').matches) {
       const same = shown.split('#')[0] === f.dataset.page; shown = src;
-      if (same) frame.contentWindow!.location.hash = `cf-${f.dataset.id}`; else frame.src = src;
+      if (!same) { loading = true; frame.src = src; } else if (!loading) frame.contentWindow!.location.hash = `cf-${f.dataset.id}`;
     }
   };
 

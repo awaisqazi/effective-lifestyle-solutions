@@ -1,18 +1,22 @@
 ---
-import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import Estimate from '../components/Estimate.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro';
+import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro';
 import PageHead from '../components/PageHead.astro'; import { practice as p, reducedFee, evaluations as ev, cognitiveAddOn } from '../data/practice'; import { superbill, discount, insurance, payment } from '../data/faq'; import { money, range, u } from '../lib/url';
 ---
 <Base title="Therapy and ADHD Testing Costs, Insurance and VA Care" description="Therapy is $200 for 50 minutes. ADHD testing is $1,500 to $2,500. See all evaluation fees, Aetna and Optum VA Community Care, and reduced fees.">
   <PageHead title="Fees & Insurance"><p class="lede">You will know what a service costs before you decide. Evaluation costs depend on the referral questions, complexity, testing requirements, records review, and scope of assessment. A personalized estimate is provided following consultation.</p></PageHead>
   <section class="band"><div class="wrap"><h2>Fee schedule</h2>
-    <div class="cards">
-      <div><h3>Individual therapy</h3><p><Confirm id="half">50 minutes</Confirm></p><p class="amt">{money(p.session)}</p></div>
-      {ev.map((e) => <div><h3>{e.name}</h3><p class="amt">{range(e.price, money)}</p></div>)}
-      <div><h3>Add-on cognitive testing</h3><p class="amt">{range(cognitiveAddOn.price, money)}</p></div>
+    <p><Confirm id="details">Hours are for the whole evaluation, including the written report and feedback session.</Confirm></p>
+    <div class="cards fees">
+      <div><h3>Individual therapy</h3><p class="amt">{money(p.session)}</p><p><Confirm id="half">50 minutes</Confirm></p><p><a href={u('/therapy/')}>How therapy works</a></p></div>
+      {ev.map((e) => <div><h3>{e.name}</h3><p class="amt">{range(e.price, money)}</p><p>{range(e.hours)}{e.plus && ' or more'} hours</p>
+        <details><summary>What's included<span class="vh"> in: {e.name}</span></summary><ul class="ticks">{e.includes.map((x) => <li>{x}</li>)}</ul></details></div>)}
+      <div><h3>Add-on cognitive testing</h3><p class="amt">{range(cognitiveAddOn.price, money)}</p><p>{range(cognitiveAddOn.hours)} more hours</p>
+        <details><summary>What's included<span class="vh"> in: Add-on cognitive testing</span></summary><p>Testing of reasoning, memory, attention or executive skills. The cost is added to the evaluation you choose.</p></details></div>
     </div>
+    <div class="after"><p><Confirm id="intake">Your first evaluation visit is a one-hour intake, listed at {money(p.intake)}. I'll tell you how it fits into your total before you book.</Confirm></p>
+    <p>If this is more than you can manage, please ask me about a <a href="#reduced">reduced fee</a>.</p></div>
   </div></section>
-  <section class="band sage"><div class="wrap"><h2>Estimate an evaluation</h2><p>Choose one to see the hours and what is included.</p><Estimate /></div></section>
-  <section class="band white"><div class="wrap split top">
+  <section class="band sage"><div class="wrap split top">
     <div><h2>Military and first responder discount</h2><p>{discount}</p></div>
     <div id="reduced"><h2>Limited reduced-fee openings</h2><p>A limited number of reduced-fee openings may be available for therapy and psychological evaluations based on current practice capacity.</p><p><b>Reduced fee range:</b> <Confirm id="reduced">{range(reducedFee, money)}</Confirm></p><p>To ask, you can simply say, "I need a reduced fee."</p></div>
   </div></section>

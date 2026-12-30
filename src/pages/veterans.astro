@@ -4,7 +4,7 @@ import { u } from '../lib/url'; import { discount } from '../data/faq';
 ---
 <Base crisis title="Veteran and First Responder Trauma Care in Chicago" description="Trauma therapy and PTSD evaluations with a psychologist who is an Army Veteran. See how VA Community Care works and what stays private.">
   <PageHead portrait title="For Veterans, Service Members and First Responders" from="Licensed Clinical Psychologist in Chicago and Army Veteran">
-    <p class="lede">I'm a psychologist and an Army Veteran with more than 26 years of service. I understand many of the challenges of military life, and I want to hear what it was like for you.</p>
+    <p class="lede"><Confirm id="vetwords">I'm a psychologist and an Army Veteran with more than 26 years of service. I understand many of the challenges of military life, and I want to hear what it was like for you.</Confirm></p>
     <div class="actions"><Book /></div>
   </PageHead>
   <section class="band"><div class="wrap split w top"><h2>What people often ask first</h2><div>
@@ -34,5 +34,5 @@ import { u } from '../lib/url'; import { discount } from '../data/faq';
   <section class="band" style="padding-top:0"><div class="wrap"><h2>For units, departments and workplaces</h2><p>I offer <a href={u("/services/#workshops")}>seminars on mental health and resilience</a>. Send me a message about your group and what you hope people take away.</p><Book kind="message" class="btn line">Ask about a seminar</Book></div></section>
   <section class="band" style="padding-top:0"><div class="wrap"><h2>A small thank you</h2><p>{discount}</p></div></section>
   <Crisis title="If you need to talk to someone tonight" />
-  <Cta title="I welcome your questions.">My goal is to help you understand your options and determine whether Effective Lifestyle Solutions, PLLC is the right fit for your needs.</Cta>
+  <Cta title="I welcome your questions."><Confirm id="vetwords">My goal is to help you understand your options and determine whether Effective Lifestyle Solutions, PLLC is the right fit for your needs.</Confirm></Cta>
 </Base>

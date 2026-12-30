@@ -66,7 +66,7 @@ const why = ['Personalized care from one experienced psychologist', 'Evidence-ba
   </div></section>
 
   <section class="band"><div class="wrap">
-    <h2 class="mid">Services</h2>
+    <h2 class="mid"><Confirm id="services">Services</Confirm></h2>
     <div class="sprig">
       <ul>{featured.map(([h, t, to, who]) => <li><svg class="one" viewBox="-30 -80 60 90" aria-hidden="true"><path class="lf" d={leaf} /><path class="rib" d="M0 4 V-52" /></svg><div><h3><a href={u(to)}>{h}</a></h3><p class="for">{who}</p><p>{t}</p></div></li>)}</ul>
       <svg class="all" viewBox="0 0 1000 204" aria-hidden="true">{sprig.map((b) => <g><path class="stem" pathLength="1" d={b.d} />{b.buds.map((t) => <g transform={t}><path class="lf bud" d={leaf} /></g>)}<g transform={b.tip}><path class="lf" d={leaf} /><path class="rib" d="M0 4 V-52" /></g></g>)}</svg>

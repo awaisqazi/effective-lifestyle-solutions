@@ -5,13 +5,13 @@ import { evaluations as ev } from '../data/practice'; import { u, money, range }
 ---
 <Base title="ADHD, Autism and Learning Disability Testing in Chicago" description="Evaluations for children, adolescents and adults in Chicago, including ADHD, autism, learning disability and PTSD. See the steps, hours and cost.">
   <PageHead title="Psychological testing built around your question" pic={desk} at="72% 70%" alt="Dr. Raymond's desk, with an open book, a record player, a lamp and a small bonsai" from="Licensed Clinical Psychologist in Chicago">
-    <p class="lede">Maybe you've wondered about this for years, or you're worried about how your child is doing at school. We'll start with what you want to understand, and I'll be with you at each step.</p>
-    <div class="actions"><Book /><a href="#child">I'm asking for my child</a><a href={u('/fees/')}>Estimate the cost</a></div>
+    <p class="lede"><Confirm id="opening">Maybe you've wondered about this for years, or you're worried about how your child is doing at school. We'll start with what you want to understand, and I'll be with you at each step.</Confirm></p>
+    <div class="actions"><Book /><a href="#child">I'm asking for my child</a><a href={u('/fees/')}>See what it costs</a></div>
   </PageHead>
   <section class="band"><div class="wrap">
     <h2>Which evaluation fits?</h2>
     <p><Confirm id="ages">Evaluations are available for children, adolescents, and adults.</Confirm> You don't need to know which one is right. We'll work that out together in a free consultation.</p>
-    <p>I offer ADHD, autism and PTSD evaluations, educational and learning disability testing, academic achievement and cognitive (IQ) testing, personality assessments, and diagnostic clarification.</p>
+    <p><Confirm id="offered">I offer ADHD, autism and PTSD evaluations, educational and learning disability testing, academic achievement and cognitive (IQ) testing, personality assessments, and diagnostic clarification.</Confirm></p>
     <div class="rows price">
       {ev.map((e) => <div id={e.id}><div id={e.id === 'autism' ? 'learning' : undefined}><h3>{e.name}</h3><p><i>{e.asks}</i></p></div><ul style="padding-left:1.1em">{e.includes.map((i) => <li>{i}</li>)}</ul><p><span class="amt">{range(e.price, money)}</span><br />{range(e.hours)}{e.plus && ' or more'} hours</p></div>)}
     </div>

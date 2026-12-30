@@ -8,11 +8,11 @@ export const steps: Step[] = [
   { title: 'How you describe yourself', entry: '1772390829', ask: 'Most of this page is your own wording. Three details to check:', items: ['story', 'education', 'license'] },
   { title: 'First contact and the free consultation', entry: '679049330', ask: 'What happens when someone reaches out?', items: ['consult', 'form', 'reply', 'safe'], key: ['consult', 'form'] },
   { title: 'Fees and insurance', entry: '402284521', ask: 'Your fees and insurance wording are in place. These are still open:', items: ['reduced', 'intake', 'half', 'cancel'], key: ['reduced', 'intake', 'half'] },
-  { title: 'Testing', entry: '1025422597', ask: 'Is this how your evaluations work?', items: ['ages', 'autism', 'report'], key: ['ages', 'report'] },
-  { title: 'Veterans', entry: '490173737', ask: 'Is this right for the veterans and groups you work with?', items: ['claims', 'seminars'], key: ['claims'] },
+  { title: 'Testing', entry: '1025422597', ask: 'Is this how your evaluations work?', items: ['ages', 'autism', 'report', 'neuro'], key: ['ages', 'report'] },
+  { title: 'Veterans', entry: '490173737', ask: 'Is this right for the veterans and groups you work with?', items: ['claims', 'seminars', 'workshops'], key: ['claims'] },
   { title: 'Therapy and the quiet minute', entry: '830818723', ask: 'Does this match how you work with people?', items: ['pace', 'calm'] },
-  { title: 'The office', entry: '2124785294', ask: 'What should someone know before they arrive?', items: ['zip', 'telehealth', 'transit'], key: ['telehealth'] },
+  { title: 'The office', entry: '2124785294', ask: 'What should someone know before they arrive?', items: ['office', 'zip', 'telehealth', 'transit'], key: ['office', 'telehealth'] },
   { title: 'Privacy and the law', entry: '755930403', ask: 'These need your eye, and then your attorney’s or malpractice carrier’s.', items: ['privacy', 'state', 'records', 'policies'] },
-  { title: 'Photos and practical details', entry: '22718837', ask: 'What do we need to finish the real site?', prompts: ['Yes please to office photos. Two or three is plenty: the entrance, the waiting area and the room where you meet.', 'Can you send your headshot at full size, and the official PSYPACT image?', 'Which SimplePractice plan are you on? Booking on a separate website may need the Plus plan.', 'When would you like it live?'] },
+  { title: 'Photos and practical details', entry: '22718837', ask: 'What do we need to finish the real site?', prompts: ['Can you take a photo of the building entrance? The two street photos you sent look like someone else’s, so we would need permission to use them.', 'Is the headshot on your Wix site the one you would like here?', 'Can you send the official PSYPACT image?', 'Which SimplePractice plan are you on? Booking on a separate website may need the Plus plan.', 'When would you like it live?'] },
 ];
 export const other = { title: 'Anything else', entry: '263120794' };

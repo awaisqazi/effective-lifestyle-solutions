@@ -40,7 +40,7 @@ export const nav = [
 export const underServices = ['/services/', '/therapy/', '/testing/', '/veterans/'];
 export const map = 'https://psypact.gov/page/psypactmap';
 
-export const areas = ['Trauma and PTSD', 'Complex trauma (C-PTSD)', 'Childhood trauma', 'Racial trauma', 'Community violence', 'Military sexual trauma (MST)', 'Moral injury', 'Military and Veteran concerns', 'First responder concerns', 'Anxiety', 'Depression', 'Stress and burnout', 'Sleep problems and insomnia', 'Life transitions and adjustment', 'Identity-based harm', 'Recovery following sexual assault'];
+export const areas = ['Trauma and PTSD', 'Complex trauma (C-PTSD)', 'Childhood trauma', 'Racial trauma', 'Community violence', 'Military sexual trauma (MST)', 'Moral injury', 'Military and Veteran concerns', 'First responder concerns', 'Anxiety', 'Depression', 'Stress and burnout', 'Sleep problems and insomnia', 'Life transitions and adjustment', 'Executive functioning challenges', 'Identity-based harm', 'Recovery following sexual assault'];
 
 export type Evaluation = { id: string; name: string; asks: string; hours: [number, number]; plus?: boolean; price: [number, number]; includes: string[] };
 

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'; import desk from '../assets/office-desk.jpg';
 import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import Book from '../components/Book.astro'; import PageHead from '../components/PageHead.astro'; import Crisis from '../components/Crisis.astro';
 import { practice as p, simplePractice as sp, map } from '../data/practice';
 ---
@@ -9,9 +10,16 @@ import { practice as p, simplePractice as sp, map } from '../data/practice';
   </PageHead>
   <section class="band"><div class="wrap split top">
     <div><h2>What to say</h2><p>One sentence is enough. You could write, "I'd like to talk about therapy," or "I have a question about testing." Please leave out details about your history until we talk.</p><p><Confirm id="safe">If it matters, tell me the safest way to reach you, and whether I may leave a voicemail.</Confirm> <Confirm id="reply">I reply within 1 to 2 business days.</Confirm></p><p>A free consultation takes about <Confirm id="consult">{p.consult}</Confirm>, with no pressure to continue.</p><h3>Already a client?</h3><p><a href={sp.portal}>Sign in to your client portal</a> for forms, payments, messages and video visits.</p></div>
-    <div class="answer"><h2>Effective Lifestyle Solutions, PLLC</h2><dl class="spec"><dt>Phone</dt><dd><a href={`tel:${p.tel}`}>{p.phone}</a></dd><dt>Email</dt><dd><a href={`mailto:${p.email}`}>{p.email}</a><br /><small>Email is not a secure way to send health information.</small></dd><dt>Hours</dt><dd>{p.hours}<br /><small>Evening times work well for busy adults and working professionals.</small></dd><dt>Address</dt><dd>{p.street}, {p.suite}<br /><Confirm id="zip">{p.cityline}</Confirm></dd><dt>Transit</dt><dd><Confirm id="transit">A short walk from the Grand Red Line station. Paid parking is available nearby.</Confirm></dd></dl><a class="btn line" href={p.maps}>Get directions</a></div>
+    <div class="answer"><h2>Effective Lifestyle Solutions, PLLC</h2><dl class="spec"><dt>Phone</dt><dd><a href={`tel:${p.tel}`}>{p.phone}</a></dd><dt>Email</dt><dd><a href={`mailto:${p.email}`}>{p.email}</a><br /><small>Email is not a secure way to send health information.</small></dd><dt>Hours</dt><dd>{p.hours}<br /><small>Evening times work well for busy adults and working professionals.</small></dd><dt>Address</dt><dd>{p.street}, {p.suite}<br /><Confirm id="zip">{p.cityline}</Confirm></dd></dl><a class="btn line" href={p.maps}>Get directions</a></div>
   </div></section>
-  <section class="band" style="padding-top:0" id="psypact"><div class="wrap split w top">
+  <section class="band white" id="visit"><div class="wrap split">
+    <Image class="photo" src={desk} alt="Dr. Raymond's office: a wide wooden desk with a bonsai, a record player and a brass lamp, and two leather armchairs under a row of framed photographs" width={1400} widths={[480, 900, 1400]} sizes="(min-width: 860px) 46vw, 90vw" quality={72} />
+    <div><h2>Visiting the office</h2>
+      <p class="lede">You'll meet with me here, in {p.suite} at {p.street}.</p>
+      <p><Confirm id="transit">It's a short walk from the Grand Red Line station, and paid parking is available nearby.</Confirm></p>
+      <p>If getting downtown is hard, ask me about meeting by secure video.</p></div>
+  </div></section>
+  <section class="band" id="psypact"><div class="wrap split w top">
     <h2>Telehealth Across State Lines (PSYPACT)</h2>
     <div><p class="lede"><Confirm id="telehealth">Providing telepsychology services to clients located in participating PSYPACT states across much of the United States.</Confirm></p><p>PSYPACT allows qualified psychologists to provide telehealth services across participating states, increasing access to care for clients who live, work, travel, or relocate within PSYPACT jurisdictions.</p><p>If you are located outside Illinois and are interested in telehealth services, please contact the practice to discuss eligibility and location requirements.</p><div class="actions"><a class="btn line" href={map}>View PSYPACT Map</a></div></div>
   </div></section>

@@ -113,7 +113,9 @@ fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; font-weight:
 .steps li { counter-increment: s; border-top: 3px solid currentColor; padding-top: 18px; } .steps li::before { content: counter(s); font: 650 2.3rem/1 var(--serif); color: var(--walnut); display: block; margin-bottom: 10px; } .dark .steps li::before { color: var(--gold); }
 .steps p { margin-bottom: 0; } @media (min-width: 47.5em) { .steps.three { grid-template-columns: repeat(3, 1fr); } .steps.two { grid-template-columns: 1fr 1fr; } }
 .ticks { list-style: none; padding: 0; } .ticks li { padding: 9px 0 9px 28px; position: relative; border-bottom: 1px solid var(--line); line-height: 1.4; } .ticks li::before { content: ''; position: absolute; left: 2px; top: .95em; width: 12px; height: 12px; background: var(--walnut); border-radius: 0 70% 0 70%; } .dark .ticks li { border-color: #3b6350; } .dark .ticks li::before { background: var(--gold); }
-.photo { border-radius: 16px; width: 100%; object-fit: cover; aspect-ratio: 5 / 4; } .tall { aspect-ratio: 4 / 5; }
+.photo { border-radius: 16px; width: 100%; object-fit: cover; aspect-ratio: 5 / 4; } .tall { aspect-ratio: 4 / 5; } .photo.room { aspect-ratio: 1; }
+@media (min-width: 53.75em) { .photo.room { aspect-ratio: 1075 / 1240; } }
+.plainlist { list-style: none; padding: 0; margin: 0; } .plainlist li { padding: 4px 0; }
 
 .rows { border-top: 1px solid var(--line); } .rows > div { display: grid; gap: 6px 40px; padding: 26px 0; border-bottom: 1px solid var(--line); } .rows h3, .rows p { margin-bottom: .3em; }
 @media (min-width: 53.75em) { .rows > div { grid-template-columns: 4fr 6fr; } .rows.price > div { grid-template-columns: 5fr 4fr 2.4fr; } }

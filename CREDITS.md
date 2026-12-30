@@ -9,6 +9,8 @@ All stock photos are CC0: free for commercial use, no attribution required. List
 
 `dr-raymond.jpg` is the portrait from the practice's current website.
 
+`office-chairs.jpg`, `office-desk.jpg` and `office-shelves.jpg` are Dr. Raymond's own photos of the office, cropped, lightly color corrected and stripped of location data.
+
 `logo.png` and `public/favicon.png` are the practice's own logo, supplied by Dr. Raymond.
 
 Fonts: EB Garamond and National Park, both SIL Open Font License.

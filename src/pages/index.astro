@@ -6,6 +6,7 @@ import Confirm from '../components/Confirm.astro';
 import Breathe from '../components/Breathe.astro';
 import Cta from '../components/Cta.astro';
 import home from '../assets/home.jpg';
+import office from '../assets/office-chairs.jpg';
 import face from '../assets/dr-raymond.jpg';
 import { practice as p, areas } from '../data/practice';
 import { u, concept } from '../lib/url';
@@ -79,6 +80,14 @@ const why = ['Personalized care from one experienced psychologist', 'Evidence-ba
   <section class="band"><div class="wrap split w top">
     <div><h2>Areas of Focus</h2><p>You don't need a diagnosis, or a name for what you're going through, to reach out.</p></div>
     <ul class="ticks cols2">{areas.map((x) => <li>{x}</li>)}</ul>
+  </div></section>
+
+  <section class="band white"><div class="wrap split">
+    <Image class="photo room" src={office} alt="Dr. Raymond's office: two brown leather armchairs, tall green plants by the windows, a globe, a record player and a carved wooden desk" width={1100} widths={[480, 760, 1100]} sizes="(min-width: 860px) 46vw, 90vw" quality={72} />
+    <div><h2>Where we'll meet</h2>
+      <p class="lede"><Confirm id="office">This is my office in downtown Chicago. Take whichever armchair you like.</Confirm></p>
+      <p>If home feels easier, we can meet by secure video instead.</p>
+      <p><a href={u('/contact/#visit')}>Plan your visit</a></p></div>
   </div></section>
 
   <section class="band sage"><div class="wrap">

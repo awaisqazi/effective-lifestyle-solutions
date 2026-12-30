@@ -29,7 +29,7 @@ The booking and message buttons use SimplePractice's own widget for outside webs
 SimplePractice says the widget needs the Plus plan. Before launch, copy fresh code from Settings > Scheduling and inquiries > Widgets and compare the IDs.
 
 ## Launch checklist
-1. Clear every item in `/review/`, remove the "Draft for review" lines from the three policy pages, and swap in the approved trail photo, full-size headshot and office photos.
+1. Clear every item in `/review/`, remove the "Draft for review" lines from the three policy pages, and swap in the approved trail photo, full-size headshot and an entrance photo.
 2. Disconnect the custom domain in SimplePractice, then test booking, messages and the portal again.
 3. Change only the web records (`www` and the root). Leave the MX and TXT records alone: they run the practice's Microsoft 365 email.
 4. Switch the workflow to `npm run check` and add `public/CNAME`.

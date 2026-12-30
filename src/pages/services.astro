@@ -7,6 +7,14 @@ const evals = [
   ['Autism Evaluation', 'Assessment designed to evaluate characteristics associated with autism spectrum disorder and provide diagnostic clarification when appropriate.'],
   ['Educational Testing', 'Assessment of learning, academic achievement, and cognitive functioning to help answer questions related to educational performance and learning differences.'],
 ];
+// Dr. Raymond's own topic list, from her Wix site.
+const talks = [
+  ['Trauma and Resilience', ['Understanding Trauma and Its Impact', 'Trauma-Informed Approaches in Schools and Organizations', 'Secondary Trauma, Compassion Fatigue, and Burnout']],
+  ['Community and Cultural Wellness', ['Racial Trauma and Mental Health', 'Community Violence and Psychological Wellbeing', 'Cultural Humility in Mental Health Services', 'Promoting Psychological Safety in Diverse Environments']],
+  ['Workplace Mental Health', ['Managing Stress and Preventing Burnout', 'Work-Life Balance and Sustainable Performance', 'Mental Health in High-Stress Professions', 'Burnout Prevention for Healthcare Professionals, Educators, and Helpers']],
+  ['Military, Veteran and First Responder Wellness', ['Understanding Military and First Responder Culture', 'PTSD, Moral Injury, and Recovery', 'Building Resilience in Service-Oriented Professions', 'Supporting Veterans, Service Members, and Their Families']],
+  ['Psychological Wellness', ['Anxiety Management Strategies', 'Sleep, Stress, and Mental Health', 'Healthy Coping Skills for Everyday Life']],
+] as const;
 const more = [
   ['Learning Disability Evaluations', 'Looks at reading, writing and math to explain why schoolwork is harder than it should be.'],
   ['Academic Achievement Testing', 'Measures current skills in reading, writing and math.'],
@@ -32,13 +40,19 @@ const more = [
     <h2>Psychological Assessment &amp; Evaluation</h2><p class="lede">For children, adolescents, and adults. Every evaluation ends with a written report and time to go over it together.</p>
     <div class="cards">{evals.map(([h, t]) => <div><h3>{h}</h3><p>{t}</p></div>)}</div>
     <h3 class="big" style="margin-top:52px">Additional assessment services</h3>
-    <div class="cards small3 three">{more.map(([h, t]) => <div><h3>{h}</h3><p>{t}</p></div>)}</div>
+    <div class="cards small3 three">{more.map(([h, t]) => <div><h3>{h.startsWith('Memory') ? <Confirm id="neuro">{h}</Confirm> : h}</h3><p>{t}</p></div>)}</div>
     <p style="margin-top:30px"><a href={u('/testing/')}>What happens in an evaluation</a></p>
   </div></section>
   <section class="band"><div class="wrap"><h2>Additional services</h2><div class="rows">
     <div><h3>Consultation Services</h3><p><Confirm id="seminars">If you have a question about trauma or psychological assessment, I can consult with you.</Confirm> <Book kind="message" class="">Send me a message</Book> about what you need.</p></div>
-    <div><h3>Mental Health and Resilience Seminars</h3><p>For units, departments and workplaces. Tell me about your group and what you hope people take away.</p></div>
     <div><h3>Service Members, Veterans and First Responders</h3><p>How VA Community Care works, what stays private, and common questions. <a href={u('/veterans/')}>Read more</a></p></div>
   </div></div></section>
+  <section class="band sage" id="workshops"><div class="wrap">
+    <h2>Mental Health and Resilience Seminars</h2>
+    <p class="lede"><Confirm id="workshops">Professional presentations, trainings, and workshops for schools, healthcare organizations, community agencies, military populations, first responders, and other professional groups.</Confirm></p>
+    <p>Topics are tailored to meet the unique needs of the audience and organization.</p>
+    <div class="rows" style="margin-top:34px">{talks.map(([h, ts]) => <div><h3>{h}</h3><ul class="plainlist">{ts.map((t) => <li>{t}</li>)}</ul></div>)}</div>
+    <div class="actions" style="margin-top:32px"><Book kind="message">Ask about a workshop</Book></div>
+  </div></section>
   <Cta />
 </Base>

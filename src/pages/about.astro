@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro'; import Confirm from '../components/Confirm.astro'; import Cta from '../components/Cta.astro';
+import shelves from '../assets/office-shelves.jpg';
 import dr from '../assets/dr-raymond.jpg'; import { u } from '../lib/url';
 const creds = ['Licensed Clinical Psychologist', 'Army Veteran with 26+ years of service', '12+ years of crisis and trauma experience', 'Comprehensive psychological assessment expertise', 'Evidence-based therapy', 'PSYPACT Authorized Provider', 'Personalized care in a solo practice'];
 ---
@@ -23,6 +24,14 @@ const creds = ['Licensed Clinical Psychologist', 'Army Veteran with 26+ years of
       <p>My goal is to provide clear information, thoughtful recommendations, and support that is relevant to each person's situation.</p>
       <p>Seeking help takes courage. Whether you are working through trauma, managing stress, adjusting to life changes, or looking for answers through psychological testing, my goal is to provide a supportive environment where you feel heard, respected, and understood.</p>
     </div>
+  </div></section>
+  <section class="band"><div class="wrap split">
+    <div><h2>Who I work with</h2>
+      <p class="lede">Many of my clients are adults carrying the weight of trauma, PTSD, complex trauma (C-PTSD), military stress, moral injury, community violence, anxiety, burnout, or significant life transitions.</p>
+      <p>Others come to therapy because they feel stuck, overwhelmed, or exhausted by stress, sleep difficulties, or challenges that are affecting their day-to-day lives.</p>
+      <p>I also provide comprehensive psychological evaluation services for children, adolescents, and adults seeking answers related to ADHD, autism, learning difficulties, trauma, personality functioning, and other diagnostic concerns.</p>
+    </div>
+    <Image class="photo room" src={shelves} alt="Dr. Raymond's desk with a small bonsai and name plate, in front of a carved wooden bookcase holding books, a clock and an old typewriter" width={1075} widths={[480, 760, 1075]} sizes="(min-width: 860px) 46vw, 90vw" quality={72} />
   </div></section>
   <section class="band sage"><div class="wrap split top">
     <div><h2>Credentials</h2><ul class="ticks">{creds.map((c) => <li>{c}</li>)}</ul></div>

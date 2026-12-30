@@ -1,26 +1,231 @@
 ---
+// A quiet few minutes by the lake. Evidence and reasoning: RESEARCH.md, "The pause".
+//   follow: the scene follows the visitor's own breath (press and hold to breathe in, let go to breathe out)
+//   guide:  the scene sets a slow pace, for anyone who would rather not press or decide
+//   look:   sounds, then touch, then sight. No breathing at all
+// Nothing moves, sounds or fills the screen until the visitor starts it, and Stop is always in view.
 import { Image } from 'astro:assets';
 import Confirm from './Confirm.astro';
 import calm from '../assets/calm.jpg';
 ---
-<section class="calm" aria-labelledby="bh">
-  <Image src={calm} alt="" widths={[640, 1200, 2000]} quality={58} sizes="100vw" />
-  <div>
-    <h2 id="bh">Reaching out can take a lot</h2>
-    <p>If you'd like, pause here for a minute. Breathe in for four seconds and out for six. You can stop at any time.</p>
-    <p><Confirm id="calm">If breathing exercises aren't for you, look around and name five things you can see.</Confirm></p>
-    <div class="ring"><b aria-live="polite">Ready</b></div>
-    <button class="btn light" type="button">Start one minute</button>
+<section class="calm" aria-labelledby="bh" data-view="idle">
+  <div class="scene">
+    <Image class="lake" src={calm} alt="" widths={[640, 1200, 2000]} quality={62} sizes="100vw" />
+    <span class="tint"></span><span class="sun"></span><span class="glow"></span>
+    <button class="btn light stop" type="button">Stop</button>
+    <div class="in">
+      <div class="say">
+        <div class="intro">
+          <h2 id="bh">Reaching out can take a lot</h2>
+          <p><Confirm id="calm">If you'd like, take a quiet minute by the lake first. The water and light will follow your breath, at whatever pace is yours. If watching your breath makes you uneasy, as it does for some people, notice your surroundings instead.</Confirm></p>
+        </div>
+        <div class="live"><p class="line"></p><p class="hint"></p></div>
+      </div>
+      <div class="orb"><i></i><i></i><i></i><span class="fill"></span><b aria-hidden="true"><span class="word">Begin</span><span class="num"></span></b><button class="tap" type="button" aria-label="Begin a quiet minute"></button></div>
+      <div class="leaves" aria-hidden="true"></div>
+      <div class="ctl">
+        <button class="btn ghost look" type="button">Notice my surroundings</button>
+        <button class="btn ghost pace" type="button">Guide my pace</button>
+        <button class="btn ghost pass" type="button">Skip this one</button>
+        <button class="btn ghost sound" type="button" aria-pressed="false">Turn on water sound</button>
+        <button class="btn light more" type="button">Stay a little longer</button>
+        <button class="btn ghost back" type="button">Back to the page</button>
+      </div>
+      <p class="vh" role="status"></p>
+    </div>
   </div>
 </section>
 <script>
-  const s = document.querySelector('.calm')!, ring = s.querySelector('.ring')!, say = ring.querySelector('b')!, go = s.querySelector('button')!;
-  let t = 0, on = false;
-  const stop = (msg: string) => { clearTimeout(t); on = false; ring.className = 'ring'; say.textContent = msg; go.textContent = 'Start one minute'; };
-  const breathe = (left: number) => {
-    if (!left) return stop('Done');
-    ring.className = 'ring in'; say.textContent = 'In';
-    t = window.setTimeout(() => { ring.className = 'ring out'; say.textContent = 'Out'; t = window.setTimeout(() => breathe(left - 1), 6000); }, 4000);
+  type View = 'idle' | 'breath' | 'look' | 'done';
+  const root = document.querySelector<HTMLElement>('.calm')!;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const [orb, word, num, line, hint, leaves, status, tap, sound, pace] = ['.orb', '.word', '.num', '.line', '.hint', '.leaves', '[role=status]', '.tap', '.sound', '.pace'].map((s) => $(s));
+
+  const SHORT = 60, LONG = 300; // seconds
+  const IN = 4, OUT = 6; // the guided pace, six breaths a minute
+  const FIRST = [
+    '', // set when a breath begins, because it differs by mode
+    'Let your shoulders drop.',
+    'Feel what is holding you up: a chair, a couch, the floor.',
+    'Notice the air as it comes in.',
+    'If your mind wandered, that is what minds do. Start again from here.',
+    'There is nothing you have to fix right now.',
+  ];
+  const LATER = [
+    'Look at the water, and how still it is.',
+    'Picture the air there, cool and a little damp.',
+    'Let your jaw loosen.',
+    'Imagine you have nowhere else to be.',
+    'Follow the mist along the far shore.',
+    'Wandered off again? That is fine. Start from here.',
+    'Let your feet rest where they are.',
+    'Picture the sound of the water at the edge.',
+    'Watch the light come up behind the trees.',
+    'Notice how you are right now. It does not need to change.',
+    'Stay with the water a little longer.',
+    'Begin to notice the room around you again.',
+  ];
+  // Muted blues and greens that drift about every 20 seconds: strong, bright color raises arousal.
+  const TINTS = ['#2a5f8a', '#1f7476', '#3f7a4e', '#5a5c96', '#2b7190'];
+  const sunrise = () => { css('--tint', '#46648c'); css('--warm', 1); };
+  // The order used in the exercise that was tested: sound, then body, then sight.
+  const SENSES: [number, string, string][] = [
+    [3, 'Find three things you can hear', 'Even a very quiet sound counts. Tap the circle for each one.'],
+    [4, 'Find four things you can feel', 'Your sleeve, the air, the floor under your feet. Tap for each one.'],
+    [5, 'Find five things you can see', 'Near or far, plain or pretty. You only have to notice them.'],
+  ];
+  const TOTAL = SENSES.reduce((n, s) => n + s[0], 0);
+
+  let timers: number[] = [], started = 0, before = 0, limit = SHORT, breaths = 0, guided = false, holding = false, step = 0, left = 0, viaPointer = false;
+
+  const after = (s: number, f: () => void) => { timers.push(window.setTimeout(f, s * 1000)); };
+  const quiet = () => { timers.forEach(clearTimeout); timers = []; };
+  const secs = () => before + (performance.now() - started) / 1000;
+  const css = (k: string, v: string | number) => root.style.setProperty(k, String(v));
+  const say = (a: string, b = '') => { line.textContent = a; hint.textContent = b; };
+  const tell = (t: string) => { status.textContent = t; };
+  const drawLeaves = (n: number, lit: number) => leaves.replaceChildren(...Array.from({ length: n }, (_, i) => Object.assign(document.createElement('span'), { className: i < lit ? 'lit' : '' })));
+  const phase = (p: '' | 'in' | 'out', w: string, n = '') => { root.dataset.phase = p; word.textContent = w; num.textContent = n; };
+
+  /* The scene fills the window so nothing else competes for attention. Everything behind it is inert. */
+  let behind: HTMLElement[] = [];
+  const open = () => {
+    if (behind.length) return;
+    for (let el: HTMLElement = root; el !== document.body; el = el.parentElement!) for (const s of el.parentElement!.children) if (s !== el && s instanceof HTMLElement && !s.inert) { s.inert = true; behind.push(s); }
+    root.style.minHeight = `${root.offsetHeight}px`; // keep the page from jumping while the scene is lifted out
+    document.documentElement.style.overflow = 'hidden'; root.classList.add('on');
   };
-  go.addEventListener('click', () => { if (on) return stop('Ready'); on = true; go.textContent = 'Stop'; breathe(6); });
+  const close = () => { behind.forEach((s) => (s.inert = false)); behind = []; document.documentElement.style.overflow = ''; root.classList.remove('on'); root.style.minHeight = ''; };
+  const view = (v: View) => { root.dataset.view = v; };
+
+  /* Optional sound: soft filtered noise that rises and falls like water on a shore. */
+  let ac: AudioContext | undefined, vol: GainNode, tone: BiquadFilterNode;
+  const audible = () => sound.getAttribute('aria-pressed') === 'true';
+  const wave = (to: number, hz: number, s: number) => {
+    if (!ac) return;
+    const t = ac.currentTime;
+    for (const [p, v] of [[vol.gain, to], [tone.frequency, hz]] as [AudioParam, number][]) { const now = p.value; p.cancelScheduledValues(t); p.setValueAtTime(now, t); p.linearRampToValueAtTime(v, t + s); }
+  };
+  const swell = (p: 'in' | 'out' | 'rest') => { if (audible()) p === 'in' ? wave(.5, 900, 4) : p === 'out' ? wave(.08, 280, 6) : wave(.14, 380, 2); };
+  const openSound = () => {
+    if (ac) return void ac.resume();
+    ac = new AudioContext();
+    const buf = ac.createBuffer(1, ac.sampleRate * 8, ac.sampleRate), d = buf.getChannelData(0), fade = ac.sampleRate / 2;
+    for (let i = 0, b = 0; i < d.length; i++) { b = (b + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = b * 3.5; }
+    for (let i = 0; i < fade; i++) d[i] = d[i] * (i / fade) + d[d.length - fade + i] * (1 - i / fade);
+    const src = new AudioBufferSourceNode(ac, { buffer: buf, loop: true, loopEnd: 7.5 });
+    tone = new BiquadFilterNode(ac, { type: 'lowpass', frequency: 280 }); vol = new GainNode(ac, { gain: 0 });
+    src.connect(tone).connect(vol).connect(ac.destination); src.start();
+  };
+  sound.addEventListener('click', () => {
+    const on = !audible();
+    sound.setAttribute('aria-pressed', String(on)); sound.textContent = on ? 'Turn off water sound' : 'Turn on water sound';
+    if (on) { openSound(); swell(root.dataset.phase === 'in' ? 'in' : 'rest'); } else wave(0, 280, .4);
+  });
+
+  /* Breathing, either way. A breath is counted when it starts. */
+  const nextLine = () => {
+    // Paced by the clock, not by breaths, so nobody who breathes quickly is hurried along.
+    const t = secs(), i = limit === SHORT ? Math.min(Math.floor(t / 10), FIRST.length - 1) : Math.min(Math.floor((t - SHORT) / 20), LATER.length - 1);
+    const next = limit === SHORT ? FIRST[i] : LATER[i];
+    if (next && (next !== line.textContent || hint.textContent)) say(next);
+  };
+  const inhale = (n = '') => {
+    if (breaths) nextLine();
+    phase('in', 'In', n); swell('in');
+  };
+  const exhale = (n = '') => {
+    breaths++; phase('out', 'Out', n); swell('out');
+    const t = Math.min(secs(), limit);
+    css('--dawn', limit === SHORT ? .45 * t / SHORT : .45 + .55 * (t - SHORT) / (LONG - SHORT));
+    css('--tint', TINTS[Math.floor(t / 20) % TINTS.length]); if (limit === LONG && t > LONG - 50) sunrise();
+    limit === SHORT ? drawLeaves(6, Math.min(6, Math.floor(t / 10))) : drawLeaves(5, Math.min(5, Math.floor(t / 60)));
+  };
+  const over = () => secs() >= limit;
+
+  function press() {
+    if (root.dataset.view !== 'breath' || guided || holding) return;
+    quiet(); holding = true; inhale();
+    after(9, release); // never leave anyone holding their breath
+  }
+  function release() {
+    setTimeout(() => { viaPointer = false; }, 60); // the click that follows a real press has been and gone
+    if (!holding) return;
+    quiet(); holding = false; exhale();
+    if (over()) return after(5, finish);
+    after(7, () => phase('', 'Hold', 'to breathe in'));
+    after(14, () => say('Take your time.', 'Press and hold when you breathe in, or choose “Guide my pace”.'));
+  }
+  function count(n: number, next: () => void) { if (!n) return next(); num.textContent = String(n); after(1, () => count(n - 1, next)); }
+  function round() {
+    if (over()) return finish();
+    inhale(String(IN)); tell(`${line.textContent} Breathe in.`);
+    count(IN, () => { exhale(String(OUT)); tell('Breathe out.'); count(OUT, round); });
+  }
+  function setPace(g: boolean) {
+    quiet(); guided = g; holding = false; root.dataset.guided = String(g);
+    pace.textContent = g ? 'Use my own pace' : 'Guide my pace';
+    if (g) {
+      say('Gentle is enough. You don’t have to breathe deeply.'); phase('', 'Ready'); tell('Gentle is enough. You don’t have to breathe deeply. We start in a few seconds.');
+      after(4, round);
+    } else {
+      say('Press and hold as you breathe in. Let go as you breathe out.', breaths ? '' : 'You don’t have to change how you breathe. The lake will follow you.');
+      phase('', 'Hold', 'to breathe in'); tell(`${line.textContent} ${hint.textContent} Or choose Guide my pace.`);
+      tap.setAttribute('aria-label', 'Hold to breathe in, let go to breathe out');
+    }
+  }
+  function begin(seconds: number, from = 0) {
+    quiet(); limit = seconds; before = from; started = performance.now(); breaths = 0;
+    if (!from) { css('--dawn', 0); css('--warm', 0); css('--tint', TINTS[0]); }
+    open(); view('breath'); drawLeaves(from ? 5 : 6, from ? 1 : 0); setPace(guided); swell('rest');
+    (guided ? pace : tap).focus({ preventScroll: true });
+  }
+
+  /* Noticing surroundings */
+  function sense() {
+    quiet();
+    if (step === SENSES.length) return finish();
+    left = SENSES[step][0]; say(SENSES[step][1], SENSES[step][2]); tell(`${SENSES[step][1]}. ${SENSES[step][2]}`); found();
+  }
+  function found() {
+    const n = SENSES[step][0], done = SENSES.slice(0, step).reduce((a, s) => a + s[0], 0) + n - left;
+    phase('', 'Tap', `${left} to go`); css('--fill', .5 + .5 * (n - left) / n); drawLeaves(n, n - left);
+    css('--dawn', done / TOTAL); css('--tint', TINTS[(step + (n - left > n / 2 ? 1 : 0)) % TINTS.length]);
+    tap.setAttribute('aria-label', `I found one. ${left} to go`);
+  }
+
+  function finish() {
+    const was = root.dataset.view, short = was === 'breath' && limit === SHORT;
+    quiet(); holding = false; phase('', ''); css('--fill', .5); leaves.replaceChildren(); swell('rest');
+    if (!short) { css('--dawn', 1); sunrise(); }
+    view('done'); root.dataset.more = String(short);
+    say(was === 'look' ? 'You took a moment to notice where you are.' : short ? 'That was one minute.' : 'That was five minutes.',
+      short ? 'However you feel right now is okay. You can stop here, or stay for four more.' : 'However you feel right now is okay.');
+    tell(`${line.textContent} ${hint.textContent}`); $(short ? '.more' : '.back').focus({ preventScroll: true });
+  }
+  function stop() {
+    quiet(); wave(0, 280, .6); holding = false; guided = false; close(); view('idle'); phase('', 'Begin'); css('--fill', .5); css('--dawn', 0); css('--warm', 0); css('--tint', TINTS[0]);
+    leaves.replaceChildren(); tell(''); tap.setAttribute('aria-label', 'Begin a quiet minute');
+    root.scrollIntoView({ block: 'center' }); tap.focus({ preventScroll: true });
+  }
+
+  tap.addEventListener('pointerdown', (e) => { viaPointer = true; if (root.dataset.view === 'breath') { tap.setPointerCapture(e.pointerId); press(); } });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) tap.addEventListener(ev, release);
+  tap.addEventListener('contextmenu', (e) => e.preventDefault());
+  tap.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && root.dataset.view === 'breath') { e.preventDefault(); viaPointer = true; if (!e.repeat) press(); } });
+  tap.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') release(); });
+  tap.addEventListener('blur', release);
+  tap.addEventListener('click', () => {
+    const v = root.dataset.view, real = viaPointer; viaPointer = false;
+    if (v === 'idle') begin(SHORT);
+    else if (v === 'look') { left--; if (left) { found(); tell(`${left} to go`); } else { step++; sense(); } }
+    else if (v === 'breath' && !real) holding ? release() : press(); // screen readers send a click, not a press
+  });
+  $('.look').addEventListener('click', () => { step = 0; css('--dawn', 0); css('--warm', 0); open(); view('look'); swell('rest'); sense(); tap.focus({ preventScroll: true }); });
+  $('.pass').addEventListener('click', () => { step++; sense(); });
+  pace.addEventListener('click', () => setPace(!guided));
+  $('.more').addEventListener('click', () => begin(LONG, SHORT));
+  $('.back').addEventListener('click', stop); $('.stop').addEventListener('click', stop);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.dataset.view !== 'idle') stop(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && root.dataset.view === 'breath') stop(); });
 </script>

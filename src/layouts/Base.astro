@@ -54,7 +54,7 @@ const ld = { '@context': 'https://schema.org', '@type': ['MedicalBusiness', 'Loc
       <p>This website has no trackers of its own and doesn't collect health information. Booking and messages open in SimplePractice, a separate secure service with its own privacy policy.</p>
     </div></footer>
     <div class:list={["dock", { three: exit }]}><a class="btn line" href={`tel:${p.tel}`}>Call</a><Book>Free consultation</Book>{exit && <a class="btn exit" href={away} rel="nofollow noreferrer">Leave site</a>}</div>
-    <noscript><style>.burger, .calm button, .calm .ring { display: none !important; } .menu { display: block !important; position: static !important; }</style></noscript>
+    <noscript><style>.burger, .calm { display: none !important; } .menu { display: block !important; position: static !important; }</style></noscript>
     <script>
       import '../scripts/booking';
       const b = document.querySelector<HTMLButtonElement>('.burger')!, m = document.getElementById('menu')!;

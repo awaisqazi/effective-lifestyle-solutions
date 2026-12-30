@@ -9,7 +9,7 @@ export const confirm = {
   intake: { page: '/fees/', says: 'Evaluation intake, $250', why: 'Listed in your SimplePractice booking window but not on your current fee list. Is it included in the evaluation price?' },
   state: { page: '/testing/', says: 'When Illinois requires a notice', why: 'Drafted from 405 ILCS 5/6-103.2. Confirm how you explain this to clients.' },
   autism: { page: '/testing/', says: 'What an autism evaluation includes', why: 'Your current list has no developmental history or structured observation, such as the ADOS-2. Add them if you use them.' },
-  calm: { page: '/', says: 'The one-minute pause', why: 'Breathing exercises do not suit everyone. Do you want this here, and is the alternative one you would use?' },
+  calm: { page: '/', says: 'The quiet minute by the lake', why: 'It follows the visitor\'s own breath, with a no-breathing version (hear, feel, see). Would you use both? Would you record the guidance in your own voice?' },
   safe: { page: '/contact/', says: 'Asking how to reach someone safely', why: 'Confirm you can follow a request such as no voicemail.' },
   education: { page: '/about/', says: 'Psy.D. in clinical psychology, William James College', why: 'From both directory profiles. Add internship and postdoctoral training here.' },
   license: { page: '/about/', says: 'Illinois license 071.022456', why: 'From both directory profiles.' },
